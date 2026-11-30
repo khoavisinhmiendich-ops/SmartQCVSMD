@@ -18755,6 +18755,13 @@ html.td-combo-full .td-combo>select.td-combo-pick{left:0;right:0;width:100%;poin
     if(m){const t=m[3]+'-'+pad(+m[2])+'-'+pad(+m[1]);return validISO(t)?t:'';}
     return '';
   }
+  /* dòng ký trên “Thư ký”: Gia Lai, ngày … tháng … năm … = ngày Thường trực + 1 ngày (tự nhảy số, kể cả qua tháng/năm) */
+  const giaLai=rec=>{
+    const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec((rec&&rec.date)||'');
+    if(!m)return 'Gia Lai, ngày … tháng … năm …';
+    const d=new Date(+m[1],+m[2]-1,+m[3]+1);
+    return 'Gia Lai, ngày '+d.getDate()+' tháng '+(d.getMonth()+1)+' năm '+d.getFullYear();
+  };
   const toVN=iso=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');return m?m[3]+'/'+m[2]+'/'+m[1]:String(iso||'');};
 
   /* ---------- dữ liệu module ---------- */
@@ -18941,6 +18948,8 @@ html.td-combo-full .td-combo>select.td-combo-pick{left:0;right:0;width:100%;poin
       '<div class="cls-section-v3"><h2>'+E(NUM.prop)+'</h2><div class="cls-note-v3">'+textParas(effProp(rec),3)+'</div></div>'+
       '<div class="cls-section-v3"><h2>'+E(NUM.concl)+'</h2><div class="cls-note-v3">'+textParas(effConc(rec),3)+'<p>'+E(meetSentence(rec))+'</p></div></div>'+
       '<table class="word-no-border cls-sign-v3" data-word-border="0" data-word-widths="4,40,12,40,4"><tr>'+
+        '<td style="width:3.1%!important;height:auto!important;line-height:1.15!important;padding:0 3px!important;"></td><td class="sig" style="width:27.8%!important;height:auto!important;line-height:1.15!important;padding:0 3px!important;"></td><td style="width:38.5%!important;height:auto!important;line-height:1.15!important;padding:0 3px!important;"></td>'+
+        '<td class="sig" style="width:27.8%!important;height:auto!important;line-height:1.15!important;padding:0 3px!important;"><i><b><span style="white-space:nowrap;line-height:1.15;">'+E(giaLai(rec))+'</span></b></i></td><td style="width:2.8%!important;height:auto!important;line-height:1.15!important;padding:0 3px!important;"></td></tr><tr>'+
         '<td style="width:3.1%!important;"></td><td class="sig" style="width:27.8%!important;">'+sigCell('CHỦ TRÌ',P.chair)+'</td><td style="width:38.5%!important;"></td>'+
         '<td class="sig" style="width:27.8%!important;">'+sigCell('THƯ KÝ',P.sec)+'</td><td style="width:2.8%!important;"></td></tr></table>'+
     '</div>';
@@ -18990,7 +18999,7 @@ html.td-combo-full .td-combo>select.td-combo-pick{left:0;right:0;width:100%;poin
     a.push([]);head(NUM.prop);a.push(['',T(effProp(rec))]);
     a.push([]);head(NUM.concl);a.push(['',T(effConc(rec))]);a.push(['',meetSentence(rec)]);
     /* chữ ký: chỉ đặt dấu (Đã ký) khi người đó CÓ chữ ký trong hệ thống → không bao giờ lấy nhầm chữ ký người khác */
-    a.push([],['','CHỦ TRÌ','','','THƯ KÝ']);
+    a.push([],['','','','',giaLai(rec)]);a.push(['','CHỦ TRÌ','','','THƯ KÝ']);
     a.push(['',P.chair.key?'(Đã ký)':'','','',P.sec.key?'(Đã ký)':'']);
     a.push([],[]);
     a.push(['',P.chair.name,'','',P.sec.name]);
@@ -19019,6 +19028,8 @@ html.td-combo-full .td-combo>select.td-combo-pick{left:0;right:0;width:100%;poin
       dst.eachRow(row=>row.eachCell(cell=>{cell.font={name:'Times New Roman',size:9};cell.alignment={vertical:'middle',wrapText:true};}));
       /* tiêu đề căn giữa như bản in */
       [4,5].forEach(r=>{const c=dst.getCell(r,1);c.alignment={horizontal:'center',vertical:'middle',wrapText:true};if(r===4)c.font={name:'Times New Roman',size:14,bold:true};});
+      /* dòng “Gia Lai, ngày … tháng … năm …”: in đậm + nghiêng, căn giữa trên cột Thư ký */
+      dst.eachRow(row=>{const c=row.getCell(5);if(typeof c.value==='string'&&/^Gia Lai, ngày/.test(c.value)){c.font={name:'Times New Roman',size:9,bold:true,italic:true};c.alignment={horizontal:'center',vertical:'middle',wrapText:true};}});
       await window.SMART_QC_ADD_SIGNATURES_EXCELJS(out);
       const buffer=await out.xlsx.writeBuffer();
       downloadBlob(new Blob([buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),fname);
@@ -20580,6 +20591,489 @@ let _sig='';setInterval(async()=>{try{if(!connected())return;const m=cfg(),pend=
 document.addEventListener('click',ev=>{try{if(ev.target&&ev.target.closest&&ev.target.closest('#cls-save-final'))setTimeout(()=>{try{VP.cultCheck();}catch(x){console.error(x);}},500);}catch(x){}});
 {const _sc=window.saveCLS;if(typeof _sc==='function'&&!_sc.__cult){const w=function(){const rv=_sc.apply(this,arguments);setTimeout(()=>{try{VP.cultCheck();}catch(x){console.error(x);}},300);return rv;};w.__cult=true;window.saveCLS=w;}}
 const _rv8=renderView;renderView=function(x){if(x==='mail-notice'){render();return;}_rv8(x);};
+})();
+
+/* ===== PLUS 9: Quản lý kết quả (7 module kết quả + kết nối Google Drive) =====
+   Thêm file Excel → tự nhận diện cột → thống kê theo ngày → xuất ĐÚNG 4 cột lên Google Drive (file cố định, sheet theo tháng).
+   Dữ liệu chi tiết (họ tên, mã code…) chỉ nằm trong bộ nhớ trình duyệt (IndexedDB) để loại trùng/chờ đồng bộ — KHÔNG đưa vào Supabase.
+   Chỉ số thống kê gọn (state.vsmdKq) đồng bộ theo cơ chế hiện có. Địa chỉ Web App + mã bảo mật chỉ lưu trên thiết bị này (như module Gmail). */
+(function(){
+'use strict';
+const KQ=[
+ {id:'iflash',v:'kq-iflash',label:'iFlash 9000',grp:'md',ic:()=>iconAnalyzer(),sub:'Kết quả xét nghiệm miễn dịch trên máy YHLO iFlash 9000'},
+ {id:'dxi',v:'kq-dxi',label:'DxI 800',grp:'md',ic:()=>iconAnalyzer(),sub:'Kết quả xét nghiệm miễn dịch trên máy Beckman Coulter UniCel DxI 800'},
+ {id:'a108',v:'kq-a108',label:'108 dị nguyên',grp:'md',ic:()=>iconClipboardCheck(),sub:'Kết quả xét nghiệm dị nguyên (bảng 108 dị nguyên)'},
+ {id:'a53',v:'kq-a53',label:'53 dị nguyên',grp:'md',ic:()=>iconClipboardCheck(),sub:'Kết quả xét nghiệm dị nguyên (bảng 53 dị nguyên)'},
+ {id:'rapid',v:'kq-rapid',label:'Test nhanh & Test nước',grp:'md',ic:()=>iconClipboardCheck(),sub:'Kết quả test nhanh và test nước'},
+ {id:'worm',v:'kq-worm',label:'Giun sán',grp:'md',ic:()=>iconDoc(),sub:'Kết quả xét nghiệm giun sán'},
+ {id:'micro',v:'kq-micro',label:'Vi sinh',grp:'vs',ic:()=>iconDoc(),sub:'Quản lý kết quả xét nghiệm Vi sinh — chỉ hiển thị số liệu tổng hợp',summaryOnly:true}
+];
+const BYID=Object.fromEntries(KQ.map(m=>[m.id,m]));
+const BYVIEW=Object.fromEntries(KQ.map(m=>[m.v,m]));
+const FILE_NAME={iflash:'Kết quả iFlash 9000',dxi:'Kết quả DxI 800',a108:'Kết quả 108 dị nguyên',a53:'Kết quả 53 dị nguyên',rapid:'Kết quả Test nhanh&Test nước',worm:'Kết quả Giun sán',micro:'Kết quả xét nghiệm Vi sinh'};
+const FOLDER_URL={md:'https://drive.google.com/drive/folders/1JvZ_atyK-HvvVMkAI_15kHxEmW91T9iI?usp=sharing',vs:'https://drive.google.com/drive/folders/1RySWjuTzQWnQhAgj-jsNn7wZNVZZxBHA?usp=sharing'};
+const CONNECT='kq-connect';
+const CKEY='vsmd_kq_drive_v1';
+const URLRE=/^https:\/\/script\.google\.com\/(a\/macros\/[\w.-]+\/|macros\/)s\/[\w-]+\/exec$/;
+const GAS=String.raw`/* SMART VSMD - Dong bo ket qua len Google Drive (Google Apps Script)
+   Trien khai: Ung dung web | Thuc thi voi tu cach: Toi | Quyen truy cap: Bat ky ai
+   Tai khoan trien khai phai co quyen CHINH SUA 2 thu muc Drive ben duoi. */
+var TOKEN = 'DOI_MA_BAO_MAT_NAY';   // phai trung "Ma bao mat" trong SMART VSMD
+var FOLDERS = {md:'1JvZ_atyK-HvvVMkAI_15kHxEmW91T9iI', vs:'1RySWjuTzQWnQhAgj-jsNn7wZNVZZxBHA'};
+var FILES = {
+  iflash:['md','Kết quả iFlash 9000'], dxi:['md','Kết quả DxI 800'],
+  a108:['md','Kết quả 108 dị nguyên'], a53:['md','Kết quả 53 dị nguyên'],
+  rapid:['md','Kết quả Test nhanh&Test nước'], worm:['md','Kết quả Giun sán'],
+  micro:['vs','Kết quả xét nghiệm Vi sinh']
+};
+var HEAD = ['STT (Mã code)','Họ và tên','Xét nghiệm','Ngày tháng'];
+
+function out_(o){ return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function strip_(s){ return String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/\s+/g,' ').trim(); }
+function iso2vn_(d){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d); return m?m[3]+'/'+m[2]+'/'+m[1]:d; }
+function vn2iso_(s){ var m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(s).trim()); return m?m[3]+'-'+m[2]+'-'+m[1]:''; }
+function folder_(k){ return DriveApp.getFolderById(FOLDERS[k]); }
+
+function doGet(e){
+  var p=(e&&e.parameter)||{};
+  if(p.token!==TOKEN) return out_({ok:false,error:'token'});
+  if(p.action==='has'){
+    var done=JSON.parse(PropertiesService.getScriptProperties().getProperty('batches')||'[]');
+    return out_({ok:true,has:done.indexOf(p.batch)>=0});
+  }
+  var f={};
+  ['md','vs'].forEach(function(k){
+    try{
+      var fo=folder_(k), perm=fo.getAccess(Session.getEffectiveUser());
+      f[k]={ok:true,name:fo.getName(),canEdit:(perm==DriveApp.Permission.EDIT||perm==DriveApp.Permission.OWNER)};
+    }catch(x){ f[k]={ok:false}; }
+  });
+  return out_({ok:true,folders:f});
+}
+
+function openFile_(cfg){
+  var fo=folder_(cfg[0]), it=fo.getFilesByName(cfg[1]);
+  while(it.hasNext()){ var f=it.next(); if(f.getMimeType()===MimeType.GOOGLE_SHEETS) return SpreadsheetApp.openById(f.getId()); }
+  var ss=SpreadsheetApp.create(cfg[1]);
+  DriveApp.getFileById(ss.getId()).moveTo(fo);
+  return ss;
+}
+function sheetFor_(ss,name){
+  var sh=ss.getSheetByName(name);
+  if(sh) return sh;
+  var all=ss.getSheets();
+  if(all.length===1 && all[0].getName()==='Sheet1' && all[0].getLastRow()===0){ sh=all[0]; sh.setName(name); }
+  else sh=ss.insertSheet(name);
+  return sh;
+}
+function ensureHead_(sh){
+  if(sh.getLastRow()===0){
+    sh.getRange(1,1,1,4).setNumberFormat('@').setValues([HEAD]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  }
+}
+
+function doPost(e){
+  var b; try{ b=JSON.parse(e.postData.contents); }catch(x){ return out_({ok:false,error:'json'}); }
+  if(b.token!==TOKEN) return out_({ok:false,error:'token'});
+  if(b.action!=='append') return out_({ok:false,error:'action'});
+  var cfg=FILES[b.mod]; if(!cfg) return out_({ok:false,error:'module'});
+  var lock=LockService.getScriptLock(); lock.waitLock(30000);
+  try{
+    var P=PropertiesService.getScriptProperties();
+    var ss=openFile_(cfg), byM={}, stats={}, sheets=[], added=0, dup=0;
+    (b.rows||[]).forEach(function(r){
+      var m=/^(\d{4})-(\d{2})-\d{2}$/.exec(r.d); if(!m) return;
+      var nm='T'+m[2]+'.'+m[1]; (byM[nm]=byM[nm]||[]).push(r);
+    });
+    Object.keys(byM).forEach(function(nm){
+      var sh=sheetFor_(ss,nm); ensureHead_(sh);
+      var last=sh.getLastRow(), seen={};
+      if(last>1){ sh.getRange(2,1,last-1,4).getDisplayValues().forEach(function(x){ seen[strip_(x[0])+'|'+strip_(x[2])+'|'+vn2iso_(x[3])]=1; }); }
+      var add=[], d0=0;
+      byM[nm].forEach(function(r){
+        var k=strip_(r.c)+'|'+strip_(r.t)+'|'+r.d;
+        if(seen[k]){ d0++; return; }
+        seen[k]=1; add.push([String(r.c),String(r.n),String(r.t),iso2vn_(r.d)]);
+      });
+      if(add.length){
+        var need=last+add.length-sh.getMaxRows();
+        if(need>0) sh.insertRowsAfter(sh.getMaxRows(),need+500);
+        sh.getRange(last+1,1,add.length,4).setNumberFormat('@').setValues(add);
+      }
+      SpreadsheetApp.flush();
+      var dates={}; byM[nm].forEach(function(r){ dates[r.d]=1; });
+      var PP={},VV={},TT={};
+      var n2=sh.getLastRow();
+      if(n2>1){ sh.getRange(2,1,n2-1,4).getDisplayValues().forEach(function(x){
+        var d=vn2iso_(x[3]); if(!dates[d]) return;
+        (PP[d]=PP[d]||{})[strip_(x[1])||strip_(x[0])]=1; (VV[d]=VV[d]||{})[strip_(x[0])]=1; TT[d]=(TT[d]||0)+1;
+      }); }
+      Object.keys(dates).forEach(function(d){ stats[d]=[Object.keys(PP[d]||{}).length,Object.keys(VV[d]||{}).length,TT[d]||0]; });
+      sheets.push({sheet:nm,added:add.length,dup:d0}); added+=add.length; dup+=d0;
+    });
+    var done=JSON.parse(P.getProperty('batches')||'[]'); if(b.batch){ done.push(b.batch); }
+    P.setProperty('batches',JSON.stringify(done.slice(-300)));
+    return out_({ok:true,added:added,dup:dup,sheets:sheets,stats:stats,file:ss.getUrl(),fileName:cfg[1]});
+  }catch(err){
+    return out_({ok:false,error:String(err&&err.message||err)});
+  }finally{ lock.releaseLock(); }
+}
+`;
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip=v=>String(v==null?'':v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
+const sp=v=>strip(v).replace(/\s+/g,' ').trim();
+const cyrb=s=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);};
+const vnDate=d=>{const m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'/'+m[2]+'/'+m[1]:(d||'');};
+const nowTxt=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
+const fmtAt=a=>a?a.slice(8,10)+'/'+a.slice(5,7)+'/'+a.slice(0,4)+' '+a.slice(11,16):'—';
+const K=()=>{const k=state.vsmdKq=(state.vsmdKq&&typeof state.vsmdKq==='object')?state.vsmdKq:{};k.stats=(k.stats&&typeof k.stats==='object')?k.stats:{};k.files=Array.isArray(k.files)?k.files:[];return k;};
+const conn=()=>{try{return JSON.parse(localStorage.getItem(CKEY)||'{}')||{};}catch(x){return {};}};
+const setConn=o=>{try{localStorage.setItem(CKEY,JSON.stringify(o));}catch(x){toast('error','Không lưu được','Bộ nhớ thiết bị đã đầy hoặc bị chặn.');}};
+const connected=()=>{const c=conn();return URLRE.test(c.url||'')&&!!c.token;};
+const who=()=>(state&&state.settings&&state.settings.currentUser)||'';
+
+/* ---------- bộ nhớ cục bộ (IndexedDB; không có thì dùng RAM trong phiên) ---------- */
+const mem={days:new Map(),pend:new Map()};let dbp=null,idbOk=true;
+function db(){if(dbp)return dbp;dbp=new Promise((res,rej)=>{try{const q=indexedDB.open('vsmd_kq_v1',1);q.onupgradeneeded=()=>{const d=q.result;d.createObjectStore('days',{keyPath:'id'});d.createObjectStore('pend',{keyPath:'id'});};q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);}catch(x){rej(x);}}).catch(x=>{idbOk=false;return null;});return dbp;}
+const tx=(d,st,mode,fn)=>new Promise((res,rej)=>{const t=d.transaction(st,mode),s=t.objectStore(st);const r=fn(s);t.oncomplete=()=>res(r&&r.result!==undefined?r.result:undefined);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);});
+async function dGet(id){const d=await db();if(!d)return mem.days.get(id)||null;return (await tx(d,'days','readonly',s=>s.get(id)))||null;}
+async function dPut(o){const d=await db();if(!d){mem.days.set(o.id,o);return;}await tx(d,'days','readwrite',s=>s.put(o));}
+async function pAll(){const d=await db();if(!d)return [...mem.pend.values()];return await tx(d,'pend','readonly',s=>s.getAll())||[];}
+async function pPut(o){const d=await db();if(!d){mem.pend.set(o.id,o);return;}await tx(d,'pend','readwrite',s=>s.put(o));}
+async function pDel(id){const d=await db();if(!d){mem.pend.delete(id);return;}await tx(d,'pend','readwrite',s=>s.delete(id));}
+
+/* ---------- nhận diện cột Excel ---------- */
+const HDR_FIELDS={
+ code:{label:'Mã code',exact:['stt ma code','ma code','code','ma so mau','ma mau','ma xn','sample id','sample no','sample number','sampleid','sample','sid','barcode','ma barcode','ma vach','ma benh nhan','ma bn','patient id','patientid','pid'],has:['ma code','ma mau','sample id','sample no','barcode','ma vach'],no:['ten','name','ngay','date','time']},
+ name:{label:'Họ và tên',exact:['ho va ten','ho ten','ten benh nhan','ten bn','ho ten benh nhan','ten nguoi benh','patient name','patientname','name','ten'],has:['ho va ten','ho ten','ten benh nhan','patient name','ten nguoi benh'],no:['ma ','id']},
+ test:{label:'Xét nghiệm',exact:['xet nghiem','ten xet nghiem','test','test name','testname','assay','assay name','item','chi tieu','ten chi tieu','chi tieu xet nghiem','dich vu','ten dich vu','xn'],has:['ten xet nghiem','chi tieu xet nghiem','test name','assay name'],no:['ngay','date','ket qua','result','ma ','gia tri','don vi','unit','tham chieu','range']},
+ date:{label:'Ngày thực hiện',exact:['ngay thang','ngay thuc hien','ngay xet nghiem','ngay chay','ngay chay mau','test date','testdate','test time','date','ngay','thoi gian thuc hien','ngay gio thuc hien','date time','datetime','date/time','ngay gio','thoi gian'],has:['ngay thuc hien','ngay xet nghiem','test date','test time','ngay chay','thoi gian thuc hien'],no:['nhan','sinh','chi dinh','tra','lay','receive','birth','dob','order','collect','report','nhap','duyet']}
+};
+const normH=v=>sp(v).replace(/[^a-z0-9\/]+/g,' ').trim();
+function scoreHdr(f,h){
+ const F=HDR_FIELDS[f],t=normH(h);if(!t)return 0;
+ if(F.no.some(x=>t.indexOf(x)>=0)&&F.exact.indexOf(t)<0)return 0;
+ if(F.exact.indexOf(t)>=0)return 3;
+ if(F.has.some(x=>t.indexOf(x)>=0))return 2;
+ return 0;
+}
+function detectCols(aoa){
+ let err=null,seen=[];
+ for(let r=0;r<Math.min(aoa.length,40);r++){
+  const row=aoa[r]||[];if(!row.some(x=>String(x==null?'':x).trim()!==''))continue;
+  const cols={},amb=[],miss=[];
+  Object.keys(HDR_FIELDS).forEach(f=>{
+   const sc=row.map((h,i)=>({i,s:scoreHdr(f,h)})).filter(x=>x.s>0);
+   if(!sc.length){miss.push(HDR_FIELDS[f].label);return;}
+   const top=Math.max.apply(null,sc.map(x=>x.s)),best=sc.filter(x=>x.s===top);
+   if(best.length>1){amb.push(HDR_FIELDS[f].label+' (cột '+best.map(x=>String(row[x.i]).trim()).join(' / ')+')');return;}
+   cols[f]=best[0].i;
+  });
+  const used=Object.values(cols);
+  if(miss.length===0&&amb.length===0&&new Set(used).size===used.length)return {row:r,cols};
+  const got=Object.keys(cols).length+0;
+  if(!seen.length||got>seen[0].got)seen=[{got,row:r,miss,amb,hdr:row.map(x=>String(x==null?'':x).trim()).filter(Boolean)}];
+ }
+ return {error:true,info:seen[0]||null};
+}
+/* ---------- chuẩn hóa giá trị ---------- */
+function toISO(v){
+ if(v==null||v==='')return '';
+ if(v instanceof Date&&!isNaN(v)){return v.getFullYear()+'-'+String(v.getMonth()+1).padStart(2,'0')+'-'+String(v.getDate()).padStart(2,'0');}
+ if(typeof v==='number'&&isFinite(v)){
+  if(v>20000&&v<80000&&window.XLSX&&XLSX.SSF){const p=XLSX.SSF.parse_date_code(Math.floor(v));if(p&&p.y)return chk(p.y,p.m,p.d);}
+  return '';
+ }
+ const s=String(v).trim();let m;
+ if((m=/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})(?!\d)/.exec(s))){let y=+m[3];if(y<100)y+=2000;return chk(y,+m[2],+m[1]);}
+ if((m=/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})(?!\d)/.exec(s)))return chk(+m[1],+m[2],+m[3]);
+ return '';
+}
+function chk(y,mo,d){const t=new Date(y,mo-1,d);if(t.getFullYear()!==y||t.getMonth()!==mo-1||t.getDate()!==d||y<2000||y>2100)return '';return y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0');}
+const txt=v=>{if(v==null)return '';if(typeof v==='number'&&isFinite(v))return Number.isInteger(v)?String(v):String(v);return String(v).replace(/\s+/g,' ').trim();};
+/* đọc mảng dòng (aoa) → bản ghi + báo cáo; KHÔNG suy đoán nếu thiếu cột/giá trị */
+function parseAoa(aoa){
+ const det=detectCols(aoa);
+ if(det.error)return {error:det.info};
+ const c=det.cols,recs=[],skip=[];let read=0;
+ const hdr=aoa[det.row]||[],used=Object.values(c);
+ const xi=hdr.map((h,i)=>i).filter(i=>used.indexOf(i)<0&&String(hdr[i]==null?'':hdr[i]).trim()!==''&&normH(hdr[i])!=='stt');
+ for(let r=det.row+1;r<aoa.length;r++){
+  const row=aoa[r]||[];
+  if(!row.some(x=>String(x==null?'':x).trim()!==''))continue;
+  read++;
+  const code=txt(row[c.code]),name=txt(row[c.name]),test=txt(row[c.test]),d=toISO(row[c.date]);
+  const lack=[];if(!code)lack.push('Mã code');if(!name)lack.push('Họ và tên');if(!test)lack.push('Xét nghiệm');if(!d)lack.push('Ngày thực hiện (trống hoặc không đọc được)');
+  if(lack.length){skip.push({line:r+1,why:'thiếu '+lack.join(', ')});continue;}
+  recs.push({c:code,n:name,t:test,d,x:xi.map(i=>[txt(hdr[i]),txt(row[i])])});
+ }
+ return {recs,skip,read};
+}
+async function readFile(file){
+ if(!window.XLSX)throw new Error('Chưa tải được mô-đun Excel. Vui lòng kiểm tra kết nối rồi thử lại.');
+ const buf=await file.arrayBuffer();
+ const wb=XLSX.read(buf,{type:'array',raw:true});
+ const out={recs:[],skip:[],read:0,sheets:0,errors:[]};
+ wb.SheetNames.forEach(sn=>{
+  const aoa=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:''});
+  if(!aoa.length)return;
+  const p=parseAoa(aoa);
+  if(p.error){out.errors.push({sheet:sn,info:p.error});return;}
+  out.sheets++;out.recs=out.recs.concat(p.recs);out.read+=p.read;out.skip=out.skip.concat(p.skip.map(x=>({line:x.line,why:x.why,sheet:sn})));
+ });
+ return out;
+}
+/* ---------- nhập vào bộ nhớ + thống kê ---------- */
+async function ingest(mod,recs){
+ const byD=new Map();recs.forEach(r=>{(byD.get(r.d)||byD.set(r.d,[]).get(r.d)).push(r);});
+ const newRows=[],touched=[];let dup=0;
+ for(const [date,list] of byD){
+  const id=mod+'|'+date,day=(await dGet(id))||{id,mod,date,k:[],p:[],c:[]};
+  const ks=new Set(day.k),ps=new Set(day.p),cs=new Set(day.c);
+  list.forEach(r=>{
+   const key=cyrb(sp(r.c)+'|'+sp(r.t));
+   if(ks.has(key)){dup++;return;}
+   ks.add(key);ps.add(cyrb(sp(r.n)||sp(r.c)));cs.add(cyrb(sp(r.c)));newRows.push(r);
+  });
+  day.k=[...ks];day.p=[...ps];day.c=[...cs];await dPut(day);
+  touched.push([date,[day.p.length,day.c.length,day.k.length]]);
+ }
+ const k=K();k.stats[mod]=k.stats[mod]||{};
+ touched.forEach(([date,L])=>{const E=k.stats[mod][date];k.stats[mod][date]=E?[Math.max(E[0],L[0]),Math.max(E[1],L[1]),Math.max(E[2],L[2])]:L;});
+ return {newRows,dup,dates:touched.map(x=>x[0]).sort()};
+}
+/* ---------- đồng bộ Google Drive ---------- */
+let syncing=false;
+async function callAppend(b){
+ const c=conn();
+ const body=JSON.stringify({token:c.token,action:'append',mod:b.mod,batch:b.id,rows:b.rows});
+ let j=null,ne=null;
+ try{const r=await fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});j=await r.json();}catch(x){ne=x;}
+ if(j&&typeof j==='object')return j;
+ try{const r=await fetch(c.url+'?action=has&batch='+encodeURIComponent(b.id)+'&token='+encodeURIComponent(c.token));const k=await r.json();if(k&&k.ok&&k.has)return {ok:true,verified:true};}catch(x){}
+ throw ne||new Error('Không nhận được phản hồi từ Google Drive');
+}
+const ERR={token:'Mã bảo mật không đúng',json:'Dữ liệu gửi lên không hợp lệ',action:'Script chưa đúng phiên bản (action)',module:'Script chưa đúng phiên bản (module)'};
+async function flush(only){
+ if(syncing)return {skipped:true};
+ if(!connected())return {notConnected:true};
+ syncing=true;const res={ok:0,fail:0,added:0,dup:0,err:'',files:{}};
+ try{
+  const list=(await pAll()).filter(b=>!only||b.mod===only).sort((a,b)=>a.ts-b.ts);
+  for(const b of list){
+   try{
+    const r=await callAppend(b);
+    if(!r.ok){res.fail++;res.err=ERR[r.error]||String(r.error||'lỗi không xác định');continue;}
+    await pDel(b.id);res.ok++;res.added+=(r.added||0);res.dup+=(r.dup||0);
+    if(r.stats){const k=K();k.stats[b.mod]=k.stats[b.mod]||{};Object.keys(r.stats).forEach(d=>{k.stats[b.mod][d]=r.stats[d];});}
+    if(r.file)res.files[b.mod]={url:r.file,name:r.fileName,sheets:r.sheets||[]};
+    markFile(b);
+   }catch(x){res.fail++;res.err=(x&&x.message)||'Lỗi mạng';}
+  }
+  if(res.ok)queueSave();
+ }finally{syncing=false;}
+ return res;
+}
+async function markFile(b){
+ if(!b.fid)return;
+ const left=(await pAll()).some(x=>x.fid===b.fid);
+ const f=K().files.find(x=>x.id===b.fid);if(f&&!left)f.sync='ok';
+}
+async function pendCount(mod){return (await pAll()).filter(b=>!mod||b.mod===mod).reduce((n,b)=>n+b.rows.length,0);}
+
+/* ---------- xử lý file người dùng thêm ---------- */
+const last={};   /* kết quả xử lý gần nhất theo module (chỉ trong phiên) */
+let busy=false;
+async function handleFiles(modId,files){
+ const m=BYID[modId];if(!m||!files||!files.length||busy)return;
+ busy=true;last[modId]=[];paint();
+ try{
+  for(const file of files){
+   const R={name:file.name,lines:[],cls:'ok'};last[modId].push(R);
+   try{
+    const p=await readFile(file);
+    if(!p.sheets){
+     R.cls='bad';
+     const info=(p.errors[0]&&p.errors[0].info)||null;
+     R.lines.push('Không nhận diện được cấu trúc file nên chưa nhập dữ liệu nào.');
+     if(info){
+      if(info.miss&&info.miss.length)R.lines.push('Thiếu cột bắt buộc: '+info.miss.join(', ')+'.');
+      if(info.amb&&info.amb.length)R.lines.push('Có nhiều cột trùng nghĩa, hệ thống không tự đoán: '+info.amb.join('; ')+'.');
+      if(info.hdr&&info.hdr.length)R.lines.push('Các cột tìm thấy: '+info.hdr.slice(0,14).join(' | ')+'.');
+     }else R.lines.push('File không có dòng tiêu đề/dữ liệu.');
+     R.lines.push('Cần có đủ 4 cột: Mã code, Họ và tên, Xét nghiệm, Ngày thực hiện.');
+     continue;
+    }
+    const ing=await ingest(modId,p.recs.map(r=>({c:r.c,n:r.n,t:r.t,d:r.d})));
+    if(!m.summaryOnly)keepDetail(modId,p.recs);
+    R.lines.push('Đọc '+p.read+' dòng dữ liệu · hợp lệ '+p.recs.length+' · thêm mới '+ing.newRows.length+' · trùng bỏ qua '+ing.dup+(p.skip.length?' · không hợp lệ '+p.skip.length:'')+'.');
+    if(ing.dates.length)R.lines.push('Ngày thực hiện: '+(ing.dates.length===1?vnDate(ing.dates[0]):vnDate(ing.dates[0])+' → '+vnDate(ing.dates[ing.dates.length-1])+' ('+ing.dates.length+' ngày)')+'.');
+    if(p.errors.length)R.lines.push('Bỏ qua '+p.errors.length+' trang tính không đúng cấu trúc: '+p.errors.map(x=>x.sheet).join(', ')+'.');
+    if(p.skip.length){R.cls='warn';R.lines.push('Dòng không nhập (thiếu dữ liệu bắt buộc): '+p.skip.slice(0,5).map(x=>'dòng '+x.line+' '+x.why).join('; ')+(p.skip.length>5?'; … và '+(p.skip.length-5)+' dòng khác':'')+'.');}
+    const fid=uid('KF');
+    const k=K();k.files.unshift({id:fid,mod:modId,name:file.name,at:nowTxt(),by:who(),read:p.read,add:ing.newRows.length,dup:ing.dup,skip:p.skip.length,sync:ing.newRows.length?'pend':'ok'});
+    if(k.files.length>40)k.files.length=40;
+    (state.audit=state.audit||[]).unshift({id:uid('AU'),time:new Date().toISOString(),user:who(),action:'Nhập kết quả · '+m.label,detail:file.name+' · +'+ing.newRows.length+' dòng'});
+    if(ing.newRows.length){
+     for(let i=0;i<ing.newRows.length;i+=1500)await pPut({id:'B'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),mod:modId,fid,ts:Date.now()+i,rows:ing.newRows.slice(i,i+1500)});
+     if(connected()){
+      R.lines.push('Đang đồng bộ lên Google Drive…');paint();
+      const s=await flush(modId);
+      R.lines.pop();
+      if(s.fail){R.cls=R.cls==='bad'?'bad':'warn';R.lines.push('Chưa đồng bộ được lên Google Drive: '+(s.err||'lỗi')+'. Dữ liệu được giữ lại và sẽ tự đồng bộ lại; có thể bấm “Đồng bộ ngay” ở mục Kết nối dữ liệu kết quả.');}
+      else if(s.ok){const f=s.files[modId];R.lines.push('Đã lưu lên Google Drive'+(f?': file “'+f.name+'”'+(f.sheets.length?' · '+f.sheets.map(x=>'sheet '+x.sheet+' (+'+x.added+' dòng)').join(', '):''):'')+'.');}
+      else if(s.skipped){R.cls='warn';R.lines.push('Đang có một lượt đồng bộ khác chạy; dữ liệu sẽ được đồng bộ ở lượt kế tiếp.');}
+     }else{R.cls=R.cls==='bad'?'bad':'warn';R.lines.push('Chưa đồng bộ Google Drive: thiết bị chưa kết nối. '+ing.newRows.length+' dòng đang chờ — vào “Kết nối dữ liệu kết quả” để kết nối, dữ liệu sẽ tự đồng bộ.');}
+    }else R.lines.push('Không có dòng mới nên không cần đồng bộ Google Drive.');
+    queueSave();
+   }catch(x){console.error(x);R.cls='bad';R.lines.push('Không xử lý được file: '+((x&&x.message)||'lỗi không xác định')+'.');}
+  }
+ }finally{busy=false;paint();}
+ const fin=last[modId]||[];const bad=fin.filter(x=>x.cls==='bad').length,warn=fin.filter(x=>x.cls==='warn').length;
+ toast(bad?'error':(warn?'warning':'success'),bad?'Có file chưa nhập được':(warn?'Đã nhập, cần lưu ý':'Đã nhập và đồng bộ xong'),'Xem chi tiết ở khung “Kết quả xử lý”.');
+}
+
+/* ---------- dữ liệu chi tiết: CHỈ hiển thị trên app, giữ trong RAM của phiên, KHÔNG lưu vào state/Supabase/IndexedDB ---------- */
+const SESS={},sessQ={},SESS_MAX=50000;
+function keepDetail(mod,recs){
+ const mp=SESS[mod]||(SESS[mod]=new Map());
+ recs.forEach(r=>{if(mp.size>=SESS_MAX)return;const k=cyrb(sp(r.c)+'|'+sp(r.t)+'|'+r.d);if(!mp.has(k))mp.set(k,r);});
+}
+function detailHTML(m,date){
+ const mp=SESS[m.id];
+ if(!mp||!mp.size)return '<p class="avs-note">Chưa có dữ liệu chi tiết trong phiên này. Bấm “Thêm file Excel” để xem; dữ liệu này chỉ hiển thị tạm thời và mất khi tải lại trang.</p>';
+ const q=sp(sessQ[m.id]||''),all=[...mp.values()].filter(r=>r.d===date);
+ const list=q?all.filter(r=>sp([r.c,r.n,r.t].concat((r.x||[]).map(a=>a[1])).join(' ')).indexOf(q)>=0):all;
+ if(!all.length)return '<p class="avs-note">Không có dữ liệu chi tiết của ngày '+vnDate(date)+' trong phiên này.</p>';
+ const heads=[];list.forEach(r=>(r.x||[]).forEach(a=>{if(heads.indexOf(a[0])<0&&heads.length<8)heads.push(a[0]);}));
+ const shown=list.slice(0,200);
+ return `<div class="kq-tw"><table class="kq-tbl"><thead><tr><th>Mã code</th><th>Họ và tên</th><th>Xét nghiệm</th><th>Ngày</th>${heads.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${shown.map(r=>{const xm={};(r.x||[]).forEach(a=>{xm[a[0]]=a[1];});return `<tr><td>${esc(r.c)}</td><td>${esc(r.n)}</td><td>${esc(r.t)}</td><td>${vnDate(r.d)}</td>${heads.map(h=>`<td>${esc(xm[h]||'')}</td>`).join('')}</tr>`;}).join('')||`<tr><td colspan="${4+heads.length}" class="vp-empty">Không có dòng nào khớp.</td></tr>`}</tbody></table></div><p class="avs-note">Hiển thị ${shown.length}/${list.length} dòng${q?' khớp tìm kiếm':''} của ngày ${vnDate(date)}${list.length>200?' (chỉ hiện 200 dòng đầu, hãy dùng ô tìm kiếm để thu hẹp)':''}.</p>`;
+}
+/* ---------- giao diện ---------- */
+const sel={};
+const statOf=(mod,date)=>{const s=K().stats[mod]&&K().stats[mod][date];return s?s:[0,0,0];};
+const cur=()=>typeof currentView==='string'?currentView:'';
+function paint(){const v=cur();if(BYVIEW[v]||v===CONNECT)render(v);}
+const pendCache={n:{}};
+async function refreshPend(){const all=await pAll();const n={};all.forEach(b=>{n[b.mod]=(n[b.mod]||0)+b.rows.length;});pendCache.n=n;}
+function renderMod(m){
+ const el=document.getElementById('view-'+m.v);if(!el)return;
+ const date=sel[m.id]||todayISO(),S=statOf(m.id,date),k=K(),days=Object.keys(k.stats[m.id]||{}).sort().reverse().slice(0,45);
+ const pend=pendCache.n[m.id]||0,ok=connected();
+ const files=k.files.filter(f=>f.mod===m.id).slice(0,8);
+ const res=(last[m.id]||[]).map(r=>`<div class="kq-res kq-${r.cls}"><b>${esc(r.name)}</b>${r.lines.map(l=>`<div>${esc(l)}</div>`).join('')}</div>`).join('');
+ const tile=(a,b,c,cls)=>`<div class="dc-tile ${cls||''}"><span>${a}</span><b>${b}</b><small>${c}</small></div>`;
+ el.innerHTML=`<div class="dc-strip kq-strip">
+  ${tile('Tổng số bệnh nhân',S[0],'số bệnh nhân duy nhất trong ngày '+vnDate(date))}
+  ${tile('Tổng số lượt xét nghiệm',S[1],'số lượt (mã code) trong ngày')}
+  ${tile('Tổng số lượng xét nghiệm',S[2],'số xét nghiệm đã thực hiện trong ngày')}
+ </div>
+ <div class="dc-grid">
+  <section class="dc dc-wide"><header><h3>${esc(m.label)}</h3><span class="dc-tag">${esc(FILE_NAME[m.id])}</span></header>
+   <p class="avs-note" style="margin-top:0">${esc(m.sub)}.${m.summaryOnly?' Ứng dụng chỉ hiển thị số liệu tổng hợp, không hiển thị danh sách bệnh nhân.':''}</p>
+   <div class="vp-bar"><button class="btn primary" onclick="VP.kqPick('${m.id}')" ${busy?'disabled':''}>${busy?'Đang xử lý…':'Thêm file Excel'}</button>
+    <input type="file" id="kq-file-${m.id}" accept=".xlsx,.xls,.csv" multiple style="display:none" onchange="VP.kqFiles('${m.id}',this)">
+    <label class="vs-fld kq-date"><span class="vs-lb">Xem thống kê theo ngày</span><input type="date" id="kq-date-${m.id}" value="${esc(date)}" onchange="VP.kqDate('${m.id}',this.value)"></label>
+    <button class="btn ghost" onclick="VP.kqDate('${m.id}','')">Hôm nay</button></div>
+   <p class="avs-note">Chỉ cần thêm file Excel: hệ thống tự nhận diện cột (Mã code, Họ và tên, Xét nghiệm, Ngày thực hiện), tính thống kê và đồng bộ lên Google Drive (chỉ đúng 4 cột này, sheet theo tháng). Tải lại cùng một file không bị cộng trùng.</p>
+   <p class="avs-note"><b>Google Drive:</b> ${ok?'<span class="kq-okc">đã kết nối</span>':'<span class="kq-warnc">chưa kết nối</span> (vào “Kết nối dữ liệu kết quả”)'}${pend?` · <span class="kq-warnc">${pend} dòng đang chờ đồng bộ</span>`:' · không có dòng chờ'}</p>
+  </section>
+  ${res?`<section class="dc dc-wide"><header><h3>Kết quả xử lý</h3></header>${res}</section>`:''}
+  <section class="dc"><header><h3>Thống kê theo ngày</h3><span class="dc-tag">${days.length} ngày gần nhất</span></header>
+   <div class="kq-tw"><table class="kq-tbl"><thead><tr><th>Ngày</th><th>Bệnh nhân</th><th>Lượt XN</th><th>Số lượng XN</th></tr></thead><tbody>${days.length?days.map(d=>{const s=k.stats[m.id][d];return `<tr class="${d===date?'sel':''}" onclick="VP.kqDate('${m.id}','${d}')" style="cursor:pointer"><td>${vnDate(d)}</td><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td></tr>`;}).join(''):'<tr><td colspan="4" class="vp-empty">Chưa có dữ liệu. Bấm “Thêm file Excel” để bắt đầu.</td></tr>'}</tbody></table></div>
+   <p class="avs-note">Bệnh nhân: tính một lần theo họ tên trong ngày. Lượt xét nghiệm: số mã code khác nhau. Số lượng xét nghiệm: tổng xét nghiệm đã thực hiện (mã code + xét nghiệm, không trùng).</p></section>
+  ${m.summaryOnly?'':`<section class="dc dc-wide"><header><h3>Dữ liệu chi tiết ngày ${vnDate(date)}</h3><span class="dc-tag">chỉ hiển thị trên ứng dụng · không lưu vào hệ thống</span></header>
+   <label class="vs-fld"><span class="vs-lb">Tìm theo mã code, họ tên, xét nghiệm…</span><input type="text" id="kq-q-${m.id}" value="${esc(sessQ[m.id]||'')}" oninput="VP.kqQ('${m.id}',this.value)" autocomplete="off"></label>
+   <div id="kq-detail-${m.id}">${detailHTML(m,date)}</div>
+   <p class="avs-note">Gồm cả các cột khác trong file Excel (kết quả, chỉ số…). Dữ liệu này chỉ nằm tạm trong bộ nhớ trình duyệt của phiên làm việc để xem, không lưu vào ứng dụng hay Supabase (bản chuẩn đã lưu trên Google Drive) nên mất khi tải lại trang.</p></section>`}
+  <section class="dc"><header><h3>File đã thêm gần đây</h3></header>
+   <div class="kq-tw"><table class="kq-tbl"><thead><tr><th>Thời gian</th><th>File</th><th>Mới</th><th>Trùng</th><th>Drive</th></tr></thead><tbody>${files.length?files.map(f=>`<tr><td>${fmtAt(f.at.replace(' ','T'))}</td><td>${esc(f.name)}</td><td>${f.add}</td><td>${f.dup}</td><td>${f.sync==='ok'?'<span class="kq-okc">Đã lưu</span>':'<span class="kq-warnc">Chờ đồng bộ</span>'}</td></tr>`).join(''):'<tr><td colspan="5" class="vp-empty">Chưa có file nào.</td></tr>'}</tbody></table></div></section>
+ </div>`;
+}
+function renderConnect(){
+ const el=document.getElementById('view-'+CONNECT);if(!el)return;
+ const c=conn(),ok=connected(),total=Object.values(pendCache.n).reduce((a,b)=>a+b,0);
+ const stat=window.__kqStat||'';
+ el.innerHTML=`<div class="dc-strip kq-strip">
+  <div class="dc-tile ${ok?'t-ok':'t-warn'}"><span>Kết nối Google Drive</span><b>${ok?'Đã nhập':'Chưa kết nối'}</b><small>${ok?'Web App Google Apps Script':'cần cài script một lần'}</small></div>
+  <div class="dc-tile ${total?'t-warn':'t-ok'}"><span>Dòng chờ đồng bộ</span><b>${total}</b><small>${total?'sẽ tự đồng bộ khi kết nối':'đã đồng bộ hết'}</small></div>
+  <div class="dc-tile"><span>Số module</span><b>7</b><small>6 miễn dịch/dị nguyên/khác · 1 vi sinh</small></div>
+ </div>
+ <div class="dc-grid">
+  <section class="dc dc-wide"><header><h3>Thư mục Google Drive</h3></header>
+   <div class="vp-bar"><button class="btn primary" onclick="VP.kqOpen('md')">Quản lý xét nghiệm miễn dịch</button><button class="btn primary" onclick="VP.kqOpen('vs')">Quản lý xét nghiệm vi sinh</button></div>
+   <p class="avs-note">Nút 1 mở thư mục lưu 6 file: Kết quả iFlash 9000, DxI 800, 108 dị nguyên, 53 dị nguyên, Test nhanh&Test nước, Giun sán. Nút 2 mở thư mục lưu file Kết quả xét nghiệm Vi sinh. Mỗi file có sheet theo tháng (T11.2026, T12.2026, T01.2027…) và chỉ có 4 cột: STT (Mã code), Họ và tên, Xét nghiệm, Ngày tháng.</p></section>
+  <section class="dc dc-wide"><header><h3>Kết nối đồng bộ</h3><span class="dc-tag">${ok?'đã lưu trên thiết bị':'chưa kết nối'}</span></header>
+   <div class="vs-grid ml-grid"><label class="vs-fld vs-w2"><span class="vs-lb">Địa chỉ Web App (…/exec)</span><input id="kqUrl" type="url" value="${esc(c.url||'')}" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label><label class="vs-fld"><span class="vs-lb">Mã bảo mật (TOKEN trong script)</span><input id="kqToken" type="password" value="${esc(c.token||'')}" autocomplete="off"></label></div>
+   <div class="vp-bar"><button class="btn primary" onclick="VP.kqSaveConn()">Lưu kết nối</button><button class="btn" onclick="VP.kqCheck()">Kiểm tra kết nối &amp; quyền ghi</button><button class="btn" onclick="VP.kqSync()">Đồng bộ ngay</button>${ok?'<button class="btn ghost" onclick="VP.kqClear()">Xóa kết nối</button>':''}</div>
+   <p class="avs-note" id="kqStat">${esc(stat)||(ok?'Bấm “Kiểm tra kết nối &amp; quyền ghi” để xem trạng thái.':'Chưa kết nối: dữ liệu vẫn được thống kê trong ứng dụng và giữ ở trạng thái chờ đồng bộ.')}</p></section>
+  <section class="dc dc-wide"><details class="card vs-proc" ${ok?'':'open'}><summary>Hướng dẫn cài đặt đồng bộ Google Drive (làm một lần)</summary><ol><li>Đăng nhập <b>script.google.com</b> bằng tài khoản Google <b>có quyền chỉnh sửa</b> cả hai thư mục Drive nói trên → Dự án mới → xóa mã mẫu và dán mã bên dưới. Đổi dòng <code>TOKEN</code> thành một mã bí mật riêng.</li><li>Triển khai → Triển khai mới → loại <b>Ứng dụng web</b> → Thực thi với tư cách: <b>Tôi</b>; Quyền truy cập: <b>Bất kỳ ai</b> → Triển khai → cấp quyền Drive/Sheets khi được hỏi → sao chép địa chỉ kết thúc bằng <code>/exec</code>.</li><li>Dán địa chỉ và mã bảo mật vào khung “Kết nối đồng bộ” ở trên → Lưu kết nối → Kiểm tra kết nối &amp; quyền ghi.</li></ol>
+   <div class="vp-bar"><button class="btn" onclick="VP.kqCopy()">Sao chép mã script</button></div><textarea id="kqCode" class="ml-code" rows="10" readonly>${esc(GAS)}</textarea>
+   <p class="avs-note">Script tự tạo file (Google Trang tính) trong đúng thư mục ở lần đầu, các lần sau chỉ bổ sung dòng mới vào sheet của tháng, sang tháng mới tự tạo sheet mới; không ghi đè hay xóa dữ liệu cũ và tự bỏ qua dòng trùng. Ứng dụng chỉ báo “Đã lưu lên Google Drive” khi script xác nhận đã ghi. Địa chỉ Web App và mã bảo mật chỉ lưu trên thiết bị này.</p></details></section>
+ </div>`;
+}
+function render(v){
+ refreshPend().then(()=>{
+  const x=v||cur();
+  if(BYVIEW[x])renderMod(BYVIEW[x]);else if(x===CONNECT)renderConnect();
+ });
+}
+
+/* ---------- thao tác ---------- */
+VP.kqPick=id=>{const f=document.getElementById('kq-file-'+id);if(f){f.value='';f.click();}};
+VP.kqFiles=(id,inp)=>{const fl=inp&&inp.files?[...inp.files]:[];if(fl.length)handleFiles(id,fl);};
+VP.kqQ=(id,v)=>{sessQ[id]=v;const m=BYID[id],box=document.getElementById('kq-detail-'+id);if(m&&box)box.innerHTML=detailHTML(m,sel[id]||todayISO());};
+VP.kqDate=(id,d)=>{sel[id]=d||todayISO();paint();};
+VP.kqOpen=g=>{window.open(FOLDER_URL[g],'_blank','noopener');};
+VP.kqCopy=async()=>{try{await navigator.clipboard.writeText(GAS);toast('success','Đã sao chép mã script','Dán vào Google Apps Script.');}catch(x){const t=document.getElementById('kqCode');if(t){t.select();document.execCommand&&document.execCommand('copy');toast('success','Đã chọn mã script','Nhấn Ctrl+C để sao chép.');}}};
+const rv=id=>{const x=document.getElementById(id);return x?String(x.value).trim():'';};
+VP.kqSaveConn=()=>{const u=rv('kqUrl'),t=rv('kqToken');if(!URLRE.test(u)){toast('warning','Địa chỉ chưa đúng','Địa chỉ phải dạng https://script.google.com/macros/s/…/exec');return;}if(!t){toast('warning','Thiếu mã bảo mật','Nhập đúng mã đã đặt trong script.');return;}setConn({url:u,token:t});toast('success','Đã lưu kết nối','Đã lưu trên thiết bị này. Bấm “Kiểm tra kết nối & quyền ghi” để xác nhận.');window.__kqStat='';render(CONNECT);flush().then(s=>{if(s&&s.ok){toast('success','Đã đồng bộ dữ liệu chờ',s.added+' dòng mới đã lưu lên Google Drive.');render(CONNECT);}});};
+VP.kqClear=()=>{if(!confirm('Xóa kết nối Google Drive khỏi thiết bị này?'))return;setConn({});window.__kqStat='';render(CONNECT);};
+VP.kqCheck=async()=>{const c=conn();if(!connected()){toast('warning','Chưa kết nối','Nhập địa chỉ Web App và mã bảo mật trước.');return;}const box=document.getElementById('kqStat');if(box)box.textContent='Đang kiểm tra…';
+ try{const r=await fetch(c.url+'?action=status&token='+encodeURIComponent(c.token));const j=await r.json();if(!j.ok)throw new Error(ERR[j.error]||j.error||'lỗi');
+  const f=j.folders||{};const part=(k,n)=>f[k]&&f[k].ok?(n+': '+(f[k].canEdit?'có quyền ghi ✓':'CHỈ ĐỌC — cần quyền chỉnh sửa')):(n+': không truy cập được thư mục');
+  window.__kqStat='Kết nối tốt · '+part('md','Thư mục miễn dịch')+' · '+part('vs','Thư mục vi sinh');}
+ catch(x){window.__kqStat='Không đọc được trạng thái: '+((x&&x.message)||'lỗi')+'. Kiểm tra địa chỉ, mã bảo mật và quyền truy cập “Bất kỳ ai”.';}
+ const b2=document.getElementById('kqStat');if(b2)b2.textContent=window.__kqStat;};
+VP.kqSync=async()=>{if(!connected()){toast('warning','Chưa kết nối','Nhập địa chỉ Web App và mã bảo mật trước.');return;}
+ const n=await pendCount();if(!n){toast('info','Không có dòng chờ','Mọi dữ liệu đã được đồng bộ.');return;}
+ toast('info','Đang đồng bộ',n+' dòng đang gửi lên Google Drive…');const s=await flush();
+ if(s.skipped)toast('warning','Đang đồng bộ','Một lượt đồng bộ khác đang chạy.');
+ else if(s.fail)toast('error','Chưa đồng bộ hết',(s.err||'Lỗi')+' · đã lưu '+s.ok+' lượt, còn '+s.fail+' lượt chờ.');
+ else toast('success','Đã đồng bộ lên Google Drive','Đã lưu '+s.added+' dòng mới.');
+ render(CONNECT);};
+
+/* ---------- đăng ký vào ứng dụng ---------- */
+const KMOD={id:'kq',n:'Quản lý kết quả',go:'kq-iflash',g:[
+ ['Kết quả miễn dịch',['kq-iflash','kq-dxi']],
+ ['Kết quả dị nguyên',['kq-a108','kq-a53']],
+ ['Xét nghiệm khác',['kq-rapid','kq-worm']],
+ ['Kết quả Vi sinh',['kq-micro']],
+ ['Kết nối dữ liệu kết quả',[CONNECT]]]};
+MODS.push(KMOD);
+MI.kq='M9 3h6v3H9zM6 5h12v16H6zM9 18v-3M12 18v-6M15 18v-4';
+KQ.forEach(m=>{flat[m.v]=I(m.v,m.label,m.ic());NEWV.push(m.v);VIEW_META[m.v]=['Quản lý kết quả · '+m.label,m.sub];});
+flat[CONNECT]=I(CONNECT,'Kết nối dữ liệu kết quả',iconBox());NEWV.push(CONNECT);
+VIEW_META[CONNECT]=['Kết nối dữ liệu kết quả','Mở thư mục Google Drive và kết nối đồng bộ kết quả xét nghiệm'];
+const _rv9=renderView;renderView=function(x){if(BYVIEW[x]||x===CONNECT){render(x);return;}_rv9(x);};
+{const st=document.createElement('style');st.textContent=`
+.kq-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:720px){.kq-strip{grid-template-columns:1fr}}
+[id^="view-kq-"] .vs-fld input,[id^="view-kq-"] .vs-fld textarea{padding:9px 11px;border:1px solid var(--border-strong);border-radius:10px;font:14px inherit;font-family:inherit;background:var(--surface);color:var(--text);width:100%;box-sizing:border-box}
+[id^="view-kq-"] .kq-date{display:inline-grid;gap:2px;min-width:180px;margin:0 8px}
+[id^="view-kq-"] .kq-tw{overflow-x:auto}
+.kq-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.kq-tbl th,.kq-tbl td{padding:7px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.kq-tbl th{font-size:12px;color:var(--text-muted);font-weight:700;white-space:nowrap}
+.kq-tbl tr.sel{background:var(--surface-2,rgba(0,0,0,.04))}
+.kq-res{border:1px solid var(--border);border-left:4px solid var(--success);border-radius:10px;padding:9px 12px;margin-top:8px;font-size:13px;line-height:1.5}
+.kq-res.kq-warn{border-left-color:var(--warning)}.kq-res.kq-bad{border-left-color:var(--danger)}
+.kq-okc{color:var(--success);font-weight:700}.kq-warnc{color:var(--warning);font-weight:700}
+.mod-btn[onclick*="'kq'"]{--h:var(--ac-cyan)}
+`;document.head.appendChild(st);}
+/* đồng bộ nền: thiết bị đã kết nối tự đẩy dữ liệu chờ lên Drive */
+setInterval(async()=>{try{if(!connected()||syncing||busy)return;const n=await pendCount();if(!n)return;const s=await flush();if(s&&s.ok){queueSave();const v=cur();if(BYVIEW[v]||v===CONNECT)render(v);}}catch(x){}},90000);
 })();
 
 /* bộ canh: đảm bảo thanh phân hệ, menu và Dashboard luôn đúng kể cả khi mã khác ghi đè hàm go */
