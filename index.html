@@ -17450,6 +17450,8 @@ html.td-combo-full .td-combo>select.td-combo-pick{left:0;right:0;width:100%;poin
     const md=[],vs=[],flex=[];
     list.forEach(n=>{const u=UNIT_OF[nameKey(n)]||'BOTH';if(u==='MD')md.push(n);else if(u==='VS')vs.push(n);else flex.push(n);});
     flex.forEach(n=>{if(!md.length)md.push(n);else if(!vs.length)vs.push(n);else (md.length<=vs.length?md:vs).push(n);});
+    /* 2 người làm ngoài giờ cùng nhóm: mỗi người 1 ô (trái - phải), không gộp chung 1 ô */
+    if(md.length+vs.length===2&&(md.length===2||vs.length===2)){const all=md.concat(vs);return {md:[all[0]],vs:[all[1]]};}
     return {md,vs};
   }
   function buildForm(y,m,rows){
