@@ -2353,6 +2353,41 @@ function cloudDedupeChemicalMD(arr){
   return dup?out:arr;
 }
 /* Gộp dữ liệu trình duyệt (localSt) vào bản cloud vừa tải (remoteSt). Trả về {state, rep}. */
+/* ===== Khối dữ liệu dạng "một cục" (QC môi trường / thuốc nhuộm / thuốc thử...): không để bản RỖNG/mặc định của máy này đè lên dữ liệu thật trên cloud ===== */
+function cloudKvEmpty(v){
+  if(v===undefined||v===null) return true;
+  if(Array.isArray(v)) return v.every(cloudKvEmpty);
+  if(typeof v==='object') return Object.keys(v).every(k=>cloudKvEmpty(v[k]));
+  if(typeof v==='string') return v.trim()==='';
+  return false;
+}
+const CLOUD_KV_ROWS={qcDyeMedia:['dyeRows','mediaRows'],qcReagent:['rows']};
+/* Gộp 2 phiếu bản (máy này + cloud) cho các khối trên: giữ mọi phiếu của cả hai phía, phiếu trùng mã tạo/ngày thì lấy bản sửa sau cùng. */
+function cloudKvUnion(k,lv,rv){
+  const rowFields=CLOUD_KV_ROWS[k];
+  if(!rowFields||!lv||!rv||typeof lv!=='object'||typeof rv!=='object'||Array.isArray(lv)||Array.isArray(rv)) return null;
+  const out=JSON.parse(JSON.stringify(rv));
+  Object.keys(lv).forEach(f=>{
+    const a=lv[f],b=out[f];
+    if(rowFields.includes(f)){
+      const merged=Array.isArray(b)?b.slice():[], sig=new Set(merged.map(r=>JSON.stringify(r)));
+      const idx=new Map(); merged.forEach((r,i)=>{ if(r&&r.createdAt) idx.set(String(r.createdAt),i); });
+      (Array.isArray(a)?a:[]).forEach(r=>{
+        const sg=JSON.stringify(r); if(sig.has(sg)) return;
+        const ck=r&&r.createdAt?String(r.createdAt):null;
+        if(ck&&idx.has(ck)){ const i=idx.get(ck),o=merged[i]; if(String((r&&r.updatedAt)||'')>=String((o&&o.updatedAt)||'')) merged[i]=r; return; }
+        merged.push(r); sig.add(sg); if(ck) idx.set(ck,merged.length-1);
+      });
+      out[f]=merged;
+    }else if(Array.isArray(a)){
+      const m=Array.isArray(b)?b.slice():[], sg=new Set(m.map(x=>JSON.stringify(x)));
+      a.forEach(x=>{ if(!sg.has(JSON.stringify(x))){ m.push(x); sg.add(JSON.stringify(x)); } }); out[f]=m;
+    }else if(a&&typeof a==='object'){
+      out[f]=Object.assign({},a,(b&&typeof b==='object'&&!Array.isArray(b))?b:{});
+    }else if(b===undefined||cloudKvEmpty(b)){ out[f]=a; }
+  });
+  return out;
+}
 function cloudMergeLocalFirst(localSt,remoteSt){
   const rep={added:0,updated:0,renamed:0,dedup:0,kv:0,droppedDeleted:0,keptRemote:0,items:[],conflicts:[]};
   const out=remoteSt;
@@ -2424,8 +2459,14 @@ function cloudMergeLocalFirst(localSt,remoteSt){
     if(k==='meta') return;
     const lh=cloudHash(lv); if(lh===cloudHash(out[k])) return;
     const known=snap?snap[key]:undefined;
-    if(known!==undefined){ if(sh(lh)===known) return; out[k]=lv; rep.kv++; return; }
-    if(offline){ out[k]=lv; rep.kv++; }
+    if(known!==undefined){
+      if(sh(lh)===known) return;
+      if(sh(cloudHash(out[k]))===known){ out[k]=lv; rep.kv++; return; } /* chỉ máy này sửa (kể cả xóa hết phiếu) */
+      if(cloudKvEmpty(lv)) return; /* bản trên máy này rỗng còn cloud đã có thay đổi -> giữ cloud */
+      const u=cloudKvUnion(k,lv,out[k]); out[k]=u||lv; rep.kv++; return; /* cả 2 phía cùng sửa -> gộp phiếu */
+    }
+    if(cloudKvEmpty(lv)) return; /* bản trên máy này rỗng/mặc định -> giữ dữ liệu thật trên cloud */
+    if(offline){ const u=cloudKvUnion(k,lv,out[k]); out[k]=u||lv; rep.kv++; }
   });
   try{ out.chemicalMD=cloudDedupeChemicalMD(out.chemicalMD); }catch(e){ console.warn('Gộp Hóa chất MD trùng ngày',e); }
   /* Bộ đếm mã phiếu: luôn lấy số lớn nhất để không cấp trùng mã. */
@@ -2654,7 +2695,7 @@ async function cloudApplyPending(){
       }
       if(r.record_id==='clsDraft' && onCls) return;
       const lh=cloudLocalHashOf('_kv',r.record_id);
-      if(lh!==undefined && lh!==cloudSnap.get(key)) return; /* máy này đang có thay đổi chưa lưu ở mục này -> giữ bản đang nhập */
+      if(lh!==undefined && lh!==cloudSnap.get(key) && !cloudKvEmpty(state[r.record_id])) return; /* máy này đang có thay đổi chưa lưu ở mục này -> giữ bản đang nhập (bản rỗng/mặc định thì nhận dữ liệu từ cloud) */
       if(r.deleted){ delete state[r.record_id]; cloudSnap.delete(key); } else { state[r.record_id]=vsmdKeepIdentity(r.record_id,r.payload); cloudSnap.set(key,h); }
       changed=true; return;
     }
