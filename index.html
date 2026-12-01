@@ -17476,7 +17476,8 @@ html.td-combo-full .td-combo>select.td-combo-pick{left:0;right:0;width:100%;poin
     const summary=(rows||[]).map((r,i)=>({r,i})).filter(o=>o.r&&o.r.duty&&o.r.duty.length)
       .sort((a,b)=>(order(a.r)-order(b.r))||(a.i-b.i))
       .map(o=>{const nLe=o.r.duty.filter(x=>!!holLabel(x)).length,nWe=o.r.duty.filter(x=>!holLabel(x)&&isWeekend(x)).length;return {name:o.r.name,short:short(o.r.name),wd:o.r.duty.length-nWe-nLe,we:nWe,le:nLe};});
-    const outside=days.filter(d=>(d.md.length||d.vs.length)).map((d,i)=>({stt:i+1,dateText:d.dateText,md:d.md.join(', '),vs:d.vs.join(', ')}));
+    /* Bảng làm ngoài giờ: 2 người cùng nhóm thì tách mỗi người 1 ô */
+    const outside=days.filter(d=>(d.md.length||d.vs.length)).map((d,i)=>{let a=d.md.slice(),b=d.vs.slice();const all=a.concat(b);if(all.length===2&&(a.length===2||b.length===2)){a=[all[0]];b=[all[1]];}return {stt:i+1,dateText:d.dateText,md:a.join(', '),vs:b.join(', ')};});
     return {y,m,title:'THÁNG '+m+'/'+y,days,summary,outside};
   }
 
