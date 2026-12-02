@@ -381,6 +381,7 @@
     scan:scanState,
     verify:function(){verifyStored('runtime');},
     snapshots:function(){return idbLatest('snap').then(function(a){return a.map(function(x){return {time:new Date(x.t).toISOString(),reason:x.reason,size:x.len};});});},
+    snapshotsFull:function(){return idbLatest('snap');},
     restoreLatest:function(c,a){return restoreLatest(c,a);}
   };
 })();
@@ -19913,6 +19914,95 @@ flat.storage={id:'storage',label:'Dung lượng & lưu trữ',icon:iconBox()};
 VIEW_META.storage=['Dung lượng & lưu trữ','Giới hạn gói Supabase Free và dung lượng dữ liệu quan trọng đang dùng'];
 const dl=(name,obj)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'}));a.download=name;a.click();};
 VP.backup=()=>dl('smart-vsmd-backup-'+todayISO()+'.json',vsmdStateNoAudit());
+
+/* ----- Khôi phục dữ liệu: chỉ THÊM phiếu đang thiếu, KHÔNG ghi đè phiếu hiện có (từ file JSON hoặc bản chụp an toàn) ----- */
+const RC_COLL=CLOUD_RECORD_COLLECTIONS.filter(c=>c!=='audit'),RC_KV=['qcDyeMedia','qcReagent'];
+const RC_DANGER=/<\s*\/?\s*(script|iframe|object|embed)\b|javascript\s*:|<[^>]{0,200}\bon(error|load|focus|mouseover|toggle|animationstart)\s*=/i;
+const rcRows=(k,v)=>(CLOUD_KV_ROWS[k]||[]).reduce((n,f)=>n+(v&&Array.isArray(v[f])?v[f].length:0),0);
+function rcKvUnion(k,sv,cur){
+  const fields=CLOUD_KV_ROWS[k];if(!fields||!sv||typeof sv!=='object')return null;
+  const out=JSON.parse(JSON.stringify(cur&&typeof cur==='object'?cur:{}));
+  Object.keys(sv).forEach(f=>{
+    const a=sv[f],b=out[f];
+    if(fields.includes(f)){
+      const m=Array.isArray(b)?b.slice():[],sig=new Set(m.map(x=>JSON.stringify(x))),ck=new Set(m.filter(x=>x&&x.createdAt).map(x=>String(x.createdAt)));
+      (Array.isArray(a)?a:[]).forEach(x=>{const g=JSON.stringify(x);if(sig.has(g))return;if(x&&x.createdAt&&ck.has(String(x.createdAt)))return;m.push(JSON.parse(g));sig.add(g);if(x&&x.createdAt)ck.add(String(x.createdAt));});
+      out[f]=m;
+    }else if(Array.isArray(a)){const m=Array.isArray(b)?b.slice():[],sg=new Set(m.map(x=>JSON.stringify(x)));a.forEach(x=>{if(!sg.has(JSON.stringify(x))){m.push(x);sg.add(JSON.stringify(x));}});out[f]=m;}
+    else if(a&&typeof a==='object'){out[f]=Object.assign({},a,(b&&typeof b==='object'&&!Array.isArray(b))?b:{});}
+    else if(b===undefined||b===null||b===''){out[f]=a;}
+  });
+  return out;
+}
+function rcPlan(src){
+  const plan={coll:[],kv:[],total:0,tomb:0,maxN:0};
+  if(!src||typeof src!=='object'||Array.isArray(src))return plan;
+  RC_COLL.forEach(c=>{
+    const a=Array.isArray(src[c])?src[c]:[];if(!a.length)return;
+    const cur=Array.isArray(state[c])?state[c]:[];
+    const ids=new Set(cloudIdsOf(cur).filter(x=>x!==null)),sigs=new Set(cur.filter(x=>x&&typeof x==='object').map(x=>cloudHash(x))),add=[];
+    a.forEach(r=>{
+      if(!r||typeof r!=='object'||Array.isArray(r))return;
+      const id=cloudIdsOf([r])[0],h=cloudHash(r);
+      if(id===null||ids.has(id)||sigs.has(h))return;
+      ids.add(id);sigs.add(h);add.push(r);
+      if(cloudTombs.has(c+'|'+id))plan.tomb++;
+      const m=/(\d+)$/.exec(String(r.id||''));if(m)plan.maxN=Math.max(plan.maxN,+m[1]);
+    });
+    if(add.length){plan.coll.push({c,add});plan.total+=add.length;}
+  });
+  RC_KV.forEach(k=>{
+    const sv=src[k];if(!sv||typeof sv!=='object'||cloudKvEmpty(sv))return;
+    const cur=(state[k]&&typeof state[k]==='object')?state[k]:null,merged=rcKvUnion(k,sv,cur);
+    const n=merged?rcRows(k,merged)-rcRows(k,cur):0;
+    if(n>0){plan.kv.push({k,merged,n});plan.total+=n;}
+  });
+  return plan;
+}
+function rcApply(plan,label){
+  plan.coll.forEach(g=>{if(!Array.isArray(state[g.c]))state[g.c]=[];g.add.forEach(r=>state[g.c].push(JSON.parse(JSON.stringify(r))));});
+  plan.kv.forEach(x=>{state[x.k]=x.merged;});
+  state.meta=state.meta||{};state.meta.lastId=Math.max(Number(state.meta.lastId)||0,plan.maxN);
+  if(plan.tomb){try{cloudMarkOfflineEdit();}catch(x){}}
+  (state.audit=state.audit||[]).unshift({id:uid('AU'),time:new Date().toISOString(),user:(state.settings&&state.settings.currentUser)||'',action:'Khôi phục phiếu thiếu',detail:plan.total+' phiếu từ '+label});
+  queueSave();
+}
+function rcAsk(src,label){
+  if(!isAdm()){toast('warning','Không đủ quyền','Chỉ Trưởng khoa hoặc Quản trị hệ thống được khôi phục dữ liệu.');return;}
+  const plan=rcPlan(src);
+  if(!plan.total){toast('info','Không có phiếu nào thiếu','Mọi phiếu trong '+label+' đã có sẵn trong app.');return;}
+  const lines=plan.coll.map(g=>'• '+VNK(g.c)+': '+g.add.length+' phiếu').concat(plan.kv.map(x=>'• '+VNK(x.k)+': '+x.n+' phiếu'));
+  if(!confirm('Từ '+label+', sẽ THÊM '+plan.total+' phiếu đang thiếu (không ghi đè phiếu hiện có):\n'+lines.join('\n')+'\n\nTiếp tục?'))return;
+  rcApply(plan,label);renderStorage();
+  toast('success','Đã khôi phục','Đã thêm '+plan.total+' phiếu đang thiếu. Dữ liệu sẽ tự đồng bộ lên cloud.');
+}
+VP.restoreFile=inp=>{
+  const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
+  if(f.size>30*1048576){toast('warning','File quá lớn','Chỉ nhận file JSON tối đa 30 MB.');return;}
+  const rd=new FileReader();
+  rd.onload=()=>{
+    const txt=String(rd.result||'');
+    if(RC_DANGER.test(txt)){toast('warning','File không an toàn','File chứa mã script nên bị từ chối.');return;}
+    let o;try{o=JSON.parse(txt);}catch(x){toast('warning','File không hợp lệ','Không đọc được file JSON.');return;}
+    const src=(o&&o.data&&typeof o.data==='object'&&!Array.isArray(o.data)&&(o.cutoff||o.exportedAt))?o.data:o;
+    rcAsk(src,'file "'+f.name+'"');
+  };
+  rd.readAsText(f);
+};
+let rcSnaps=[];
+VP.snapList=async()=>{
+  const box=document.getElementById('vpSnapBox');if(!box)return;
+  if(!window.SMART_SECURITY||typeof window.SMART_SECURITY.snapshotsFull!=='function'){box.innerHTML='<div class="vp-empty">Không đọc được bản chụp an toàn trên trình duyệt này.</div>';return;}
+  box.innerHTML='<div class="vp-empty">Đang đọc các bản chụp…</div>';
+  let list=[];try{list=await window.SMART_SECURITY.snapshotsFull();}catch(x){}
+  rcSnaps=[];
+  const rows=list.slice(0,6).map((s,i)=>{
+    let o=null;try{o=JSON.parse(s.raw);}catch(x){}rcSnaps.push(o);
+    const n=k=>(o&&Array.isArray(o[k]))?o[k].length:'—';
+    return `<tr><td>${new Date(s.t).toLocaleString('vi-VN')}</td><td>${e(s.reason||'')}</td><td>${Math.round((s.len||0)/1024)} KB</td><td>${n('externalQC')}</td><td>${n('results')}</td><td>${n('virologyTCResults')} + ${n('virologyTDResults')}</td><td>${n('rapidWaterResults')}</td><td>${o?rcRows('qcDyeMedia',o.qcDyeMedia)+rcRows('qcReagent',o.qcReagent):'—'}</td><td>${n('clsReports')}</td><td><button class="btn sm" onclick="VP.snapMerge(${i})"${o?'':' disabled'}>Gộp phiếu thiếu</button></td></tr>`;});
+  box.innerHTML=rows.length?`<div class="card vp-wrap" style="margin-top:10px"><table class="vp-table"><thead><tr><th scope="col">Thời điểm</th><th scope="col">Lý do chụp</th><th scope="col">Dung lượng</th><th scope="col">Ngoại kiểm</th><th scope="col">QC miễn dịch</th><th scope="col">Vi sinh (TC + TĐ)</th><th scope="col">Test nhanh &amp; nước</th><th scope="col">QC môi trường / nhuộm / thuốc thử</th><th scope="col">Báo cáo trực</th><th scope="col"></th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`:'<div class="vp-empty">Máy/trình duyệt này chưa có bản chụp an toàn nào.</div>';
+};
+VP.snapMerge=i=>{const o=rcSnaps[i];if(!o)return;rcAsk(o,'bản chụp an toàn');};
 VP.purge=()=>{if(!isAdm()){toast('warning','Không đủ quyền','Chỉ Trưởng khoa hoặc Quản trị hệ thống được dọn dữ liệu.');return;}
   const m=+document.getElementById('vpMon').value||12,c=new Date();c.setMonth(c.getMonth()-m);const cut=c.toISOString().slice(0,10),out={},keep=(k,r)=>{const d=dateOf(r);return !d||d>=cut||(k==='alerts'&&!r.resolved);};
   let n=0;COLL.forEach(([k])=>{const a=Array.isArray(state[k])?state[k]:[];const old=a.filter(r=>!keep(k,r));if(old.length){out[k]=old;n+=old.length;}});
@@ -19937,7 +20027,11 @@ function renderStorage(){const el=document.getElementById('view-storage'),t=size
   <h3 class="sg-h">2. Dữ liệu ứng dụng đang dùng</h3>
   <section class="card vp-meter"><div class="vp-big"><b>${mb(t)}</b> / 500 MB <span class="vp-chip ${lv}">${p<0.01?'<1':Math.round(p*100)}%</span></div><div class="vp-bar2" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p*100)}" aria-label="Dung lượng database đã dùng"><i class="${lv}" style="width:${Math.max(p>0?1:0,Math.min(100,p*100))}%"></i></div><p class="vp-sum">Ước tính, chỉ tính dữ liệu quan trọng: kết quả QC, hóa chất, Lot, ngoại kiểm, báo cáo trực, cảnh báo, danh mục và sổ phiếu. Không tính Nhật ký (chỉ hiển thị trên app, không lưu vào hệ thống), bản nháp và file tài liệu lưu trên thiết bị. Ngưỡng cảnh báo ${Math.round(SAFE*100)}%.</p>
   <div class="vp-bar"><button class="btn" onclick="VP.backup()">Sao lưu toàn bộ (JSON)</button><span style="flex:1"></span><label class="vp-sum">Dọn bản ghi cũ hơn <input id="vpMon" type="number" min="3" value="12" style="width:64px"> tháng</label><button class="btn primary" onclick="VP.purge()">Sao lưu và dọn</button></div></section>
-  <div class="card vp-wrap"><table class="vp-table"><thead><tr><th scope="col">Nhóm dữ liệu quan trọng</th><th scope="col">Số bản ghi</th><th scope="col">Dung lượng</th><th scope="col">Tỷ trọng</th></tr></thead><tbody>${rowsH||'<tr><td colspan="4" class="vp-empty">Chưa có dữ liệu.</td></tr>'}</tbody></table></div>`;}
+  <div class="card vp-wrap"><table class="vp-table"><thead><tr><th scope="col">Nhóm dữ liệu quan trọng</th><th scope="col">Số bản ghi</th><th scope="col">Dung lượng</th><th scope="col">Tỷ trọng</th></tr></thead><tbody>${rowsH||'<tr><td colspan="4" class="vp-empty">Chưa có dữ liệu.</td></tr>'}</tbody></table></div>
+  <h3 class="sg-h">3. Khôi phục dữ liệu đã mất</h3>
+  <section class="card vp-meter" aria-label="Khôi phục dữ liệu"><div class="vp-sum" style="line-height:1.6">Chỉ <b>thêm các phiếu đang thiếu</b>, không ghi đè và không xóa phiếu hiện có. Dùng file JSON đã tải trước đây (“Sao lưu toàn bộ” hoặc “Sao lưu và dọn”) hoặc các bản chụp an toàn tự động trên máy này (tối đa 6 bản gần nhất).</div>
+  <div class="vp-bar"><label class="btn" style="cursor:pointer">Nhập lại từ file JSON<input type="file" accept=".json,application/json" style="display:none" onchange="VP.restoreFile(this)"></label><span style="flex:1"></span><button class="btn" onclick="VP.snapList()">Xem các bản chụp an toàn</button></div>
+  <div id="vpSnapBox"></div></section>`;}
 /* ----- Hiệu quả sáng kiến tự tính từ dữ liệu thật ----- */
 const CFG0={minEntry:3,hrReport:6,pages:0.6,page$:350,wage:70000};
 const cfg=()=>Object.assign({},CFG0,state.vsmdImpactCfg||{});
