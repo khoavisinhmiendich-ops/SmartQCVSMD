@@ -4,14 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'diff = so sánh 2 bản | list = liệt kê 1 bản | restore = khôi phục chọn lọc'
+        description: 'scan = quét mọi bản sao lưu | diff = so sánh 2 bản | list = liệt kê 1 bản | restore = khôi phục chọn lọc'
         required: true
-        default: 'diff'
+        default: 'scan'
         type: choice
-        options: [diff, list, restore]
+        options: [scan, diff, list, restore]
       file_a:
-        description: 'Bản A (CŨ / bản dùng để khôi phục), ví dụ smartqc-backup-2026-11-17T23-42-06-748Z.bin'
-        required: true
+        description: 'Bản A (CŨ / bản dùng để khôi phục), ví dụ smartqc-backup-2026-11-17T23-42-06-748Z.bin (mode scan: bỏ trống)'
+        required: false
       file_b:
         description: 'Bản B (MỚI) - chỉ cần khi mode = diff'
         required: false
@@ -19,7 +19,7 @@ on:
         description: 'restore: các khối dữ liệu cần lấy lại, ví dụ qcDyeMedia,qcReagent'
         required: false
       collections:
-        description: 'restore: các nhóm phiếu cần lấy lại những phiếu đang thiếu (tùy chọn)'
+        description: 'restore: các nhóm phiếu cần lấy lại, ví dụ externalQC | scan: nhóm cần xem (bỏ trống = nhóm thường dùng)'
         required: false
       apply:
         description: 'restore: false = chỉ xem trước, true = ghi thật'
