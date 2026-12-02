@@ -1,5 +1,6 @@
 // So sánh / khôi phục CHỌN LỌC từ bản sao lưu Google Drive (không ghi đè toàn bộ dữ liệu)
 // Chế độ (biến REC_MODE):  list | diff | restore
+//   scan    : quét TẤT CẢ bản sao lưu, in số phiếu từng nhóm theo từng ngày -> thấy ngày nào dữ liệu bắt đầu giảm
 //   list    : liệt kê các nhóm dữ liệu trong 1 bản sao lưu (REC_FILE_A)
 //   diff    : so sánh 2 bản (REC_FILE_A = bản CŨ, REC_FILE_B = bản MỚI) -> thấy mục nào bị mất/giảm
 //   restore : đưa lại các mục đã chọn từ REC_FILE_A vào Supabase (mặc định chỉ XEM TRƯỚC; REC_APPLY=true mới ghi)
@@ -81,6 +82,29 @@ async function main() {
   const folder = await ensureFolder(token);
   const files = await listBackups(token, folder);
   console.log(`Có ${files.length} bản sao lưu trên Drive.`);
+
+  if (MODE === 'scan') {
+    const groups = COLLS.length ? COLLS : ['externalQC', '_kv:qcDyeMedia', '_kv:qcReagent', 'results', 'virologyTCResults', 'virologyTDResults', 'clsReports', 'chemicalMD', 'chemicalVS', 'rapidWaterResults'];
+    const cnt = (g, rows) => {
+      if (g.startsWith('_kv:')) {
+        const key = g.slice(4), r = rows.find(x => x.collection === '_kv' && x.record_id === key && live(x));
+        if (!r) return 0;
+        return (KV_ROWS[key] || []).reduce((n, f) => n + ((r.payload[f] || []).length), 0);
+      }
+      return rows.filter(x => x.collection === g && live(x)).length;
+    };
+    console.log('Số phiếu từng nhóm theo từng bản sao lưu (cũ -> mới):');
+    console.log(['bản sao lưu (giờ UTC)'.padEnd(24), 'KB'.padStart(5)].concat(groups.map(g => g.replace('_kv:', '').slice(0, 14).padStart(14))).join(' '));
+    for (const f of files.slice().sort((a, b) => a.name.localeCompare(b.name))) {
+      try {
+        const buf = await download(token, f.id);
+        const j = JSON.parse(decryptBuffer(buf, pass).toString('utf8'));
+        const rows = (j.tables && j.tables[TABLE]) || [];
+        console.log([f.name.replace('smartqc-backup-', '').replace('.bin', '').slice(0, 19).padEnd(24), String(Math.round(buf.length / 1024)).padStart(5)].concat(groups.map(g => String(cnt(g, rows)).padStart(14))).join(' '));
+      } catch (e) { console.log(`${f.name}: không đọc được (${e.message})`); }
+    }
+    return;
+  }
 
   const A = await loadBackup(token, files, env('REC_FILE_A', false), pass);
   console.log(`Bản A: ${A.name} (tạo lúc ${A.created}) - ${A.rows.length} dòng`);
