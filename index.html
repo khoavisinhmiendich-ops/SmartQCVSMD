@@ -9813,7 +9813,7 @@ body.printing-virology-annual-td #view-virology-reports-td .vr-chart-card{break-
       panelType:'NMIC/ID-504',
       location2:'1/A13',
       techId:'BPP',
-      accession:'Pseu. Ae 27853',
+      accession:'Pseudomonas aeruginosa 27853',
       instrument:'Pseudomonas aeruginosa',
       antimicrobials:[
         'Amikacin','Ertapenem','Imipenem','Meropenem','Cefazolin',
@@ -9828,7 +9828,7 @@ body.printing-virology-annual-td #view-virology-reports-td .vr-chart-card{break-
       panelType:'PMIC/ID-95',
       location2:'1/A06',
       techId:'TRA',
-      accession:'Stap. Ae 29213',
+      accession:'Staphylococcus aureus 29213',
       instrument:'Staphylococcus aureus',
       antimicrobials:[
         'Gentamicin-Syn','Gentamicin','Cefoxitin','Ampicillin','Penicillin G',
@@ -9843,7 +9843,7 @@ body.printing-virology-annual-td #view-virology-reports-td .vr-chart-card{break-
       panelType:'NMIC/ID-504',
       location2:'1/A07',
       techId:'TRA',
-      accession:'E. coli 25922',
+      accession:'Escherichia coli 25922',
       instrument:'Escherichia coli',
       antimicrobials:[
         'Amikacin','Ertapenem','Imipenem','Meropenem','Cefazolin',
@@ -9858,7 +9858,7 @@ body.printing-virology-annual-td #view-virology-reports-td .vr-chart-card{break-
       panelType:'PMIC/ID-95',
       location2:'1/A16',
       techId:'BPP',
-      accession:'Ent. faecalis 29212',
+      accession:'Enterococcus faecalis 29212',
       instrument:'Enterococcus faecalis',
       antimicrobials:[
         'Gentamicin-Syn','Gentamicin','Cefoxitin','Ampicillin','Penicillin G',
@@ -11781,7 +11781,7 @@ if(typeof currentView!=='undefined' && ['chemical-vs','external-qc','reports-cls
     })();
     (function(){const h=document.getElementById('cls_date');if(!h)return;h.addEventListener('change',()=>{compRefresh();saveCLSDraft(readCLSForm());});})();
     [['cls-add-fu-row','followups'],['cls-add-em-row','emergencies']].forEach(([bid,key])=>{const btn=document.getElementById(bid);if(btn)btn.onclick=()=>{const current=readCLSForm();current[key].push({patient:'',year:'',dept:'',diagnosis:'',test:''});saveCLSDraft(current);renderCLSFinal();};});
-    document.getElementById('cls-save-final').onclick=()=>{const rr=readCLSForm();if(window.__smqDup&&window.__smqDup.cls&&!window.__smqDup.cls(rr))return;const idx=(state.clsReports||[]).findIndex(x=>x.id===rr.id);if(idx>=0)state.clsReports[idx]=clone(rr);else state.clsReports.unshift(clone(rr));state.clsDraft=clone(rr);if(typeof queueSave==='function')queueSave();renderCLSFinal();if(window.toast)toast('pass','Đã lưu phiếu trực CLS','Dữ liệu đã lưu tự động.');};
+    document.getElementById('cls-save-final').onclick=()=>{const rr0=readCLSForm();const doSave=(rr)=>{const idx=(state.clsReports||[]).findIndex(x=>x.id===rr.id);if(idx>=0)state.clsReports[idx]=clone(rr);else state.clsReports.unshift(clone(rr));state.clsDraft=clone(rr);if(typeof queueSave==='function')queueSave();renderCLSFinal();if(window.toast)toast('pass','Đã lưu phiếu trực CLS','Dữ liệu đã lưu tự động.');};if(window.__smqDup&&window.__smqDup.cls&&!window.__smqDup.cls(rr0,doSave))return;doSave(rr0);};
     document.getElementById('cls-new-final').onclick=()=>{state.clsDraft=normalizeCLS({});renderCLSFinal();};
     document.getElementById('cls-add-imm').onclick=()=>addCustom('imm');document.getElementById('cls-add-mic').onclick=()=>addCustom('mic');document.getElementById('cls-edit-imm').onclick=()=>editTests('imm');document.getElementById('cls-edit-mic').onclick=()=>editTests('mic');
     el.querySelectorAll('[data-final-edit]').forEach(b=>b.onclick=()=>{const x=(state.clsReports||[]).find(a=>String(a.id)===String(b.dataset.finalEdit));if(x){state.clsDraft=clone(x);renderCLSFinal();window.scrollTo(0,0);}});
@@ -13513,7 +13513,7 @@ const navStyle=document.createElement('style');navStyle.textContent='.nav-item.a
       {name:'Methylene Blue',color:'Xanh'}
     ]
   };
-  const DYE_STRAINS=['S. aureus 29213','E. coli 25922','M. leprae'];
+  const DYE_STRAINS=['Staphylococcus aureus 29213','Escherichia coli 25922','Mycobacterium leprae'];
   const DYE_STAFF=['Nguyễn Thị Ngọc Trâm','Trần Thị Cẩm Ly','Nguyễn Hồng Lợi','Nguyễn Thị Tú','Nguyễn Thị Thùy Linh','Nguyễn Thị Bích Phượng'];
   window.SMQ_DYE_STAFF=DYE_STAFF; /* danh sách người thực hiện dùng chung với module Nhập QC Thuốc thử */
   // Nội dung môi trường lấy theo file Word "NK môi trường NC VS.docx".
@@ -13526,57 +13526,57 @@ const navStyle=document.createElement('style');navStyle.textContent='.nav-item.a
     },
     'BA-Thạch máu':{
       landscape:'Màu đỏ tươi, bề mặt láng mịn, đồng nhất. Độ dày khoảng 3.5 mm. ∑ (lấy số liệu điền trên phiếu) đĩa',
-      micro:'S. aureus 29213 và E. coli 25922. Ủ 37°C/18-24 giờ => Vi khuẩn mọc điển hình',
+      micro:'Staphylococcus aureus 29213 và Escherichia coli 25922. Ủ 37°C/18-24 giờ => Vi khuẩn mọc điển hình',
       sterility:'Lấy (01, 02,… tùy vào phiếu điền) đĩa. Ủ 37°C/18-24 giờ => Không mọc vi khuẩn, vi nấm'
     },
     'Mac Conkey':{
       landscape:'Màu hồng, bề mặt láng mịn, đồng nhất. Độ dày khoảng 3.5 mm. ∑ (lấy số liệu điền trên phiếu) đĩa',
-      micro:'S. aureus 29213 và E. coli 25922. Ủ 37°C/18-24 giờ => Đĩa cấy S. aureus không mọc; Đĩa cấy E.coli mọc điển hình',
+      micro:'Staphylococcus aureus 29213 và Escherichia coli 25922. Ủ 37°C/18-24 giờ => Đĩa cấy Staphylococcus aureus không mọc; Đĩa cấy Escherichia coli mọc điển hình',
       sterility:'Lấy (01, 02,… tùy vào phiếu điền) đĩa. Ủ 37°C/18-24 giờ => Không mọc vi khuẩn, vi nấm'
     },
     'MH':{
       landscape:'Màu vàng nhạt, bề mặt láng mịn, đồng nhất. Độ dày khoảng 3.6 mm. ∑ (lấy số liệu điền trên phiếu) đĩa',
-      micro:'S. aureus 29213 và E. coli 25922. Ủ 37°C/18-24 giờ => Vi khuẩn mọc điển hình',
+      micro:'Staphylococcus aureus 29213 và Escherichia coli 25922. Ủ 37°C/18-24 giờ => Vi khuẩn mọc điển hình',
       sterility:'Lấy (01, 02,… tùy vào phiếu điền) đĩa. Ủ 37°C/18-24 giờ => Không mọc vi khuẩn, vi nấm'
     },
     'BHI':{
       landscape:'Môi trường ống, màu vàng đậm, trong suốt, độ cao khoảng 2cm. ∑ (lấy số liệu điền trên phiếu) ống',
-      micro:'S. aureus 29213 và P. aeruginosa 27853. Ủ 37°C/18-24 giờ => Đục. Ria lại BA mọc điển hình',
+      micro:'Staphylococcus aureus 29213 và Pseudomonas aeruginosa 27853. Ủ 37°C/18-24 giờ => Đục. Ria lại BA mọc điển hình',
       sterility:'Lấy (01, 02,… tùy vào phiếu điền) ống. Ủ 37°C/18-24 giờ => Không mọc vi khuẩn, vi nấm'
     },
     'GC (MT)':{
       landscape:'Màu nâu, bề mặt láng mịn, đồng nhất. Độ dày khoảng 3.5 mm. ∑ (lấy số liệu điền trên phiếu) đĩa',
-      micro:'N. gono 49226. Ủ 36.5°C-10% CO2/24-48 giờ => Vi khuẩn mọc điển hình',
+      micro:'Neisseria gonorrhoeae 49226. Ủ 36.5°C-10% CO2/24-48 giờ => Vi khuẩn mọc điển hình',
       sterility:'Lấy (01, 02,… tùy vào phiếu điền) đĩa. Ủ 36.5°C-10% CO2/24-48h => Không mọc vi khuẩn, vi nấm'
     },
     'MR':{
       landscape:'Môi trường ống, màu vàng, đồng nhất. Độ cao khoảng 2 mm. ∑ (lấy số liệu điền trên phiếu) đĩa',
-      micro:'Cấy E. coli 25922 và P. aeruginosa 27853 vào mỗi ống, ủ 36.5°C/18-24 giờ => Ống cấy E. coli 25922 sau khi nhỏ 03 giọt thuốc thử Methylred vào trên bề mặt xuất hiện màu đỏ. Ống cấy P. aeruginosa không đổi màu sau khi nhỏ thuốc thử.',
+      micro:'Cấy Escherichia coli 25922 và Pseudomonas aeruginosa 27853 vào mỗi ống, ủ 36.5°C/18-24 giờ => Ống cấy Escherichia coli 25922 sau khi nhỏ 03 giọt thuốc thử Methylred vào trên bề mặt xuất hiện màu đỏ. Ống cấy Pseudomonas aeruginosa không đổi màu sau khi nhỏ thuốc thử.',
       sterility:'Lấy (01, 02,… tùy vào phiếu điền) đĩa. Ủ 36.5°C-10% CO2/24-48 giờ => Không mọc vi khuẩn, vi nấm'
     },
     'MUI':{
       landscape:'Môi trường ống, màu vàng, đồng nhất, độ cao khoảng 2cm. ∑ (lấy số liệu điền trên phiếu) ống',
-      micro:'E. coli 25922 và Proteus mirabilis (Ngoại kiểm). Ủ 37°C/18-24 giờ => E. coli không làm đổi màu môi trường và Proteus mirabilis làm đổi màu môi trường sang màu hồng cánh sen.',
+      micro:'Escherichia coli 25922 và Proteus mirabilis (Ngoại kiểm). Ủ 37°C/18-24 giờ => Escherichia coli không làm đổi màu môi trường và Proteus mirabilis làm đổi màu môi trường sang màu hồng cánh sen.',
       sterility:'Lấy (01, 02,… tùy vào phiếu điền) ống. Ủ 37°C/18-24 giờ => Không mọc vi khuẩn, vi nấm'
     },
     'NaCl 0.9%':{
       landscape:'Môi trường ống, trong suốt, độ cao khoảng 2cm. ∑ (lấy số liệu điền trên phiếu) ống',
-      micro:'S. aureus 29213 và E. coli 25922. Ủ 37°C/18-24 giờ => NaCl ria lên BA. Vi khuẩn mọc điển hình',
+      micro:'Staphylococcus aureus 29213 và Escherichia coli 25922. Ủ 37°C/18-24 giờ => NaCl ria lên BA. Vi khuẩn mọc điển hình',
       sterility:'Lấy (01, 02,… tùy vào phiếu điền) ống. Ủ 37°C/18-24 giờ => Ria lên BA. Không mọc vi khuẩn'
     },
     'Chapman':{
       landscape:'Màu đỏ, nghiêng, đồng nhất. ∑ (lấy số liệu điền trên phiếu) ống',
-      micro:'S. aureus 29213 và CONS TPL. Ủ 37°C/18-24 giờ => Chuyển sang màu vàng và không đổi màu (đỏ)',
+      micro:'Staphylococcus aureus 29213 và Staphylococcus coagulase âm tính (CoNS) TPL. Ủ 37°C/18-24 giờ => Chuyển sang màu vàng và không đổi màu (đỏ)',
       sterility:'Lấy (01, 02,… tùy vào phiếu điền) ống. Ủ 37°C/18-24 giờ => Không đổi màu (đỏ), không mọc vi khuẩn, vi nấm'
     },
     'KIA':{
       landscape:'Màu đỏ gạch, thạch nghiêng 1:1, đồng nhất. ∑ (lấy số liệu điền trên phiếu) ống',
-      micro:'E. coli 25922 và P. aeruginosa 27853. Ủ 37°C/18-24 giờ (kovac) => P. aeruginosa không đổi màu. E. coli đổi màu',
+      micro:'Escherichia coli 25922 và Pseudomonas aeruginosa 27853. Ủ 37°C/18-24 giờ (kovac) => Pseudomonas aeruginosa không đổi màu. Escherichia coli đổi màu',
       sterility:'Lấy (01, 02,… tùy vào phiếu điền) ống. Ủ 37°C/18-24 giờ => Không mọc vi khuẩn, vi nấm'
     },
     'Citrate':{
       landscape:'Màu xanh lá, thạch nghiêng, bề mặt láng mịn. ∑ (lấy số liệu điền trên phiếu) ống',
-      micro:'E. coli 25922 và P. aeruginosa 27853. Ủ 37°C/18-24 giờ => E. coli không đổi màu. P. aeruginosa xanh dương',
+      micro:'Escherichia coli 25922 và Pseudomonas aeruginosa 27853. Ủ 37°C/18-24 giờ => Escherichia coli không đổi màu. Pseudomonas aeruginosa xanh dương',
       sterility:'Lấy (01, 02,… tùy vào phiếu điền) ống. Ủ 37°C/18-24 giờ => Không mọc vi khuẩn, vi nấm'
     }
   };
@@ -13691,7 +13691,7 @@ const navStyle=document.createElement('style');navStyle.textContent='.nav-item.a
     const month=qcMonthYear(row.qcDate);
     const chiefSig=(row.chief&&typeof window.SMART_QC_SIGNATURE_HTML==='function'&&window.SMART_QC_SIGNATURE_HTML(row.chief))||'(Đã ký)';
     const rows=(row.rows||[]).filter(x=>safe(x.name)||safe(x.color)).map(x=>`<tr><td>${esc(x.stt)}</td><td>${esc(row.phaLot||'')}</td><td>${esc(row.qcDate||'')}</td><td>${esc(x.name||'')}</td><td>${esc(x.color||'')}</td><td>${x.results?.[DYE_STRAINS[0]]==='Đạt'?'✓':''}</td><td>${x.results?.[DYE_STRAINS[0]]==='Không đạt'?'✓':''}</td><td>${x.results?.[DYE_STRAINS[1]]==='Đạt'?'✓':''}</td><td>${x.results?.[DYE_STRAINS[1]]==='Không đạt'?'✓':''}</td><td>${x.results?.[DYE_STRAINS[2]]==='Đạt'?'✓':''}</td><td>${x.results?.[DYE_STRAINS[2]]==='Không đạt'?'✓':''}</td><td>${esc(row.staff||'')}</td><td>${esc(row.note||'')}</td></tr>`).join('');
-    return `<div class="smq-exact-dye-form"><div class="exact-dye-head"><div class="org">BỆNH VIỆN PHONG –DA LIỄU TW QUY HÒA</div><div class="dept">KHOA VI SINH – MIỄN DỊCH</div><div class="title">NỘI KIỂM TRA CHẤT LƯỢNG THUỐC NHUỘM THÁNG ${esc(month)}</div></div><table class="exact-dye-table"><colgroup><col style="width:3.5%"><col style="width:7%"><col style="width:8%"><col style="width:10%"><col style="width:6%"><col style="width:8.5%"><col style="width:8.5%"><col style="width:8.5%"><col style="width:8.5%"><col style="width:8.5%"><col style="width:8.5%"><col style="width:7%"><col style="width:7.5%"></colgroup><thead><tr><th rowspan="3">STT</th><th rowspan="3">Ngày pha/Lot</th><th rowspan="3">Ngày nội kiểm</th><th rowspan="3">Tên thuốc nhuộm</th><th rowspan="3">Màu<br>sắc</th><th colspan="6">Kết quả kiểm tra chất lượng</th><th rowspan="3">Người thực hiện</th><th rowspan="3">Ghi chú</th></tr><tr><th colspan="2">S.aureus 29213</th><th colspan="2">E.coli 25922</th><th colspan="2">M.leprae</th></tr><tr><th>ĐẠT</th><th>KHÔNG ĐẠT</th><th>ĐẠT</th><th>KHÔNG ĐẠT</th><th>ĐẠT</th><th>KHÔNG ĐẠT</th></tr></thead><tbody>${rows}</tbody></table><table class="exact-signature-table no-border dye-signature"><tbody><tr><td colspan="9"></td><td colspan="3" class="signature"><b>KHOA VI SINH – MIỄN DỊCH</b><br><b>TRƯỞNG KHOA</b><br><br>${chiefSig}<br><br>${row.chief?esc(row.chief):''}</td><td></td></tr></tbody></table><div class="exact-dye-footer"><span>XN-BM 5.8.4.08</span><span>Lần ban hành: 01.01/01/2026</span><span>Trang: 1/1</span></div></div>`;
+    return `<div class="smq-exact-dye-form"><div class="exact-dye-head"><div class="org">BỆNH VIỆN PHONG –DA LIỄU TW QUY HÒA</div><div class="dept">KHOA VI SINH – MIỄN DỊCH</div><div class="title">NỘI KIỂM TRA CHẤT LƯỢNG THUỐC NHUỘM THÁNG ${esc(month)}</div></div><table class="exact-dye-table"><colgroup><col style="width:3.5%"><col style="width:7%"><col style="width:8%"><col style="width:10%"><col style="width:6%"><col style="width:8.5%"><col style="width:8.5%"><col style="width:8.5%"><col style="width:8.5%"><col style="width:8.5%"><col style="width:8.5%"><col style="width:7%"><col style="width:7.5%"></colgroup><thead><tr><th rowspan="3">STT</th><th rowspan="3">Ngày pha/Lot</th><th rowspan="3">Ngày nội kiểm</th><th rowspan="3">Tên thuốc nhuộm</th><th rowspan="3">Màu<br>sắc</th><th colspan="6">Kết quả kiểm tra chất lượng</th><th rowspan="3">Người thực hiện</th><th rowspan="3">Ghi chú</th></tr><tr><th colspan="2">Staphylococcus aureus 29213</th><th colspan="2">Escherichia coli 25922</th><th colspan="2">Mycobacterium leprae</th></tr><tr><th>ĐẠT</th><th>KHÔNG ĐẠT</th><th>ĐẠT</th><th>KHÔNG ĐẠT</th><th>ĐẠT</th><th>KHÔNG ĐẠT</th></tr></thead><tbody>${rows}</tbody></table><table class="exact-signature-table no-border dye-signature"><tbody><tr><td colspan="9"></td><td colspan="3" class="signature"><b>KHOA VI SINH – MIỄN DỊCH</b><br><b>TRƯỞNG KHOA</b><br><br>${chiefSig}<br><br>${row.chief?esc(row.chief):''}</td><td></td></tr></tbody></table><div class="exact-dye-footer"><span>XN-BM 5.8.4.08</span><span>Lần ban hành: 01.01/01/2026</span><span>Trang: 1/1</span></div></div>`;
   }
   function mediaPrintHtml(row){
     const month=qcMonthYear(row.qcDate); const clean=cleanMediaText(row); const hasRow=[row.qcDate,row.mediaType,row.phaDate,clean.landscape,row.micro,clean.sterility,row.result,row.staff,row.note].some(v=>safe(v));
@@ -13720,6 +13720,7 @@ const navStyle=document.createElement('style');navStyle.textContent='.nav-item.a
   function exportExcel(title,headers,rows){
     if(!window.XLSX){toast('danger','Thiếu thư viện','Không thể xuất Excel lúc này.');return;}
     const ws=XLSX.utils.aoa_to_sheet([headers,...rows]);
+    ws['!cols']=headers.map(h=>({wch:Math.min(42,Math.max(10,String(h).length+2))}));
     const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Phieu QC');
     XLSX.writeFile(wb,title+'.xlsx');
   }
@@ -13868,9 +13869,9 @@ const navStyle=document.createElement('style');navStyle.textContent='.nav-item.a
     });
     exportExcel('QC_Thuoc_Nhuom',
       ['STT','Ngày pha/LOT','Ngày nội kiểm','Tên thuốc nhuộm','Màu sắc',
-       'S.aureus 29213 ĐẠT','S.aureus 29213 KHÔNG ĐẠT',
-       'E.coli 25922 ĐẠT','E.coli 25922 KHÔNG ĐẠT',
-       'M.leprae ĐẠT','M.leprae KHÔNG ĐẠT',
+       'Staphylococcus aureus 29213 ĐẠT','Staphylococcus aureus 29213 KHÔNG ĐẠT',
+       'Escherichia coli 25922 ĐẠT','Escherichia coli 25922 KHÔNG ĐẠT',
+       'Mycobacterium leprae ĐẠT','Mycobacterium leprae KHÔNG ĐẠT',
        'Người thực hiện','Ghi chú'],rows);
   };
   window.exportDyeWord=function(){exportWord('QC_Thuoc_Nhuom',dyePrintHtml(selectedDye()))};
@@ -13920,7 +13921,7 @@ function renderMedia(){ensure();editMediaIdx=null;const el=document.getElementBy
   window.printMedia=function(){openPrint('QC Môi trường nuôi cấy',mediaPrintHtml(selectedMedia()),true)};
   window.exportDyeExcel=async function(){
     const r=selectedDye();if(!window.ExcelJS){toast('warning','Chưa tải được mô-đun Excel','Vui lòng kiểm tra kết nối mạng rồi thử lại.');return;}const wb=new ExcelJS.Workbook();const ws=wb.addWorksheet('XN-BM 5.8.4.08',{views:[{showGridLines:false}]});ws.pageSetup={orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:1,margins:{left:.25,right:.25,top:.35,bottom:.35,header:.1,footer:.1}};[7,14,14,22,13,11,11,11,11,11,11,17,17].forEach((w,i)=>ws.getColumn(i+1).width=w);ws.mergeCells('A1:M1');ws.getCell('A1').value='BỆNH VIỆN PHONG –DA LIỄU TW QUY HÒA';ws.mergeCells('A2:M2');ws.getCell('A2').value='KHOA VI SINH – MIỄN DỊCH';const month=qcMonthYear(r.qcDate);ws.mergeCells('A3:M3');ws.getCell('A3').value=`NỘI KIỂM TRA CHẤT LƯỢNG THUỐC NHUỘM THÁNG ${month}`;['A1','A2','A3'].forEach((a,i)=>{ws.getCell(a).font={name:'Times New Roman',size:i===2?14:12,bold:true};ws.getCell(a).alignment={horizontal:'center',vertical:'middle'};});
-    const border={top:{style:'thin',color:{argb:'FF000000'}},left:{style:'thin',color:{argb:'FF000000'}},bottom:{style:'thin',color:{argb:'FF000000'}},right:{style:'thin',color:{argb:'FF000000'}}};const h=(cell,text)=>{ws.getCell(cell).value=text;ws.getCell(cell).font={name:'Times New Roman',size:9,bold:true};ws.getCell(cell).alignment={horizontal:'center',vertical:'middle',wrapText:true};ws.getCell(cell).border=border;};['A','B','C','D','E','L','M'].forEach(c=>ws.mergeCells(`${c}5:${c}7`));h('A5','STT');h('B5','Ngày pha/Lot');h('C5','Ngày nội kiểm');h('D5','Tên thuốc nhuộm');h('E5','Màu sắc');h('L5','Người thực hiện');h('M5','Ghi chú');ws.mergeCells('F5:K5');h('F5','Kết quả kiểm tra chất lượng');ws.mergeCells('F6:G6');ws.mergeCells('H6:I6');ws.mergeCells('J6:K6');h('F6','S.aureus 29213');h('H6','E.coli 25922');h('J6','M.leprae');[['F7','ĐẠT'],['G7','KHÔNG ĐẠT'],['H7','ĐẠT'],['I7','KHÔNG ĐẠT'],['J7','ĐẠT'],['K7','KHÔNG ĐẠT']].forEach(([a,t])=>h(a,t));for(let rr=5;rr<=7;rr++)for(let c=1;c<=13;c++)ws.getCell(rr,c).border=border;
+    const border={top:{style:'thin',color:{argb:'FF000000'}},left:{style:'thin',color:{argb:'FF000000'}},bottom:{style:'thin',color:{argb:'FF000000'}},right:{style:'thin',color:{argb:'FF000000'}}};const h=(cell,text)=>{ws.getCell(cell).value=text;ws.getCell(cell).font={name:'Times New Roman',size:9,bold:true};ws.getCell(cell).alignment={horizontal:'center',vertical:'middle',wrapText:true};ws.getCell(cell).border=border;};['A','B','C','D','E','L','M'].forEach(c=>ws.mergeCells(`${c}5:${c}7`));h('A5','STT');h('B5','Ngày pha/Lot');h('C5','Ngày nội kiểm');h('D5','Tên thuốc nhuộm');h('E5','Màu sắc');h('L5','Người thực hiện');h('M5','Ghi chú');ws.mergeCells('F5:K5');h('F5','Kết quả kiểm tra chất lượng');ws.mergeCells('F6:G6');ws.mergeCells('H6:I6');ws.mergeCells('J6:K6');h('F6','Staphylococcus aureus 29213');h('H6','Escherichia coli 25922');h('J6','Mycobacterium leprae');ws.getRow(6).height=Math.max(ws.getRow(6).height||0,36);[['F7','ĐẠT'],['G7','KHÔNG ĐẠT'],['H7','ĐẠT'],['I7','KHÔNG ĐẠT'],['J7','ĐẠT'],['K7','KHÔNG ĐẠT']].forEach(([a,t])=>h(a,t));for(let rr=5;rr<=7;rr++)for(let c=1;c<=13;c++)ws.getCell(rr,c).border=border;
     const data=(r.rows||[]).filter(x=>safe(x.name)||safe(x.color));data.forEach((x,i)=>{const rr=8+i;const vals=[x.stt,r.phaLot||'',(r.qcDate?fmtDMY(r.qcDate):''),x.name||'',x.color||'',x.results?.[DYE_STRAINS[0]]==='Đạt'?'✓':'',x.results?.[DYE_STRAINS[0]]==='Không đạt'?'✓':'',x.results?.[DYE_STRAINS[1]]==='Đạt'?'✓':'',x.results?.[DYE_STRAINS[1]]==='Không đạt'?'✓':'',x.results?.[DYE_STRAINS[2]]==='Đạt'?'✓':'',x.results?.[DYE_STRAINS[2]]==='Không đạt'?'✓':'',r.staff||'',r.note||''];ws.getRow(rr).values=vals;ws.getRow(rr).height=20;ws.getRow(rr).eachCell(c=>{c.font={name:'Times New Roman',size:9};c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.border=border;});});
     const foot=9+Math.max(0,data.length);ws.mergeCells(`J${foot}:L${foot}`);ws.getCell(`J${foot}`).value='KHOA VI SINH – MIỄN DỊCH';ws.getCell(`J${foot}`).font={name:'Times New Roman',size:11,bold:true};ws.getCell(`J${foot}`).alignment={horizontal:'center'};[foot,foot+1,foot+2,foot+3].forEach(rr=>{for(let cc=10;cc<=12;cc++)ws.getCell(rr,cc).border=border;});ws.mergeCells(`J${foot+1}:L${foot+1}`);ws.getCell(`J${foot+1}`).value='TRƯỞNG KHOA';ws.getCell(`J${foot+1}`).font={name:'Times New Roman',size:11,bold:true};ws.getCell(`J${foot+1}`).alignment={horizontal:'center'};ws.mergeCells(`J${foot+2}:L${foot+2}`);ws.getCell(`J${foot+2}`).value='(Đã ký)';ws.getCell(`J${foot+2}`).alignment={horizontal:'center'};if(r.chief){ws.mergeCells(`J${foot+3}:L${foot+3}`);ws.getCell(`J${foot+3}`).value=r.chief;ws.getCell(`J${foot+3}`).alignment={horizontal:'center'};}const fy=foot+(r.chief?4:3);ws.mergeCells(`A${fy}:M${fy}`);ws.getCell(`A${fy}`).value='XN-BM 5.8.4.08    Lần ban hành: 01.01/01/2026    Trang: 1/1';ws.getCell(`A${fy}`).font={name:'Times New Roman',size:9,bold:true};ws.getCell(`A${fy}`).alignment={horizontal:'center'};ws.printArea=`A1:M${fy}`;await saveWorkbook(wb,'XN-BM_5.8.4.08_Thuoc_Nhuom_'+todayISO()+'.xlsx');
   };
@@ -13939,11 +13940,11 @@ function renderMedia(){ensure();editMediaIdx=null;const el=document.getElementBy
      Nội dung mặc định lấy từ file Word "Thuốc_thử.docx". Chọn Thuốc thử -> tự hiển thị Vi khuẩn chứng, Mã chủng, Kết quả
      tương ứng; 3 ô này vẫn sửa trực tiếp được. Dữ liệu lưu ở state.qcReagent (tự lưu + đồng bộ cloud như các module khác). */
   const REAGENT_DEFAULTS={
-    'Catalase':{strains:'S. aureus\nE. fae',codes:'25923\n29212',result:'Sủi bọt (+)\nKhông sủi bọt (-)'},
-    'Coagulase':{strains:'S. aureus\nCONS',codes:'25923\nTpl',result:'Đông huyết tương (+)\nKhông đông huyết tương (-)'},
-    'Oxidase':{strains:'E. coli\nP. ae',codes:'25922\n27853',result:'Không đổi màu (-)\nĐổi màu tím (+)'},
-    'Methy Red':{strains:'E. coli\nP. ae',codes:'25922\n27853',result:'Đổi màu đỏ (+)\nKhông đổi màu (-)'},
-    'Kovac':{strains:'E. coli\nP. ae',codes:'25922\n27853',result:'Đổi màu đỏ (+)\nKhông đổi màu (-)'}
+    'Catalase':{strains:'Staphylococcus aureus\nEnterococcus faecalis',codes:'25923\n29212',result:'Sủi bọt (+)\nKhông sủi bọt (-)'},
+    'Coagulase':{strains:'Staphylococcus aureus\nStaphylococcus coagulase âm tính (CoNS)',codes:'25923\nTpl',result:'Đông huyết tương (+)\nKhông đông huyết tương (-)'},
+    'Oxidase':{strains:'Escherichia coli\nPseudomonas aeruginosa',codes:'25922\n27853',result:'Không đổi màu (-)\nĐổi màu tím (+)'},
+    'Methy Red':{strains:'Escherichia coli\nPseudomonas aeruginosa',codes:'25922\n27853',result:'Đổi màu đỏ (+)\nKhông đổi màu (-)'},
+    'Kovac':{strains:'Escherichia coli\nPseudomonas aeruginosa',codes:'25922\n27853',result:'Đổi màu đỏ (+)\nKhông đổi màu (-)'}
   };
   const VIEW_ID='virology-reagent';
   const esc=v=>typeof escapeHtml==='function'?escapeHtml(v??''):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -18453,7 +18454,7 @@ html.td-combo-full .td-combo>select.td-combo-pick{left:0;right:0;width:100%;poin
     var ex=window.__editResultId||null, rv=rnd(v);
     var hit=arr(s.results).filter(function(r){return r&&r.id!==ex&&r.machineId===m&&r.testId===t&&r.lotId===l&&Number(r.level)===lv&&r.date===date&&(r.time===time||rnd(r.value)===rv);});
     if(!hit.length) return null;
-    return {title:'Nhập QC Miễn dịch tự động',lines:['Đã có kết quả cùng Xét nghiệm · Máy · LOT · Level · Ngày, trùng giờ hoặc trùng giá trị:','('+nameOf(s.tests,t)+' · '+nameOf(s.machines,m)+' · Level '+lv+' · '+D(date)+' '+time+' · KQ '+v+')'].concat(hit.map(function(r){return '• '+D(r.date)+' '+(r.time||'')+' — KQ '+r.value+(r.user?' ('+r.user+')':'');}))};
+    return {hit:hit,title:'Nhập QC Miễn dịch tự động',lines:['Đã có kết quả cùng Xét nghiệm · Máy · LOT · Level · Ngày, trùng giờ hoặc trùng giá trị:','('+nameOf(s.tests,t)+' · '+nameOf(s.machines,m)+' · Level '+lv+' · '+D(date)+' '+time+' · KQ '+v+')'].concat(hit.map(function(r){return '• '+D(r.date)+' '+(r.time||'')+' — KQ '+r.value+(r.user?' ('+r.user+')':'');}))};
   };
   CHK.submitRapidWaterQC=function(){               /* Nhập QC Test nhanh & Test nước */
     var s=S(); if(!s) return null;
@@ -18461,7 +18462,7 @@ html.td-combo-full .td-combo>select.td-combo-pick{left:0;right:0;width:100%;poin
     var ex=window.rapidWaterEditingId||'';
     var hit=arr(s.rapidWaterResults).filter(function(r){return r&&r.id!==ex&&r.testId===t&&r.date===date&&N(r.controlLot)===N(ctl);});
     if(!hit.length) return null;
-    return {title:'Nhập QC Test nhanh & Test nước',lines:['Đã có phiếu cùng Xét nghiệm · Ngày · Loại chứng ('+nameOf(s.rapidWaterTests,t)+' · '+D(date)+' · '+(ctl||'—')+'):'].concat(hit.map(function(r){return '• '+D(r.date)+' — LOT thuốc thử '+(r.reagentLot||'—')+' · Người thực hiện '+(r.performer||'—');}))};
+    return {hit:hit,title:'Nhập QC Test nhanh & Test nước',lines:['Đã có phiếu cùng Xét nghiệm · Ngày · Loại chứng ('+nameOf(s.rapidWaterTests,t)+' · '+D(date)+' · '+(ctl||'—')+'):'].concat(hit.map(function(r){return '• '+D(r.date)+' — LOT thuốc thử '+(r.reagentLot||'—')+' · Người thực hiện '+(r.performer||'—');}))};
   };
   var tcDate=function(r){ if(!r) return ''; if(r.qcDate) return String(r.qcDate); var rm=Object.keys(r.rowMeta||{}).map(function(k){return r.rowMeta[k];}).find(function(x){return x&&x.qcDate;}); return rm?String(rm.qcDate):''; };
   CHK.saveVirologyTC=function(){                   /* Nhập QC Vi sinh (TC) */
@@ -18470,7 +18471,7 @@ html.td-combo-full .td-combo>select.td-combo-pick{left:0;right:0;width:100%;poin
     var ex=(typeof virologyTCEditId!=='undefined')?virologyTCEditId:null, d=tcDate(data), cd=canon(data);
     var hit=arr(s.virologyTCResults).filter(function(r){return r&&r.id!==ex&&((d&&r.strain===data.strain&&N(r.mediaLot)===N(data.mediaLot)&&tcDate(r)===d)||canon(r)===cd);});
     if(!hit.length) return null;
-    return {title:'Nhập QC Vi sinh (TC)',lines:['Đã có phiếu cùng Chủng · LOT môi trường · Ngày QC ('+data.strain+' · LOT '+(data.mediaLot||'—')+' · '+D(d)+'):'].concat(hit.map(function(r){return '• '+D(tcDate(r))+' — LOT '+(r.mediaLot||'—')+' · '+(r.staff||r.user||'—');}))};
+    return {hit:hit,title:'Nhập QC Vi sinh (TC)',lines:['Đã có phiếu cùng Chủng · LOT môi trường · Ngày QC ('+data.strain+' · LOT '+(data.mediaLot||'—')+' · '+D(d)+'):'].concat(hit.map(function(r){return '• '+D(tcDate(r))+' — LOT '+(r.mediaLot||'—')+' · '+(r.staff||r.user||'—');}))};
   };
   CHK.savePhoenixQCReport=function(){              /* Nhập QC Vi sinh (TĐ) */
     var s=S(); if(!s||typeof collectPhoenixQCReport!=='function') return null;
@@ -18484,21 +18485,21 @@ html.td-combo-full .td-combo>select.td-combo-pick{left:0;right:0;width:100%;poin
       return canon(r)===cd;
     });
     if(!hit.length) return null;
-    return {title:'Nhập QC Vi sinh (TĐ)',lines:['Đã có phiếu cùng Loại thẻ · Test Start · Panel Lot ('+(prof||'—')+' · '+(ts||'—')+' · '+(d.panelLot||'—')+'):'].concat(hit.map(function(r){return '• '+(r.testStart||r.printDateTime||r.datetime||'—')+' — Panel Lot '+(r.panelLot||'—')+' · '+(r.user||'—');}))};
+    return {hit:hit,title:'Nhập QC Vi sinh (TĐ)',lines:['Đã có phiếu cùng Loại thẻ · Test Start · Panel Lot ('+(prof||'—')+' · '+(ts||'—')+' · '+(d.panelLot||'—')+'):'].concat(hit.map(function(r){return '• '+(r.testStart||r.printDateTime||r.datetime||'—')+' — Panel Lot '+(r.panelLot||'—')+' · '+(r.user||'—');}))};
   };
   CHK.submitLot=function(ev,id){                   /* Lot QC Máy miễn dịch tự động */
     var s=S(); if(!s) return null;
     var t=g('l_test'),lot=g('l_lot').trim(),lv=parseInt(g('l_level'),10); if(!t||!lot) return null;
     var hit=arr(s.lots).filter(function(l){return l&&l.id!==(id||null)&&l.testId===t&&N(l.lot)===N(lot)&&Number(l.level)===lv;});
     if(!hit.length) return null;
-    return {title:'Lot QC Máy miễn dịch tự động',lines:['LOT "'+lot+'" đã có cho '+nameOf(s.tests,t)+' · Level '+lv+':'].concat(hit.map(function(l){return '• LOT '+l.lot+' · HSD '+D(l.expDate)+(l.active===false?' (đã ngừng dùng)':' (đang dùng)');}))};
+    return {hit:hit,title:'Lot QC Máy miễn dịch tự động',lines:['LOT "'+lot+'" đã có cho '+nameOf(s.tests,t)+' · Level '+lv+':'].concat(hit.map(function(l){return '• LOT '+l.lot+' · HSD '+D(l.expDate)+(l.active===false?' (đã ngừng dùng)':' (đang dùng)');}))};
   };
   CHK.submitReagentLot=function(ev,testId,machineId,level,addNew){   /* LOT hóa chất (Mean/SD) */
     var s=S(); if(!s||!addNew) return null;
     var lot=g('rl_lot').trim(); if(!lot) return null;
     var hit=arr(s.configs).filter(function(c){return c&&c.testId===testId&&c.machineId===machineId&&Number(c.level)===Number(level)&&N(c.reagentLot)===N(lot);});
     if(!hit.length) return null;
-    return {title:'LOT hóa chất · '+nameOf(s.tests,testId)+' · Level '+level,lines:['LOT hóa chất "'+lot+'" đã được thiết lập trước đó:'].concat(hit.map(function(c){return '• LOT '+c.reagentLot+' · Mean '+c.mean+' · SD '+c.sd+(c.active===false?' (đã ngừng dùng)':' (đang dùng)');}))};
+    return {hit:hit,title:'LOT hóa chất · '+nameOf(s.tests,testId)+' · Level '+level,lines:['LOT hóa chất "'+lot+'" đã được thiết lập trước đó:'].concat(hit.map(function(c){return '• LOT '+c.reagentLot+' · Mean '+c.mean+' · SD '+c.sd+(c.active===false?' (đã ngừng dùng)':' (đang dùng)');}))};
   };
   CHK.submitRapidWaterLot=function(ev,kind,addNew){   /* Lot QC Test nhanh & Test nước */
     var s=S(); if(!s||!addNew) return null;
@@ -18507,28 +18508,28 @@ html.td-combo-full .td-combo>select.td-combo-pick{left:0;right:0;width:100%;poin
     var key=(kind==='positive'?'positive':'negative'), seen={};
     var hit=[row[key]].concat(arr(row[key+'History'])).filter(function(x){ if(!x||N(x.lot)!==N(lot)||seen[N(x.lot)+'|'+N(x.expDate)]) return false; seen[N(x.lot)+'|'+N(x.expDate)]=1; return true; });
     if(!hit.length) return null;
-    return {title:'Lot QC Test nhanh & Test nước',lines:['LOT "'+lot+'" ('+(kind==='positive'?'Chứng Dương':'Chứng Âm')+') đã có cho '+nameOf(s.rapidWaterTests,t)+':'].concat(hit.map(function(x){return '• LOT '+x.lot+' · HSD '+D(x.expDate);}))};
+    return {hit:hit,title:'Lot QC Test nhanh & Test nước',lines:['LOT "'+lot+'" ('+(kind==='positive'?'Chứng Dương':'Chứng Âm')+') đã có cho '+nameOf(s.rapidWaterTests,t)+':'].concat(hit.map(function(x){return '• LOT '+x.lot+' · HSD '+D(x.expDate);}))};
   };
   CHK.submitTest=function(ev,testId){              /* Danh mục Xét nghiệm */
     var s=S(); if(!s) return null;
     var name=g('t_name').trim(),code=g('t_code').trim(),m=g('t_machine'); if(!name||!code||!m) return null;
     var hit=arr(s.tests).filter(function(t){return t&&t.id!==(testId||null)&&t.machineId===m&&(N(t.name)===N(name)||N(t.code)===N(code));});
     if(!hit.length) return null;
-    return {title:'Danh mục Xét nghiệm',lines:['Máy này đã có xét nghiệm trùng tên hoặc trùng mã:'].concat(hit.map(function(t){return '• '+t.name+' (mã '+(t.code||'—')+')';}))};
+    return {hit:hit,title:'Danh mục Xét nghiệm',lines:['Máy này đã có xét nghiệm trùng tên hoặc trùng mã:'].concat(hit.map(function(t){return '• '+t.name+' (mã '+(t.code||'—')+')';}))};
   };
   CHK.submitMachine=function(ev,id){               /* Danh mục Máy */
     var s=S(); if(!s) return null;
     var name=g('m_name').trim(),serial=g('m_serial').trim(); if(!name) return null;
     var hit=arr(s.machines).filter(function(m){return m&&m.id!==(id||null)&&(N(m.name)===N(name)||(N(serial)&&N(m.serial)===N(serial)));});
     if(!hit.length) return null;
-    return {title:'Danh mục Máy xét nghiệm',lines:['Đã có máy trùng tên hoặc trùng số serial:'].concat(hit.map(function(m){return '• '+m.name+(m.serial?(' · Serial '+m.serial):'');}))};
+    return {hit:hit,title:'Danh mục Máy xét nghiệm',lines:['Đã có máy trùng tên hoặc trùng số serial:'].concat(hit.map(function(m){return '• '+m.name+(m.serial?(' · Serial '+m.serial):'');}))};
   };
   CHK.saveNewChemicalVS=function(){                /* Quản lý Hóa chất VS (thêm mới) */
     var s=S(); if(!s) return null;
     var n=g('cvsn').trim(),ty=g('cvst'); if(!n) return null;
     var hit=arr(s.chemicalVS).filter(function(c){return c&&N(c.name)===N(n)&&N(c.type)===N(ty);});
     if(!hit.length) return null;
-    return {title:'Quản lý Hóa chất VS',lines:['Đã có hóa chất cùng tên và cùng loại "'+n+'":'].concat(hit.map(function(c){return '• '+c.name+' · LOT '+(c.lot||'—')+' · HSD '+D(c.expDate);}))};
+    return {hit:hit,title:'Quản lý Hóa chất VS',lines:['Đã có hóa chất cùng tên và cùng loại "'+n+'":'].concat(hit.map(function(c){return '• '+c.name+' · LOT '+(c.lot||'—')+' · HSD '+D(c.expDate);}))};
   };
   CHK.saveExternalQC=function(k,id){               /* Ngoại kiểm */
     var s=S(); if(!s) return null;
@@ -18536,28 +18537,65 @@ html.td-combo-full .td-combo>select.td-combo-pick{left:0;right:0;width:100%;poin
     var smp=g('exs'),prog=g('exp');
     var hit=arr(s.externalQC).filter(function(a){return a&&a.id!==(id||null)&&a.kind===k&&Number(a.month)===mo&&Number(a.year)===yr&&N(a.sampleNo)===N(smp)&&N(a.program)===N(prog);});
     if(!hit.length) return null;
-    return {title:'Ngoại kiểm',lines:['Đã có phiếu cùng loại · tháng '+mo+'/'+yr+' · mã mẫu · chương trình:'].concat(hit.map(function(a){return '• Tháng '+a.month+'/'+a.year+' · Mẫu '+(a.sampleNo||'—')+' · '+(a.program||'—');}))};
+    return {hit:hit,title:'Ngoại kiểm',lines:['Đã có phiếu cùng loại · tháng '+mo+'/'+yr+' · mã mẫu · chương trình:'].concat(hit.map(function(a){return '• Tháng '+a.month+'/'+a.year+' · Mẫu '+(a.sampleNo||'—')+' · '+(a.program||'—');}))};
   };
 
   /* ---------- Báo cáo trực CLS: gọi từ nút "Lưu phiếu trực CLS" ---------- */
   window.__smqDup={
-    cls:function(rr){
+    cls:function(rr,doSave){
       try{
         var s=S(); if(!s||!rr||!rr.date) return true;
         var hit=arr(s.clsReports).filter(function(x){return x&&x.id!==rr.id&&x.date===rr.date;});
         if(!hit.length) return true;
-        return confirmDup('Báo cáo trực CLS',['Đã có phiếu trực CLS ngày '+D(rr.date)+':'].concat(hit.map(function(x){return '• '+D(x.date)+' — Bác sĩ '+(x.doctor||'—')+' · KTV '+(x.staff||'—');})));
+        var lines=['Đã có phiếu trực CLS ngày '+D(rr.date)+':'].concat(hit.map(function(x){return '• '+D(x.date)+' — Bác sĩ '+(x.doctor||'—')+' · KTV '+(x.staff||'—');}));
+        if(typeof doSave==='function'&&window.SMART_DS&&typeof window.SMART_DS.dupAsk==='function'){
+          window.SMART_DS.dupAsk({title:'Báo cáo trực CLS',lines:lines,hit:hit,canUpdate:true,editing:false},function(mode){
+            if(mode==='update') doSave(Object.assign({},rr,{id:hit[0].id})); else doSave(rr);
+          });
+          return false;
+        }
+        return confirmDup('Báo cáo trực CLS',lines);
       }catch(e){ console.warn('[dup] cls',e); return true; }
     }
   };
 
   /* ---------- Gắn kiểm tra vào các hàm lưu ---------- */
+  function isEdit(name,args){
+    try{
+      if(name==='submitEntry') return !!window.__editResultId;
+      if(name==='submitRapidWaterQC') return !!window.rapidWaterEditingId;
+      if(name==='saveVirologyTC') return !!virologyTCEditId;
+      if(name==='savePhoenixQCReport') return !!virologyTDEditId;
+      if(name==='submitTest'||name==='submitMachine'||name==='saveExternalQC') return !!args[1];
+    }catch(e){}
+    return false;
+  }
+  /* "Cập nhật bản ghi cũ": dùng đúng đường sửa có sẵn của từng module, không tạo thêm bản ghi mới */
+  var UPD={
+    submitEntry:function(o,a){ window.__editResultId=o.id; return a; },
+    submitRapidWaterQC:function(o,a){ window.rapidWaterEditingId=o.id; return a; },
+    saveVirologyTC:function(o,a){ virologyTCEditId=o.id; return a; },
+    savePhoenixQCReport:function(o,a){ virologyTDEditId=o.id; return a; },
+    submitTest:function(o,a){ a=Array.prototype.slice.call(a); a[1]=o.id; return a; },
+    submitMachine:function(o,a){ a=Array.prototype.slice.call(a); a[1]=o.id; return a; },
+    saveExternalQC:function(o,a){ a=Array.prototype.slice.call(a); a[1]=o.id; return a; }
+  };
   function guard(name){
     var f=window[name]; if(typeof f!=='function'||f.__dupw) return;
     var w=function(){
       var self=this,args=arguments,res=null;
       try{ res=CHK[name].apply(self,args); }catch(e){ console.warn('[dup]',name,e); }
       if(res&&res.lines&&res.lines.length){
+        if(window.SMART_DS&&typeof window.SMART_DS.dupAsk==='function'){
+          try{ var ev0=args[0]; if(ev0&&typeof ev0.preventDefault==='function') ev0.preventDefault(); }catch(e){}
+          res.canUpdate=!!UPD[name]; res.editing=isEdit(name,args);
+          window.SMART_DS.dupAsk(res,function(mode){
+            var a=args;
+            if(mode==='update'&&UPD[name]&&res.hit&&res.hit[0]) a=UPD[name](res.hit[0],args);
+            try{ f.apply(self,a); }catch(e){ console.error('[dup]',e); }
+          });
+          return false;
+        }
         if(!confirmDup(res.title,res.lines)){
           try{ var ev=args[0]; if(ev&&typeof ev.preventDefault==='function') ev.preventDefault(); }catch(e){}
           return false;
@@ -21748,4 +21786,1250 @@ function scan(){
 new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(scan,80);}).observe(document.body,{childList:true,subtree:true});
 setInterval(apply,1500);setTimeout(()=>{apply();scan();},400);
 })();
+</script>
+<style id="smart-datasafe-css">
+/* ===== SMART VSMD — Trung tâm an toàn dữ liệu (lưu cục bộ · đồng bộ · sao lưu · khôi phục) ===== */
+#dsNoticeRoot{position:fixed;right:14px;bottom:14px;z-index:190;display:flex;flex-direction:column;gap:6px;width:min(340px,calc(100vw - 28px));pointer-events:none}
+#dsNoticeRoot>*{pointer-events:auto}
+.ds-n{display:flex;gap:8px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:10px;box-shadow:0 6px 18px rgba(10,16,28,.18);padding:8px 8px 8px 10px;font-size:12px;line-height:1.4;color:var(--text);animation:dsIn .18s ease}
+.ds-n.ds-success{border-left-color:var(--success)}
+.ds-n.ds-warning{border-left-color:var(--warning)}
+.ds-n.ds-danger{border-left-color:var(--danger);background:color-mix(in srgb,var(--danger-bg) 45%,var(--surface))}
+.ds-n.ds-info{border-left-color:var(--primary)}
+.ds-n-ic{flex:none;width:16px;height:16px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.ds-success .ds-n-ic{color:var(--success)}.ds-warning .ds-n-ic{color:var(--warning)}.ds-danger .ds-n-ic{color:var(--danger)}.ds-info .ds-n-ic{color:var(--primary)}
+.ds-n-main{flex:1;min-width:0}
+.ds-n-title{font-weight:700;font-size:12.6px;line-height:1.3}
+.ds-n-msg{margin-top:2px;color:var(--text-muted);font-size:11.8px}
+.ds-n-detail{margin-top:5px;padding:5px 7px;border-radius:7px;background:var(--surface-2);font-size:11.4px;color:var(--text)}
+.ds-n-detail div{margin:2px 0}.ds-n-detail b{color:var(--text-muted)}
+.ds-n-act{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.ds-n-act .btn{padding:3px 9px;font-size:11.4px;min-height:0;line-height:1.5}
+.ds-n-tg{background:none;border:0;color:var(--primary);font-size:11.4px;cursor:pointer;padding:0 2px;margin:0;font-weight:600;white-space:nowrap}.ds-n-tg::after{content:' ▾'}.ds-n-tg[aria-expanded=true]::after{content:' ▴'}
+.ds-n-x{flex:none;background:none;border:0;color:var(--text-muted);cursor:pointer;font-size:16px;line-height:1;padding:0 4px;border-radius:6px}
+.ds-n-x:hover{background:var(--surface-2);color:var(--text)}
+.ds-n-more{align-self:flex-end;font-size:11.4px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:3px 10px;cursor:pointer;color:var(--text-muted);box-shadow:0 4px 12px rgba(10,16,28,.15)}
+@keyframes dsIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+html.vsmd-m #dsNoticeRoot{right:8px;left:8px;width:auto;bottom:auto;top:calc(58px + env(safe-area-inset-top,0px));max-height:calc(100vh - 140px);overflow:auto}
+.btn.ds-rec{background:var(--danger);border-color:var(--danger);color:#fff;font-weight:800;letter-spacing:.2px}
+.btn.ds-rec:hover{background:var(--danger);filter:brightness(1.08)}
+/* chip trạng thái */
+#sysStatus.ds-chip{cursor:pointer}
+#sysStatus.ds-chip .sdot{animation:none}
+#sysStatus.ds-s-ok{background:var(--success-bg);border-color:var(--success);color:var(--success)}
+#sysStatus.ds-s-ok .sdot{background:var(--success)}
+#sysStatus.ds-s-warn{background:var(--warning-bg);border-color:var(--warning);color:var(--warning)}
+#sysStatus.ds-s-warn .sdot{background:var(--warning);box-shadow:0 0 0 3px color-mix(in srgb,var(--warning) 25%,transparent)}
+#sysStatus.ds-s-bad{background:var(--danger-bg);border-color:var(--danger);color:var(--danger)}
+#sysStatus.ds-s-bad .sdot{background:var(--danger);box-shadow:0 0 0 3px color-mix(in srgb,var(--danger) 25%,transparent)}
+#sysStatus.ds-s-busy{background:var(--primary-50);border-color:var(--primary);color:var(--primary)}
+#sysStatus.ds-s-busy .sdot{background:var(--primary);animation:dsPulse 1s ease-in-out infinite}
+@keyframes dsPulse{50%{opacity:.35}}
+#dsChip{display:none;align-items:center;gap:5px;font-size:11px;font-weight:700;border-radius:20px;padding:5px 9px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);cursor:pointer;white-space:nowrap}
+#dsChip i{width:8px;height:8px;border-radius:50%;background:var(--success);display:inline-block}
+#dsChip.ds-s-warn i{background:var(--warning)}#dsChip.ds-s-bad i{background:var(--danger)}#dsChip.ds-s-busy i{background:var(--primary)}
+html.vsmd-m #dsChip{display:inline-flex}
+/* hộp thoại */
+#dsRoot .modal-backdrop{z-index:260}
+#dsRoot .modal{max-width:880px}
+#dsRoot .modal.ds-narrow{max-width:560px}
+.ds-tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin:-4px 0 14px;flex-wrap:wrap}
+.ds-tab{background:none;border:0;border-bottom:3px solid transparent;padding:9px 13px;font-size:13px;font-weight:700;color:var(--text-muted);cursor:pointer}
+.ds-tab.on{color:var(--primary);border-bottom-color:var(--primary)}
+.ds-tab .ds-bd{display:inline-block;min-width:17px;padding:0 5px;margin-left:5px;border-radius:10px;background:var(--danger);color:#fff;font-size:10.5px;line-height:17px;text-align:center}
+.ds-banner{border-radius:11px;padding:12px 14px;margin-bottom:12px;border:1px solid var(--border);font-size:13px;line-height:1.55}
+.ds-banner.ok{background:var(--success-bg);border-color:var(--success)}.ds-banner.warn{background:var(--warning-bg);border-color:var(--warning)}.ds-banner.bad{background:var(--danger-bg);border-color:var(--danger)}.ds-banner.busy{background:var(--primary-50);border-color:var(--primary)}
+.ds-banner b.t{display:block;font-size:14px;margin-bottom:3px}
+.ds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin-bottom:12px}
+.ds-kv{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:9px 11px;font-size:12.3px}
+.ds-kv span{display:block;color:var(--text-muted);font-size:11.3px;margin-bottom:2px}
+.ds-kv b{font-size:13px;word-break:break-word}
+.ds-h{font-size:13.2px;font-weight:800;margin:14px 0 7px}
+.ds-tbl{width:100%;border-collapse:collapse;font-size:12.2px}
+.ds-tbl th,.ds-tbl td{border-bottom:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+.ds-tbl th{color:var(--text-muted);font-weight:700;font-size:11.5px;background:var(--surface-2)}
+.ds-tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.ds-wrap{overflow:auto;border:1px solid var(--border);border-radius:10px;max-height:300px}
+.ds-st{display:inline-block;padding:1px 8px;border-radius:12px;font-size:11px;font-weight:700;white-space:nowrap}
+.ds-st.synced{background:var(--success-bg);color:var(--success)}.ds-st.pending{background:var(--warning-bg);color:var(--warning)}.ds-st.local{background:var(--neutral-bg);color:var(--text-muted)}.ds-st.failed{background:var(--danger-bg);color:var(--danger)}.ds-st.syncing{background:var(--primary-50);color:var(--primary)}
+.ds-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.ds-note{font-size:12px;color:var(--text-muted);line-height:1.55}
+.ds-choice{display:block;border:1px solid var(--border);border-radius:10px;padding:9px 11px;margin:7px 0;cursor:pointer;font-size:12.6px}
+.ds-choice:hover{background:var(--surface-2)}.ds-choice.on{border-color:var(--primary);background:var(--primary-50)}
+.ds-choice input{margin-right:7px}
+.ds-choice small{display:block;color:var(--text-muted);margin:3px 0 0 22px;font-size:11.6px;line-height:1.5}
+.ds-rec-tag{display:inline-block;background:var(--success);color:#fff;border-radius:10px;padding:0 7px;font-size:10.5px;margin-left:6px;vertical-align:1px}
+.ds-grp{border:1px solid var(--border);border-radius:10px;padding:9px 11px;margin:8px 0;background:var(--surface)}
+.ds-grp pre{white-space:pre-wrap;word-break:break-word;font-size:11.4px;background:var(--surface-2);border-radius:8px;padding:7px 9px;margin:6px 0 0;max-height:130px;overflow:auto}
+.ds-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.ds-two{grid-template-columns:1fr}}
+.ds-dupwrap{border-left:4px solid var(--warning);padding-left:11px;margin:4px 0 10px}
+.ds-ul{margin:6px 0 0;padding-left:18px;font-size:12.3px}
+.ds-prog{height:8px;border-radius:6px;background:var(--surface-2);overflow:hidden;border:1px solid var(--border);margin:8px 0}
+.ds-prog i{display:block;height:100%;background:var(--primary);width:0;transition:width .25s}
+/* ===== Thanh phân hệ: cuộn ngang gọn đẹp khi màn hình nhỏ ===== */
+#modBar.mod-bar{--ds-pad:28px;gap:6px;scrollbar-width:auto;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding-bottom:7px;border-width:0 0 3px;border-style:solid;border-color:transparent;border-image:linear-gradient(90deg,var(--ac-teal),var(--ac-blue),var(--ac-violet),var(--ac-coral)) 1}
+@media (max-width:900px){#modBar.mod-bar{padding-bottom:5px;--ds-pad:14px}}
+@supports not selector(::-webkit-scrollbar){#modBar.mod-bar{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--primary) 60%,transparent) transparent}}
+#modBar.mod-bar::after{display:none}
+#modBar.mod-bar::-webkit-scrollbar{height:5px}
+#modBar.mod-bar::-webkit-scrollbar-track{background:transparent;margin:0 24px}
+#modBar.mod-bar::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--ac-teal),var(--ac-blue));border-radius:6px}
+#modBar.mod-bar::-webkit-scrollbar-thumb:hover{background:linear-gradient(90deg,var(--ac-blue),var(--ac-violet))}
+#modBar .mod-btn{flex:none}
+#modBar.ds-nv-over{cursor:grab}
+#modBar.ds-nv-drag{cursor:grabbing;scroll-behavior:auto;user-select:none}
+#modBar.ds-nv-drag .mod-btn{pointer-events:none}
+#modBar .ds-nv{position:sticky;flex:none;width:0;align-self:stretch;z-index:4;pointer-events:none}
+#modBar .ds-nv-l{left:calc(var(--ds-pad) * -1);margin-right:-6px}
+#modBar .ds-nv-r{right:calc(var(--ds-pad) * -1);margin-left:-6px}
+#modBar .ds-nv::before{content:"";position:absolute;top:-2px;bottom:-4px;width:40px;opacity:0;transition:opacity .18s;pointer-events:none}
+#modBar .ds-nv-l::before{left:0;background:linear-gradient(90deg,var(--surface) 25%,transparent)}
+#modBar .ds-nv-r::before{right:0;background:linear-gradient(270deg,var(--surface) 25%,transparent)}
+#modBar .ds-nv button{position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--primary-dark,var(--primary));box-shadow:0 2px 8px rgba(10,16,28,.18);font:700 16px/1 inherit;font-family:inherit;display:flex;align-items:center;justify-content:center;padding:0 0 2px;cursor:pointer;opacity:0;transform:scale(.85);transition:opacity .18s,transform .18s,background .15s;pointer-events:none}
+#modBar .ds-nv-l button{left:2px}
+#modBar .ds-nv-r button{right:2px}
+#modBar .ds-nv.on::before{opacity:1}
+#modBar .ds-nv.on button{opacity:1;transform:scale(1);pointer-events:auto}
+#modBar .ds-nv button:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+@media (prefers-reduced-motion:reduce){#modBar.mod-bar{scroll-behavior:auto}}
+@media print{#modBar .ds-nv{display:none}}
+</style>
+<script id="smart-datasafe-20261203">
+(function(){
+'use strict';
+if(window.__SMART_DS__) return; window.__SMART_DS__=true;
+
+/* ======================================================================================================
+   SMART VSMD — TRUNG TÂM AN TOÀN DỮ LIỆU
+   Chỉ BỔ SUNG lớp bảo vệ dữ liệu, không đổi cấu trúc dữ liệu đang chạy, không đổi giao diện các module:
+   1) Sổ lưu cục bộ IndexedDB theo từng bản ghi (độc lập từng module) + trạng thái riêng cho từng dữ liệu.
+   2) Cảnh báo / hướng dẫn lựa chọn cho mọi tình huống kết nối - đồng bộ - trùng - xung đột - sao lưu - khôi phục.
+   3) Sao lưu tự động 14 ngày/lần, sao lưu thủ công (đầy đủ / theo nhóm) có kiểm tra toàn vẹn.
+   4) Phát hiện thiếu/mất dữ liệu + nút KHÔI PHỤC DỮ LIỆU NGAY (có bản an toàn trước khi khôi phục).
+   ====================================================================================================== */
+
+/* ---------- tiện ích ---------- */
+var DAY=864e5, HOUR=36e5;
+function $(id){ return document.getElementById(id); }
+function esc(s){ return (typeof escapeHtml==='function')?escapeHtml(s):String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function ST(){ try{ return (typeof state!=='undefined')?state:null; }catch(e){ return null; } }
+function p2(n){ return n<10?'0'+n:''+n; }
+function fmtT(t){ var d=new Date(t); if(isNaN(d.getTime())) return '—'; return p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()+' '+p2(d.getHours())+':'+p2(d.getMinutes()); }
+function fmtAge(t){ if(!t) return ''; var s=Math.max(0,Math.round((Date.now()-t)/1000)); if(s<60) return 'vừa xong'; if(s<3600) return Math.round(s/60)+' phút trước'; if(s<86400) return Math.round(s/3600)+' giờ trước'; return Math.round(s/86400)+' ngày trước'; }
+function fmtSize(n){ n=Number(n)||0; return n>=1048576?(n/1048576).toFixed(2)+' MB':Math.max(1,Math.round(n/1024))+' KB'; }
+function num(n){ return (Number(n)||0).toLocaleString('vi-VN'); }
+function jclone(o){ return JSON.parse(JSON.stringify(o)); }
+function h53(str,seed){var h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(var i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0);}
+async function digest(str){
+  try{ if(window.crypto&&crypto.subtle){ var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str)); return 's256:'+Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0');}).join(''); } }catch(e){}
+  return 'h53:'+h53(str,0).toString(36)+h53(str,7).toString(36)+':'+str.length;
+}
+function appVisible(){ var a=$('app'); return !!(a && a.style.display!=='none' && a.style.display!==''); }
+function isAdmin(){ var s=ST(); var r=s&&s.settings&&s.settings.currentRole; return r==='Trưởng khoa'||r==='Quản trị hệ thống'; }
+function curUser(){ var s=ST(); return (s&&s.settings&&s.settings.currentUser)||''; }
+function safe(fn,dflt){ try{ return fn(); }catch(e){ try{console.warn('[SMART DS]',e);}catch(_){} return dflt; } }
+function online(){ return !(typeof navigator!=='undefined' && navigator.onLine===false); }
+var ds={ ready:false, led:new Map(), stats:null, failedKeys:new Set(), syncingKeys:new Set(), syncing:0, fails:0, lastErr:null, lastSyncOkAt:0, lastSavedAt:0,
+  lastCounts:null, conflicts:[], dups:[], loss:null, backupBusy:false, dbOk:null, dbErr:null, restoring:false, lastPendingAt:0, wasDegraded:false, savefail:false };
+
+/* ---------- Nhãn module & nhóm sao lưu ---------- */
+var LABEL={ results:'QC Miễn dịch — kết quả', configs:'QC Miễn dịch — LOT hóa chất (Mean/SD)', machines:'Danh mục máy miễn dịch', tests:'Danh mục xét nghiệm miễn dịch', lots:'QC Miễn dịch — Lot QC',
+  alerts:'Cảnh báo QC', rapidWaterResults:'QC Test nhanh & Test nước', rapidWaterSheet:'Sổ Test nhanh', rapidWaterTests:'Danh mục Test nhanh & nước', rapidWaterLots:'Lot Test nhanh & Test nước',
+  clsReports:'Báo cáo trực CLS', virologyTDResults:'QC Vi sinh (tự động)', virologyTCResults:'QC Vi sinh (thủ công)', virologyLots:'Lot QC Vi sinh', virologyTDProfiles:'Mapping Vi sinh tự động',
+  chemicalMD:'Hóa chất Miễn dịch', chemicalVS:'Hóa chất Vi sinh', externalQC:'Ngoại kiểm', 'qcDyeMedia.dyeRows':'QC thuốc nhuộm', 'qcDyeMedia.mediaRows':'QC môi trường nuôi cấy', 'qcReagent.rows':'QC thuốc thử',
+  whonetSyncLogs:'Nhật ký kết nối WHONET', vsmdTestsVS:'Danh mục xét nghiệm Vi sinh', phoenixProcessedFiles:'Tệp Phoenix đã xử lý',
+  settings:'Cài đặt hệ thống', meta:'Bộ đếm mã phiếu', clsSettings:'Cài đặt báo cáo trực', clsDraft:'Phiếu trực đang soạn', chemicalMDView:'Hiển thị hóa chất Miễn dịch', virologyFilters:'Bộ lọc Vi sinh', whonetConfig:'Cấu hình WHONET', vsmdReg:'Sổ & hồ sơ quản lý', vsmdImpactCfg:'Cấu hình hiệu quả sáng kiến', qcDyeMedia:'QC thuốc nhuộm & môi trường', qcReagent:'QC thuốc thử' };
+var REGNAME={equipment:'Thiết bị',temp:'Nhiệt độ',tasks:'Công việc',staff:'Nhân sự',docs:'Tài liệu','machine-vs':'Máy Vi sinh',impact:'Hiệu quả sáng kiến',nonconf:'Sự cố & khắc phục',capa:'CAPA',eqa:'Ngoại kiểm',lot:'Lot',handling:'Xử lý QC'};
+function labelOf(c){
+  if(LABEL[c]) return LABEL[c];
+  if(/^vsmdReg\./.test(c)){ var k=c.slice(7); return 'Sổ & hồ sơ: '+(REGNAME[k]||k); }
+  if(c==='_kv') return 'Cài đặt & cấu hình';
+  return c;
+}
+var GROUPS=[
+  {id:'qcmd',label:'QC Miễn dịch (kết quả, Lot, cảnh báo, danh mục máy & xét nghiệm)',keys:['results','configs','lots','alerts','machines','tests']},
+  {id:'rapid',label:'QC Test nhanh & Test nước',keys:['rapidWaterResults','rapidWaterSheet','rapidWaterTests','rapidWaterLots']},
+  {id:'viro',label:'QC Vi sinh (thủ công, tự động, thuốc nhuộm, môi trường, thuốc thử, Lot)',keys:['virologyTDResults','virologyTCResults','virologyLots','virologyTDProfiles','virologyFilters','vsmdTestsVS','vsmdTestsVSSeeded','whonetSyncLogs','phoenixProcessedFiles','whonetConfig','qcDyeMedia','qcReagent']},
+  {id:'chem',label:'Hóa chất Miễn dịch & Vi sinh',keys:['chemicalMD','chemicalVS','chemicalMDView']},
+  {id:'ext',label:'Ngoại kiểm',keys:['externalQC']},
+  {id:'cls',label:'Báo cáo trực CLS',keys:['clsReports','clsSettings','clsDraft']},
+  {id:'reg',label:'Sổ & hồ sơ quản lý',keys:['vsmdReg','vsmdImpactCfg']},
+  {id:'sys',label:'Cài đặt hệ thống & dữ liệu khác',keys:['settings','meta']}
+];
+function groupOfKey(k){ for(var i=0;i<GROUPS.length;i++){ if(GROUPS[i].keys.indexOf(k)>=0) return GROUPS[i].id; } return 'sys'; }
+function topKeyOfColl(c){ var i=String(c).indexOf('.'); return i>0?String(c).slice(0,i):c; }
+function groupOfColl(c){ return groupOfKey(topKeyOfColl(c)); }
+var VROW_KEYS={qcDyeMedia:1,qcReagent:1,vsmdReg:1};
+
+/* ---------- IndexedDB (kho lưu cục bộ độc lập, không phụ thuộc kết nối Internet) ---------- */
+var DB={ name:'smartqc_datasafe_v1', h:null, p:null,
+  open:function(){ var self=this; if(self.h) return Promise.resolve(self.h); if(self.p) return self.p;
+    self.p=new Promise(function(res,rej){ try{
+      if(typeof indexedDB==='undefined') throw new Error('Trình duyệt không hỗ trợ IndexedDB');
+      var r=indexedDB.open(self.name,1);
+      r.onupgradeneeded=function(){ var d=r.result; ['records:key','backups:id','meta:k'].forEach(function(x){ var a=x.split(':'); if(!d.objectStoreNames.contains(a[0])) d.createObjectStore(a[0],{keyPath:a[1]}); }); };
+      r.onsuccess=function(){ self.h=r.result; self.h.onversionchange=function(){ try{self.h.close();}catch(e){} self.h=null; self.p=null; }; res(self.h); };
+      r.onerror=function(){ rej(r.error||new Error('Không mở được IndexedDB')); };
+      r.onblocked=function(){ rej(new Error('IndexedDB bị chặn')); };
+    }catch(e){ rej(e); } });
+    self.p.catch(function(){ self.p=null; }); return self.p; },
+  all:function(store){ return this.open().then(function(db){ return new Promise(function(res,rej){ var r=db.transaction(store,'readonly').objectStore(store).getAll(); r.onsuccess=function(){res(r.result||[]);}; r.onerror=function(){rej(r.error);}; }); }); },
+  get:function(store,key){ return this.open().then(function(db){ return new Promise(function(res,rej){ var r=db.transaction(store,'readonly').objectStore(store).get(key); r.onsuccess=function(){res(r.result);}; r.onerror=function(){rej(r.error);}; }); }); },
+  put:function(store,val){ return this.putMany(store,[val]); },
+  putMany:function(store,vals){ return this.open().then(function(db){ return new Promise(function(res,rej){ var t=db.transaction(store,'readwrite'),s=t.objectStore(store); vals.forEach(function(v){ s.put(v); }); t.oncomplete=function(){res(true);}; t.onerror=function(){rej(t.error);}; t.onabort=function(){rej(t.error||new Error('Giao dịch IndexedDB bị hủy'));}; }); }); },
+  del:function(store,key){ return this.delMany(store,[key]); },
+  delMany:function(store,keys){ return this.open().then(function(db){ return new Promise(function(res,rej){ var t=db.transaction(store,'readwrite'),s=t.objectStore(store); keys.forEach(function(k){ s.delete(k); }); t.oncomplete=function(){res(true);}; t.onerror=function(){rej(t.error);}; t.onabort=function(){rej(t.error||new Error('abort'));}; }); }); }
+};
+var MIRROR_KEY='smartqc_ds_mirror_v1';
+function mirrorGet(){ try{ return JSON.parse(localStorage.getItem(MIRROR_KEY)||'{}')||{}; }catch(e){ return {}; } }
+function mirrorSet(p){ try{ var o=Object.assign(mirrorGet(),p); localStorage.setItem(MIRROR_KEY,JSON.stringify(o)); return o; }catch(e){ return p; } }
+
+/* ---------- Tách dữ liệu thành từng bản ghi (độc lập theo module) ---------- */
+function dsExplode(st){
+  var out=new Map(); if(!st) return out;
+  var ex=cloudExplode(st).rows;
+  ex.forEach(function(r,key){
+    if(r.collection!=='_kv'){ out.set(key,{key:key,coll:r.collection,id:r.record_id,payload:r.payload,hash:r.hash,sync:'rec'}); return; }
+    var k=r.record_id;
+    if(k==='__order'||k==='meta'){ out.set(key,{key:key,coll:'_kv',id:k,payload:r.payload,hash:r.hash,sync:'kv',parent:key,parentHash:r.hash,sys:true}); return; }
+    var v=st[k], expanded=false;
+    function addRows(arr,coll){
+      var ids=cloudIdsOf(arr);
+      arr.forEach(function(it,i){ if(ids[i]===null) return; var kk=coll+'|'+ids[i]; out.set(kk,{key:kk,coll:coll,id:ids[i],payload:it,hash:cloudHash(it),sync:'kv',parent:key,parentHash:r.hash,virtual:true}); });
+      expanded=true;
+    }
+    if(VROW_KEYS[k] && v && typeof v==='object' && !Array.isArray(v)){
+      Object.keys(v).forEach(function(f){
+        var a=v[f];
+        if(Array.isArray(a) && a.some(function(x){return x&&typeof x==='object';})) addRows(a,k+'.'+f);
+        else if(a && typeof a==='object' && !Array.isArray(a) && k==='vsmdReg'){ /* không có */ }
+      });
+    }else if(Array.isArray(v) && v.some(function(x){return x&&typeof x==='object';})){ addRows(v,k); }
+    if(expanded){ out.set(key,{key:key,coll:'_kv',id:k,payload:null,hash:r.hash,sync:'kv',parent:key,parentHash:r.hash,sys:true,blob:true}); }
+    else out.set(key,{key:key,coll:'_kv',id:k,payload:r.payload,hash:r.hash,sync:'kv',parent:key,parentHash:r.hash});
+  });
+  return out;
+}
+function countsOf(d){
+  var by={},total=0;
+  Object.keys(d||{}).forEach(function(k){
+    if(k==='audit') return; var v=d[k], n=0;
+    if(Array.isArray(v)) n=v.length;
+    else if(VROW_KEYS[k] && v && typeof v==='object'){ Object.keys(v).forEach(function(f){ if(Array.isArray(v[f])) n+=v[f].length; }); }
+    if(n){ by[k]=n; total+=n; }
+  });
+  return {by:by,total:total};
+}
+function recordTitle(coll,p){
+  if(!p||typeof p!=='object') return '';
+  var parts=[];
+  var d=p.date||p.qcDate||p.testStart||p.datetime||p.month&&(p.month+'/'+p.year)||'';
+  if(d){ try{ parts.push(String(d).length>=10&&typeof fmtDMY==='function'?fmtDMY(String(d).slice(0,10)):String(d)); }catch(e){ parts.push(String(d)); } }
+  var nm=p.name||p.strain||p.profileName||p.tdVkName||p.title||p.sampleNo||p.lot||p.reagentLot||p.mediaType||p.dyeName||'';
+  if(nm) parts.push(String(nm));
+  if(p.value!==undefined&&p.value!==''&&coll==='results') parts.push('KQ '+p.value);
+  var who=p.user||p.staff||p.performer||p.doctor||'';
+  if(who) parts.push(String(who));
+  return parts.join(' · ');
+}
+
+/* ---------- Sổ trạng thái từng bản ghi ---------- */
+function computeStats(){
+  var by={}, tot={total:0,synced:0,pending:0,local:0,failed:0,syncing:0}, lost=0;
+  ds.led.forEach(function(e){ if(e.tomb||e.sys) return; if(e.lost){ lost++; return; }
+    var b=by[e.coll]||(by[e.coll]={total:0,synced:0,pending:0,local:0,failed:0,syncing:0}); b.total++; b[e.status]=(b[e.status]||0)+1; tot.total++; tot[e.status]=(tot[e.status]||0)+1; });
+  ds.stats={by:by,tot:tot,lost:lost};
+}
+function pendingCount(){ var s=ds.stats; return s?(s.tot.pending+s.tot.failed+s.tot.syncing+s.tot.local):0; }
+function unsyncedCount(){ var s=ds.stats; return s?(s.tot.pending+s.tot.failed+s.tot.syncing):0; }
+function isSyncedNow(e){
+  try{
+    if(!cloudUser) return false;
+    if(e.sync==='rec') return cloudSnap.get(e.key)===e.hash;
+    return cloudSnap.get(e.parent)===e.parentHash;
+  }catch(x){ return false; }
+}
+function statusFor(e,prev){
+  if(isSyncedNow(e)) return 'synced';
+  if(prev && prev.syncedHash && prev.syncedHash===e.hash) return 'synced';
+  if(ds.failedKeys.has(e.key)) return 'failed';
+  if(ds.syncingKeys.has(e.key)) return 'syncing';
+  return cloudUser?'pending':'local';
+}
+async function loadLedger(){
+  try{ var all=await DB.all('records'); ds.led=new Map(); all.forEach(function(e){ ds.led.set(e.key,e); }); ds.dbOk=true; ds.dbErr=null; }
+  catch(e){ ds.dbOk=false; ds.dbErr=e; ds.led=new Map(); }
+}
+var refreshBusy=false, refreshAgain=false, refreshTimer=null;
+function refreshSoon(ms){ clearTimeout(refreshTimer); refreshTimer=setTimeout(function(){ refreshLedger(); },ms==null?350:ms); }
+async function refreshLedger(){
+  var st=ST(); if(!st||!ds.ready||ds.restoring) return;
+  if(refreshBusy){ refreshAgain=true; return; }
+  refreshBusy=true;
+  try{
+    var rows=dsExplode(st), t=Date.now(), puts=[], dels=[], seen=new Set();
+    rows.forEach(function(e,key){
+      seen.add(key); var prev=ds.led.get(key), sNow=isSyncedNow(e), status=statusFor(e,prev), ent;
+      if(prev && prev.lost && prev.hash!==e.hash){            /* mã bị bản ghi MỚI dùng lại: cất riêng bản bị mất, không để bị ghi đè */
+        var ak=prev.key.split('#lost')[0]+'#lost'+(prev.lostAt||t), arch=Object.assign({},prev,{key:ak,lost:true}); puts.push(arch); ds.led.set(ak,arch);
+      }
+      if(!prev || prev.hash!==e.hash || prev.tomb || prev.lost){
+        ent={key:key,coll:e.coll,id:e.id,hash:e.hash,payload:e.payload,status:status,ts:t,syncedHash:sNow?e.hash:((prev&&!prev.tomb&&prev.syncedHash)||null),sys:!!e.sys,sync:e.sync,parent:e.parent,tomb:false,lost:false};
+        if(prev&&prev.hash===e.hash&&prev.syncedHash&&!sNow) ent.syncedHash=prev.syncedHash;
+        puts.push(ent); ds.led.set(key,ent);
+      }else{
+        var sh=sNow?e.hash:prev.syncedHash;
+        if(prev.status!==status || prev.syncedHash!==sh){ ent=Object.assign({},prev,{status:status,syncedHash:sh}); puts.push(ent); ds.led.set(key,ent); }
+      }
+    });
+    ds.led.forEach(function(prev,key){
+      if(seen.has(key)) return;
+      if(prev.tomb){ if(t-(prev.delAt||0)>60*DAY){ dels.push(key); } return; }
+      if(prev.lost) return;                         /* dữ liệu nghi bị mất: giữ nguyên để khôi phục, KHÔNG coi là đã xóa */
+      var ent=Object.assign({},prev,{tomb:true,delAt:t}); puts.push(ent); ds.led.set(key,ent);   /* người dùng đã xóa: giữ bản cuối 60 ngày */
+    });
+    dels.forEach(function(k){ ds.led.delete(k); });
+    if(ds.retry&&ds.retry.length){ var seenK=new Set(puts.map(function(x){return x.key;})); puts=ds.retry.filter(function(x){return !seenK.has(x.key);}).concat(puts); ds.retry=null; }
+    try{
+      if(puts.length){ for(var i=0;i<puts.length;i+=400) await DB.putMany('records',puts.slice(i,i+400)); ds.dbOk=true; ds.dbErr=null; }
+      if(dels.length) await DB.delMany('records',dels);
+    }catch(we){ ds.dbOk=false; ds.dbErr=we; ds.retry=puts; }   /* ghi lỗi: giữ lại để ghi bù lần sau */
+    ds.lastCounts=quickCounts(st); ds.lastSavedAt=t; mirrorSet({lastTotal:quickTotal(st)});
+    computeStats();
+  }catch(e){ ds.dbOk=false; ds.dbErr=e; console.warn('[SMART DS] ledger',e); }
+  finally{ refreshBusy=false; }
+  if(refreshAgain){ refreshAgain=false; refreshSoon(80); }
+  try{ renderChip(); evaluate(); }catch(e){}
+}
+function quickTotal(st){ var c=quickCounts(st),n=0; Object.keys(c).forEach(function(k){ n+=c[k]; }); return n; }
+function quickCounts(st){
+  var c={}; if(!st) return c;
+  CLOUD_RECORD_COLLECTIONS.forEach(function(k){ if(k==='audit') return; if(Array.isArray(st[k])) c[k]=st[k].length; });
+  Object.keys(VROW_KEYS).forEach(function(k){ var v=st[k]; if(v&&typeof v==='object') Object.keys(v).forEach(function(f){ if(Array.isArray(v[f])) c[k+'.'+f]=v[f].length; }); });
+  ['whonetSyncLogs','vsmdTestsVS'].forEach(function(k){ if(Array.isArray(st[k])) c[k]=st[k].length; });
+  return c;
+}
+
+/* ---------- Hệ thống cảnh báo (xanh = thành công · vàng = cảnh báo · đỏ = lỗi/nguy cơ mất · xanh dương = đang xử lý) ---------- */
+var notices=new Map(), dismissed=new Map();
+var LV_ICON={success:'pass',warning:'warning',danger:'reject',info:'loading'};
+function noticeRoot(){ var r=$('dsNoticeRoot'); if(!r){ r=document.createElement('div'); r.id='dsNoticeRoot'; r.setAttribute('role','region'); r.setAttribute('aria-label','Thông báo dữ liệu'); r.setAttribute('aria-live','polite'); document.body.appendChild(r);
+  r.addEventListener('click',function(ev){
+    var b=ev.target.closest&&ev.target.closest('[data-nid]'); if(!b) return; var n=notices.get(b.getAttribute('data-nid')); 
+    if(b.hasAttribute('data-x')){ dismissNotice(n&&n.id); return; }
+    if(b.hasAttribute('data-tg')){ var id0=b.getAttribute('data-nid'); if(openDet.has(id0)) openDet.delete(id0); else openDet.add(id0); renderNotices(); return; }
+    if(b.hasAttribute('data-more')){ openCenter('overview'); return; }
+    var i=b.getAttribute('data-i'); if(n&&n.actions&&n.actions[i]){ var a=n.actions[i]; safe(function(){ a.fn(n); }); if(a.close!==false&&a.keep!==true) dismissNotice(n.id,true); }
+  }); }
+  return r; }
+function setNotice(n){
+  var old=notices.get(n.id);
+  if(old && old.sig===n.sig && old.level===n.level) return;
+  var d=dismissed.get(n.id); if(d && d.sig===n.sig && d.until>Date.now()) return;
+  if(n.ttl){ n._t=setTimeout(function(){ clearNotice(n.id); },n.ttl); }
+  if(old&&old._t) clearTimeout(old._t);
+  notices.set(n.id,n); renderNotices();
+}
+function clearNotice(id){ var o=notices.get(id); if(!o) return; if(o._t) clearTimeout(o._t); notices.delete(id); renderNotices(); }
+function dismissNotice(id,quiet){ var n=notices.get(id); if(!n) return; if(!quiet||n.level!=='danger') dismissed.set(id,{sig:n.sig,until:Date.now()+(n.snooze||20*60*1000)}); clearNotice(id); }
+var openDet=new Set();
+function maxShow(){ try{ return document.documentElement.classList.contains('vsmd-m')?1:2; }catch(e){ return 2; } }
+function renderNotices(){
+  var r=noticeRoot(); if(!appVisible()){ r.style.display='none'; return; } r.style.display='flex';
+  var list=Array.from(notices.values()).sort(function(a,b){ return (b.pri||0)-(a.pri||0); });
+  var show=list.slice(0,maxShow()), more=list.length-show.length;
+  r.innerHTML=show.map(function(n){
+    var ic=(typeof svgIcon==='function'&&typeof ICON_PATHS!=='undefined')?svgIcon(ICON_PATHS[LV_ICON[n.level]]||ICON_PATHS.pending,16):'';
+    var hasDet=!!(n.what||n.safe||n.todo), open=openDet.has(n.id), det='';
+    if(open){ det='<div class="ds-n-detail">'+(n.what?'<div><b>Sự việc:</b> '+n.what+'</div>':'')+(n.safe?'<div><b>Dữ liệu:</b> '+n.safe+'</div>':'')+(n.todo?'<div><b>Nên làm:</b> '+n.todo+'</div>':'')+'</div>'; }
+    var acts=(n.actions||[]).map(function(a,i){ return '<button type="button" class="btn sm '+(a.cls||'')+'" data-nid="'+esc(n.id)+'" data-i="'+i+'">'+esc(a.label)+'</button>'; }).join('');
+    var tg=hasDet?'<button type="button" class="ds-n-tg" data-nid="'+esc(n.id)+'" data-tg="1" aria-expanded="'+open+'">'+(open?'Thu gọn':'Chi tiết')+'</button>':'';
+    return '<div class="ds-n ds-'+n.level+'" role="'+(n.level==='danger'?'alert':'status')+'"><div class="ds-n-ic">'+ic+'</div><div class="ds-n-main"><div class="ds-n-title">'+n.title+'</div><div class="ds-n-msg">'+(n.short||n.what||'')+' '+tg+'</div>'+det+(acts?'<div class="ds-n-act">'+acts+'</div>':'')+'</div><button type="button" class="ds-n-x" data-nid="'+esc(n.id)+'" data-x="1" aria-label="Ẩn thông báo">×</button></div>';
+  }).join('')+(more>0?'<button type="button" class="ds-n-more" data-nid="more" data-more="1">+'+more+' thông báo khác</button>':'');
+}
+function setCond(id,n){ if(!n){ clearNotice(id); return; } n.id=id; if(!n.sig) n.sig=id+':'+(n.what||''); setNotice(n); }
+
+/* ---------- Dịch lỗi kỹ thuật sang tiếng Việt đơn giản ---------- */
+function errKind(e){
+  var m=String((e&&(e.message||e.details||e))||'')+' '+String((e&&e.code)||'');
+  if(!online()||/failed to fetch|networkerror|network request|load failed|ERR_INTERNET|ECONN|fetch/i.test(m)) return 'network';
+  if(/Hết thời gian chờ|timeout|timed out/i.test(m)) return 'timeout';
+  if(/jwt|401|not authenticated|refresh_token|session|expired|invalid login/i.test(m)) return 'auth';
+  if(/403|row-level|permission|policy|denied|42501/i.test(m)) return 'perm';
+  if(/413|too large|payload/i.test(m)) return 'size';
+  return 'other';
+}
+function errText(e){
+  var k=errKind(e), raw=String((e&&(e.message||e.details))||e||'').slice(0,140);
+  return {network:'Thiết bị mất kết nối hoặc mạng quá yếu nên không gửi được dữ liệu lên máy chủ.',timeout:'Mạng yếu — máy chủ phản hồi quá chậm nên lần đồng bộ chưa hoàn tất.',auth:'Phiên đăng nhập Supabase đã hết hạn hoặc không hợp lệ.',perm:'Tài khoản Supabase hiện không có quyền ghi dữ liệu (cần quản trị hệ thống kiểm tra phân quyền).',size:'Một số dữ liệu quá lớn để gửi lên máy chủ trong một lần.',other:'Máy chủ báo lỗi'+(raw?(': '+esc(raw)):'.')}[k];
+}
+
+/* ---------- Chip trạng thái luôn hiển thị trên giao diện chính ---------- */
+function syncState(){
+  var cfg=!!(typeof cloudConfig!=='undefined'&&cloudConfig), usr=!!(typeof cloudUser!=='undefined'&&cloudUser), un=unsyncedCount(), pc=pendingCount();
+  if(ds.loss) return {k:'bad',txt:'Nguy cơ mất dữ liệu',tip:'Phát hiện dữ liệu có nguy cơ bị mất — bấm để khôi phục.'};
+  if(ds.savefail) return {k:'bad',txt:'Lưu thất bại',tip:'Dữ liệu chưa lưu được trên máy này — bấm để xử lý.'};
+  if(ds.syncing>0) return {k:'busy',txt:'Đang đồng bộ…',tip:'Đang gửi dữ liệu lên Supabase.'};
+  if(ds.lastErr && usr && ds.fails>0 && ds.lastErr.kind!=='network' && ds.lastErr.kind!=='timeout') return {k:'bad',txt:'Đồng bộ lỗi'+(un?(' ('+un+')'):''),tip:ds.lastErr.msg};
+  if(!online()) return {k:'warn',txt:'Mất mạng — đã lưu trên máy',tip:'Đang làm việc ngoại tuyến. Dữ liệu lưu trên máy và sẽ tự đồng bộ khi có mạng.'};
+  if(usr && ds.fails>=2) return {k:'warn',txt:'Mạng yếu — chờ đồng bộ'+(un?(' ('+un+')'):''),tip:'Kết nối không ổn định, dữ liệu an toàn trên máy.'};
+  if(!cfg) return {k:'warn',txt:'Đã lưu cục bộ',tip:'Chưa kết nối Supabase. Dữ liệu lưu trên máy này.'};
+  if(!usr) return {k:'warn',txt:'Chưa đăng nhập cloud · lưu trên máy',tip:'Chưa đăng nhập Supabase. Dữ liệu lưu trên máy này (chờ đồng bộ: '+pc+').'};
+  if(un>0) return {k:'warn',txt:'Chờ đồng bộ: '+un,tip:un+' dữ liệu đã lưu trên máy, đang chờ gửi lên Supabase.'};
+  return {k:'ok',txt:'Đã đồng bộ',tip:'Toàn bộ dữ liệu đã lưu trên máy và đồng bộ Supabase'+(ds.lastSyncOkAt?(' · '+fmtAge(ds.lastSyncOkAt)):'')+'.'};
+}
+function renderChip(){
+  var s=syncState(), el=$('sysStatus');
+  if(el){
+    el.className='sys-status no-print ds-chip ds-s-'+s.k; el.title=s.tip+' (bấm để mở Trung tâm dữ liệu)'; el.setAttribute('role','button'); el.setAttribute('tabindex','0');
+    var h='<span class="sdot"></span>'+esc(s.txt); if(el.innerHTML!==h){ el.innerHTML=h; }
+    if(!el._ds){ el._ds=1; el.addEventListener('click',function(){ openCenter('overview'); }); el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openCenter('overview'); } }); }
+  }
+  var chip=$('dsChip');
+  if(!chip){ var si=$('saveIndicator'); if(si&&si.parentNode){ chip=document.createElement('button'); chip.type='button'; chip.id='dsChip'; chip.className='no-print'; chip.setAttribute('aria-label','Trạng thái dữ liệu'); chip.addEventListener('click',function(){ openCenter('overview'); }); si.parentNode.insertBefore(chip,si); } }
+  if(chip){ chip.className='no-print ds-s-'+s.k; chip.title=s.tip; var cfg0=!!(typeof cloudConfig!=='undefined'&&cloudConfig); chip.innerHTML='<i></i>'+(s.k==='ok'?'Đã đồng bộ':(!cfg0&&online()&&s.k==='warn'?'Cục bộ':(unsyncedCount()?String(unsyncedCount()):'!'))); }
+}
+
+/* ---------- Đánh giá tình huống → cảnh báo kèm lựa chọn ---------- */
+var evalTimer=null;
+function evaluate(){ clearTimeout(evalTimer); evalTimer=setTimeout(doEvaluate,250); }
+function localAckValid(){ var m=mirrorGet(); return m.localAck && (Date.now()-m.localAck)<8*HOUR; }
+function modNames(map,max){ var a=Object.keys(map).sort(function(x,y){return map[y]-map[x];}).slice(0,max||3).map(function(c){ return labelOf(c)+': '+map[c]; }); return a.join(', '); }
+function doEvaluate(){
+  if(!ds.ready) return;
+  var cfg=!!(typeof cloudConfig!=='undefined'&&cloudConfig), usr=!!(typeof cloudUser!=='undefined'&&cloudUser), on=online(), un=unsyncedCount(), pc=pendingCount();
+  if(!on||ds.fails>0||(!usr&&un>0)) ds.wasDegraded=true;
+  if(ds.fails>0||!on) clearNotice('syncok');
+  var safeLine='Dữ liệu vẫn an toàn: mọi thông tin đã nhập được lưu ngay trên máy này'+(pc?(' ('+pc+' bản ghi chưa lên máy chủ)'):'')+'.';
+  /* 1) nguy cơ mất dữ liệu */
+  if(ds.loss){
+    var L=ds.loss, byMod={}; (L.items||[]).forEach(function(x){ byMod[x.coll]=(byMod[x.coll]||0)+1; });
+    setCond('loss',{level:'danger',pri:100,snooze:5*60*1000,sig:'loss:'+(L.items||[]).length+':'+(L.type||''),title:'Phát hiện dữ liệu có nguy cơ bị mất',short:(L.type==='drop'?('“'+esc(labelOf(L.coll))+'” giảm từ '+L.prev+' còn '+L.now+' bản ghi.'):(num((L.items||[]).length)+' bản ghi không còn trong ứng dụng.'))+' Bản sao vẫn an toàn trên máy — khôi phục để lấy lại.',
+      what:L.type==='drop'?('Số lượng <b>'+esc(labelOf(L.coll))+'</b> giảm đột ngột từ '+L.prev+' xuống '+L.now+' bản ghi.'):(num((L.items||[]).length)+' bản ghi ('+esc(modNames(byMod,3))+') có trong lần lưu trước nhưng không còn trong ứng dụng — có thể do trình duyệt lỗi hoặc dữ liệu bị xóa.'),
+      safe:'Chưa mất vĩnh viễn: bản sao các bản ghi này vẫn còn trong bộ nhớ an toàn của máy này'+(L.type==='drop'?' (lưu 60 ngày)':'')+'.',
+      todo:'Bấm <b>KHÔI PHỤC DỮ LIỆU NGAY</b> để đưa chúng trở lại (khuyên dùng, an toàn, không ghi đè dữ liệu mới). Nếu chính bạn vừa xóa chủ động thì chọn “Đây là thao tác của tôi”.',
+      actions:[{label:'KHÔI PHỤC DỮ LIỆU NGAY',cls:'ds-rec',keep:true,fn:function(){ openRestore('auto'); }},{label:'Xem chi tiết',keep:true,fn:function(){ openCenter('restore'); }},{label:'Đây là thao tác của tôi',fn:function(){ acknowledgeLoss(); }}]});
+  }else clearNotice('loss');
+  /* 2) lưu thất bại trên máy */
+  if(ds.savefail){ setCond('savefail',{level:'danger',pri:95,sig:'savefail',title:'Chưa lưu được dữ liệu trên máy này',short:'Dữ liệu vừa nhập chưa được lưu. Hãy thử lưu lại hoặc tải bản sao lưu về ngay.',what:'Bộ nhớ trình duyệt có thể đã đầy hoặc bị chặn nên lần lưu vừa rồi thất bại.',safe:'Dữ liệu bạn vừa nhập vẫn đang hiển thị trong ứng dụng nhưng <b>chưa được lưu</b>.',todo:'Bấm “Thử lưu lại”; nếu vẫn lỗi hãy “Tải bản sao lưu về máy” ngay để không mất dữ liệu.',actions:[{label:'Thử lưu lại',cls:'primary',fn:function(){ try{ retrySaveNow(); }catch(e){} }},{label:'Tải bản sao lưu về máy',fn:function(){ manualBackup({scope:'full',download:true}); }}]}); }
+  else clearNotice('savefail');
+  /* 3) đồng bộ thất bại (không phải do mạng) */
+  var le=ds.lastErr;
+  if(usr && le && ds.fails>0 && le.kind!=='network' && le.kind!=='timeout'){
+    var auth=le.kind==='auth';
+    setCond('failed',{level:auth?'warning':'danger',pri:auth?85:90,sig:'failed:'+le.kind+':'+ds.fails,title:auth?'Phiên đăng nhập Supabase đã hết':'Đồng bộ thất bại',short:auth?'Dữ liệu vẫn an toàn trên máy. Đăng nhập lại để tiếp tục đồng bộ.':'Chưa gửi được lên máy chủ. Dữ liệu trên máy vẫn nguyên vẹn, bấm Thử lại.',what:le.msg,
+      safe:'Dữ liệu chưa mất: bản trên máy vẫn còn nguyên, không bị xóa hay ghi đè ('+un+' dữ liệu đang chờ).',todo:auth?'Đăng nhập lại Supabase để tiếp tục đồng bộ; trong lúc đó vẫn nhập liệu bình thường.':'Bấm “Thử lại”. Nếu vẫn lỗi, cứ tiếp tục lưu trên máy và báo Quản trị hệ thống.',
+      actions:auth?[{label:'Đăng nhập Supabase',cls:'primary',fn:function(){ safe(openCloudLogin); }},{label:'Tiếp tục lưu cục bộ',fn:function(){ ackLocal(); }}]:[{label:'Thử lại',cls:'primary',keep:true,fn:function(){ syncNow(); }},{label:'Tiếp tục lưu cục bộ',fn:function(){ ackLocal(); }},{label:'Xem chi tiết',keep:true,fn:function(){ openCenter('overview'); }}]});
+  }else clearNotice('failed');
+  /* 4) mất mạng / 5) mạng yếu */
+  if(!on){
+    setCond('offline',{level:'warning',pri:80,sig:'offline',title:'Mất kết nối Internet',short:'Cứ làm việc bình thường — dữ liệu lưu trên máy và tự đồng bộ khi có mạng.',what:'Thiết bị đang không có Internet nên chưa đồng bộ được.',safe:'Dữ liệu an toàn: mọi thứ bạn nhập đều được lưu trên máy này'+(pc?(' (đang có '+pc+' dữ liệu chờ đồng bộ)'):'')+'.',todo:'Cứ tiếp tục làm việc bình thường (ngoại tuyến). Khi có mạng, hệ thống tự đồng bộ — bạn không cần làm thêm gì.',actions:[{label:'Tiếp tục làm việc ngoại tuyến',cls:'primary',fn:function(){ ackLocal(); }}]});
+    clearNotice('weak');
+  }else{
+    clearNotice('offline');
+    var c=navigator.connection, slow=c&&(/(^|-)2g$/.test(c.effectiveType||'')||c.rtt>1800||(c.downlink&&c.downlink<0.12));
+    if(usr && (ds.fails>=2 && (!le||le.kind==='network'||le.kind==='timeout') || (slow&&un>0))){
+      setCond('weak',{level:'warning',pri:75,sig:'weak:'+(ds.fails>=2?'f':'s'),title:'Mạng yếu hoặc không ổn định',short:'Chưa đồng bộ xong nhưng dữ liệu an toàn trên máy; hệ thống sẽ tự thử lại.',what:'Kết nối chập chờn nên lần đồng bộ vừa rồi chưa hoàn tất.',safe:'Dữ liệu an toàn trên máy, không bị mất ('+un+' dữ liệu đang chờ).',todo:'Nên tiếp tục lưu tạm trên máy — hệ thống tự đồng bộ lại khi mạng tốt hơn. Bạn cũng có thể bấm “Thử đồng bộ lại”.',actions:[{label:'Lưu tạm trên máy tính',cls:'primary',fn:function(){ ackLocal(true); }},{label:'Thử đồng bộ lại',keep:true,fn:function(){ syncNow(); }}]});
+    }else clearNotice('weak');
+  }
+  /* 6) chưa kết nối / chưa đăng nhập */
+  if(!cfg){
+    if(localAckValid()) clearNotice('nologin'); else
+    setCond('nologin',{level:'warning',pri:50,snooze:HOUR,sig:'nocfg',title:'Chưa kết nối Supabase',short:'Dữ liệu đang lưu an toàn trên máy này. Thiết lập Supabase nếu cần dùng chung nhiều máy.',what:'Ứng dụng chưa có cấu hình máy chủ Supabase nên dữ liệu chưa được đồng bộ lên máy chủ.',safe:'Dữ liệu vẫn an toàn: mọi thông tin đã nhập được lưu ngay trên máy này và không mất khi tải lại trang.',todo:'Bạn vẫn dùng bình thường. Cần dùng chung dữ liệu giữa nhiều máy thì hãy thiết lập kết nối Supabase.',actions:[{label:'Thiết lập kết nối',cls:'primary',fn:function(){ safe(openCloudSetup); }},{label:'Lưu tạm trên máy tính',fn:function(){ ackLocal(true); }}]});
+  }else if(!usr){
+    if(localAckValid()) clearNotice('nologin'); else
+    setCond('nologin',{level:'warning',pri:50,snooze:HOUR,sig:'nologin',title:'Chưa đăng nhập Supabase',short:'Dữ liệu đang lưu an toàn trên máy. Đăng nhập để đồng bộ lên máy chủ.',what:'Máy này chưa đăng nhập tài khoản Supabase nên dữ liệu mới nhập chưa được gửi lên máy chủ.',safe:safeLine,todo:'Đăng nhập để đồng bộ ngay; hoặc cứ nhập liệu bình thường — khi đăng nhập, dữ liệu trên máy được <b>ưu tiên đưa lên</b> và không bị ghi đè.',actions:[{label:'Đăng nhập Supabase',cls:'primary',fn:function(){ safe(openCloudLogin); }},{label:'Lưu tạm trên máy tính',fn:function(){ ackLocal(true); }}]});
+  }else clearNotice('nologin');
+  /* 7) dữ liệu chờ đồng bộ (chỉ báo khi tồn tại lâu, tránh làm phiền ngay sau mỗi lần lưu) */
+  if(usr && on && un>0 && ds.syncing===0 && !(le&&ds.fails>0)){
+    if(!ds.lastPendingAt) ds.lastPendingAt=Date.now();
+    if(Date.now()-ds.lastPendingAt>25000){
+      var bm={}; ds.led.forEach(function(e){ if(!e.tomb&&!e.sys&&!e.lost&&(e.status==='pending'||e.status==='failed')) bm[e.coll]=(bm[e.coll]||0)+1; });
+      setCond('pending',{level:'warning',pri:40,sig:'pending:'+un,title:num(un)+' dữ liệu đang chờ đồng bộ',short:'Đã lưu trên máy, chưa gửi lên Supabase. Hệ thống sẽ tự đồng bộ.',what:'Có '+num(un)+' bản ghi đã lưu trên máy nhưng chưa gửi lên máy chủ ('+esc(modNames(bm,3))+').',safe:'Dữ liệu vẫn an toàn trên máy.',todo:'Bấm “Đồng bộ ngay”, hoặc cứ tiếp tục làm việc — hệ thống sẽ tự đồng bộ.',actions:[{label:'Đồng bộ ngay',cls:'primary',keep:true,fn:function(){ syncNow(); }},{label:'Tiếp tục làm việc',fn:function(){}},{label:'Xem chi tiết',keep:true,fn:function(){ openCenter('overview'); }}]});
+    }
+  }else{ ds.lastPendingAt=0; clearNotice('pending'); }
+  /* 8) đang đồng bộ */
+  if(ds.syncing>0) setCond('syncing',{level:'info',pri:30,sig:'syncing',title:'Đang đồng bộ dữ liệu…',short:'Đang gửi '+num(ds.syncingKeys.size||un)+' bản ghi lên Supabase.',what:'Đang gửi '+num(ds.syncingKeys.size||un)+' bản ghi lên Supabase.',safe:'Dữ liệu trên máy vẫn được giữ nguyên.',todo:'Bạn có thể tiếp tục làm việc.',actions:[]});
+  else clearNotice('syncing');
+  /* 9) xung đột / trùng */
+  if(ds.conflicts.length) setCond('conflict',{level:'warning',pri:70,sig:'conf:'+ds.conflicts.length,title:'Xung đột dữ liệu ('+ds.conflicts.length+')',short:'Bản ghi bị sửa ở nhiều nơi. Cả hai bản đều còn — hãy chọn bản cần giữ.',what:'Có '+ds.conflicts.length+' bản ghi vừa được sửa ở cả máy này và nơi khác (thuộc: '+esc(modNames(countBy(ds.conflicts,'collection'),3))+').',safe:'Cả hai phiên bản đều đang được giữ lại, chưa bị xóa.',todo:'Hãy xem và chọn phiên bản cần giữ. Hệ thống không tự ý ghi đè.',actions:[{label:'Xem & chọn',cls:'primary',keep:true,fn:function(){ openCenter('todo'); }},{label:'Để sau',fn:function(){}}]});
+  else clearNotice('conflict');
+  if(ds.dups.length) setCond('dup',{level:'warning',pri:65,sig:'dup:'+ds.dups.map(function(g){return g.sig;}).join(','),title:'Nghi trùng dữ liệu ('+ds.dups.length+' nhóm)',short:'Có bản ghi giống hệt nhau. Chưa xóa gì — hãy kiểm tra.',what:'Có bản ghi giống hệt nhau trong: '+esc(modNames(countBy(ds.dups,'coll'),3))+'.',safe:'Chưa xóa gì — tất cả bản ghi vẫn còn nguyên.',todo:'Kiểm tra, xóa bản trùng mới hoặc giữ riêng nếu thực sự là dữ liệu khác.',actions:[{label:'Kiểm tra',cls:'primary',keep:true,fn:function(){ openCenter('todo'); }},{label:'Để sau',fn:function(){}}]});
+  else clearNotice('dup');
+  /* 10) sao lưu */
+  var m=mirrorGet(), auto=m.autoOkAt||0;
+  if(m.autoLastFail && (!auto || m.autoLastFail.at>auto)){
+    setCond('backupfail',{level:'warning',pri:60,sig:'bkf:'+m.autoLastFail.at,title:'Sao lưu tự động thất bại',short:'Lần sao lưu lúc '+fmtT(m.autoLastFail.at)+' chưa xong; các bản cũ vẫn còn nguyên.',what:'Lần sao lưu lúc '+fmtT(m.autoLastFail.at)+' không hoàn tất: '+esc(m.autoLastFail.msg||'lỗi không xác định')+'.',safe:'Các bản sao lưu hợp lệ trước đó vẫn được giữ nguyên, không bị ghi đè.',todo:'Hãy bấm “Sao lưu thủ công” để có ngay bản sao lưu mới, hoặc thử lại.',actions:[{label:'Sao lưu thủ công',cls:'primary',keep:true,fn:function(){ openCenter('backup'); }},{label:'Thử lại',fn:function(){ autoBackupTick(true); }}]});
+  }else clearNotice('backupfail');
+  renderChip();
+}
+function countBy(arr,k){ var o={}; arr.forEach(function(x){ var c=x[k]; o[c]=(o[c]||0)+1; }); return o; }
+function ackLocal(withToast){
+  mirrorSet({localAck:Date.now()}); safe(function(){ var st=ST(); if(st&&typeof persistNow==='function') persistNow(); });
+  refreshSoon(100);
+  clearNotice('nologin'); clearNotice('offline');
+  setNotice({id:'localok',level:'success',pri:20,ttl:8000,sig:'localok:'+Date.now(),title:'Đã lưu tạm trên máy tính',short:'Dữ liệu an toàn trên máy này, không mất khi tải lại trang.',what:'Dữ liệu đang được lưu an toàn ngay trên trình duyệt/máy này (bộ nhớ trình duyệt + kho IndexedDB), không phụ thuộc Internet.',safe:'Hiện có '+num(pendingCount())+' dữ liệu chưa lên máy chủ — không bị mất khi tải lại trang hay đóng trình duyệt.',todo:'Khi có mạng ổn định và đã đăng nhập Supabase, hệ thống tự đồng bộ toàn bộ dữ liệu đang chờ.',actions:[]});
+  renderChip();
+}
+function acknowledgeLoss(){
+  var L=ds.loss; if(!L) return;
+  (L.items||[]).forEach(function(x){ var e=ds.led.get(x.key); if(e){ e.lost=false; e.tomb=true; e.delAt=Date.now(); } });
+  DB.putMany('records',(L.items||[]).map(function(x){ return ds.led.get(x.key); }).filter(Boolean)).catch(function(){});
+  ds.loss=null; clearNotice('loss'); computeStats(); renderChip();
+}
+
+/* ---------- Đồng bộ: hook vào các hàm có sẵn (không đổi logic gốc) ---------- */
+function syncNow(){
+  var usr=!!(typeof cloudUser!=='undefined'&&cloudUser);
+  if(!usr){ if(!(typeof cloudConfig!=='undefined'&&cloudConfig)){ safe(openCloudSetup); } else safe(openCloudLogin); return; }
+  if(!online()){ setNotice({id:'syncoff',level:'warning',pri:10,ttl:7000,sig:'so'+Date.now(),title:'Chưa có Internet',short:'Chưa đồng bộ được; dữ liệu vẫn an toàn và sẽ tự đồng bộ khi có mạng.',what:'Không thể đồng bộ lúc này.',safe:'Dữ liệu vẫn an toàn trên máy.',todo:'Hệ thống sẽ tự đồng bộ khi có mạng trở lại.',actions:[]}); return; }
+  safe(function(){ cloudMarkPending(); cloudResyncTries=0; });
+  var p=safe(function(){ return cloudTryResync(); }); 
+  Promise.resolve(p).then(function(){ refreshSoon(300); });
+  renderChip(); evaluate();
+}
+function installHooks(){
+  /* cloudPersistState: ghi nhận đang đồng bộ / thành công / thất bại cho từng bản ghi */
+  if(typeof cloudPersistState==='function' && !cloudPersistState.__ds){
+    var _cps=cloudPersistState;
+    cloudPersistState=async function(){
+      var keys=[]; safe(function(){ var st=ST(); if(st&&cloudUser){ cloudExplode(st).rows.forEach(function(r,k){ if(cloudSnap.get(k)!==r.hash) keys.push(k); }); } });
+      var had=keys.length>0; ds.syncing++; if(had) ds.syncingKeys=new Set(keys); renderChip(); evaluate();
+      try{
+        var r=await _cps.apply(this,arguments);
+        if(r!==false){ ds.lastSyncOkAt=Date.now(); ds.fails=0; ds.lastErr=null; ds.failedKeys.clear(); ds.syncingKeys=new Set();
+          if(had && ds.wasDegraded===false){ /* thành công bình thường: không cần báo */ }
+          if(had && ds.wasDegraded){ ds.wasDegraded=false; safe(function(){ setNotice({id:'syncok',level:'success',pri:20,ttl:8000,sig:'ok'+Date.now(),title:'Đã đồng bộ thành công',short:'Đã gửi '+num(keys.length)+' bản ghi lên Supabase, không có bản trùng.',what:'Đã gửi '+num(keys.length)+' bản ghi đang chờ lên Supabase.',safe:'Dữ liệu trên máy và trên máy chủ đã khớp nhau; không có bản ghi nào bị trùng.',todo:'Không cần làm thêm gì.',actions:[]}); clearNotice('offline'); clearNotice('weak'); clearNotice('failed'); clearNotice('pending'); }); }
+        }
+        return r;
+      }catch(e){
+        ds.fails++; ds.lastErr={msg:errText(e),kind:errKind(e),at:Date.now()}; keys.forEach(function(k){ ds.failedKeys.add(k); }); ds.syncingKeys=new Set(); ds.wasDegraded=true; throw e;
+      }finally{ ds.syncing=Math.max(0,ds.syncing-1); refreshSoon(150); }
+    };
+    cloudPersistState.__ds=1;
+  }
+  /* cloudTryResync: đếm các lần đồng bộ lại thất bại (lỗi xảy ra ở bước tải/gộp, trước khi đẩy dữ liệu) */
+  if(typeof cloudTryResync==='function' && !cloudTryResync.__ds){
+    var _ctr=cloudTryResync;
+    cloudTryResync=async function(){
+      var before=cloudResyncTries, ran=cloudSyncPending;
+      ds.syncing++; renderChip();
+      try{ var r=await _ctr.apply(this,arguments); }
+      finally{ ds.syncing=Math.max(0,ds.syncing-1); }
+      safe(function(){
+        if(ran && cloudResyncTries>before){ ds.fails++; ds.wasDegraded=true; ds.lastErr={msg:'Không kết nối được máy chủ Supabase (mạng yếu hoặc máy chủ chưa phản hồi).',kind:'timeout',at:Date.now()}; }
+        else if(ran && !cloudSyncPending){ ds.fails=0; ds.lastErr=null; ds.lastSyncOkAt=Date.now(); }
+        refreshSoon(200); evaluate(); renderChip();
+      });
+      return r;
+    };
+    cloudTryResync.__ds=1;
+  }
+  /* persistNow: kiểm tra nguy cơ mất dữ liệu trước khi lưu; cập nhật sổ cục bộ sau khi lưu */
+  if(typeof persistNow==='function' && !persistNow.__ds){
+    var _pn=persistNow;
+    persistNow=async function(){
+      safe(preSaveCheck);
+      var r;
+      try{ r=await _pn.apply(this,arguments); }
+      finally{ safe(function(){ refreshSoon(250); scheduleDupScan(); if(ds.ready&&!ds.restoring&&!ds.loss&&!ds.savefail) mirrorSet({lastTotal:quickTotal(ST())}); }); }
+      return r;
+    };
+    persistNow.__ds=1;
+  }
+  if(typeof showSaveIndicator==='function' && !showSaveIndicator.__ds){
+    var _ssi=showSaveIndicator;
+    showSaveIndicator=function(s){ var r=_ssi.apply(this,arguments); safe(function(){ var was=ds.savefail; ds.savefail=(s==='error'); if(was!==ds.savefail) evaluate(); renderChip(); }); return r; };
+    showSaveIndicator.__ds=1;
+  }
+  if(typeof updateCloudIndicator==='function' && !updateCloudIndicator.__ds){
+    var _uci=updateCloudIndicator; updateCloudIndicator=function(){ var r=_uci.apply(this,arguments); safe(function(){ renderChip(); evaluate(); refreshSoon(200); }); return r; }; updateCloudIndicator.__ds=1;
+  }
+  /* gộp dữ liệu: giữ lại bản xung đột để người dùng xem và chọn */
+  if(typeof cloudMergeLocalFirst==='function' && !cloudMergeLocalFirst.__ds){
+    var _cm=cloudMergeLocalFirst;
+    cloudMergeLocalFirst=function(localSt,remoteSt){
+      var res=_cm.apply(this,arguments);
+      safe(function(){ var cf=res&&res.rep&&res.rep.conflicts; if(cf&&cf.length){ var ex=new Set(ds.conflicts.map(function(c){return c.collection+'|'+c.id;})); cf.forEach(function(c){ var k=c.collection+'|'+c.id; if(!ex.has(k)){ ds.conflicts.push({collection:c.collection,id:c.id,alt:c.remote||c.local,altIs:c.remote?'cloud':'local',at:Date.now()}); ex.add(k); } }); ds.conflicts=ds.conflicts.slice(-150); mirrorSet({}); evaluate(); } });
+      return res;
+    };
+    cloudMergeLocalFirst.__ds=1;
+  }
+  /* thao tác xóa toàn bộ: luôn tạo bản an toàn trước */
+  if(typeof resetDemoNow==='function' && !resetDemoNow.__ds){
+    var _rd=resetDemoNow;
+    resetDemoNow=async function(){
+      try{ await createBackup({kind:'safety',scope:'full',reason:'Tự động trước khi “Khôi phục danh mục gốc”'}); }
+      catch(e){ safe(function(){ toast('reject','Chưa thực hiện — không tạo được bản an toàn','Hệ thống giữ nguyên dữ liệu hiện tại. Hãy thử lại hoặc sao lưu thủ công trước.'); }); return; }
+      return _rd.apply(this,arguments);
+    };
+    resetDemoNow.__ds=1;
+  }
+}
+function preSaveCheck(){
+  var st=ST(); if(!st||!ds.ready||ds.restoring||!ds.lastCounts) return;
+  var now=quickCounts(st);
+  Object.keys(ds.lastCounts).forEach(function(c){
+    var prev=ds.lastCounts[c], cur=now[c]===undefined?0:now[c];
+    if((prev>=5 && cur<=prev*0.7) || (prev>=3 && cur===0)){
+      if(ds.loss && ds.loss.type==='drop' && ds.loss.coll===c) return;
+      var items=[]; ds.led.forEach(function(e){ if(e.coll===c&&!e.tomb&&!e.sys) items.push({key:e.key,coll:c,id:e.id}); });
+      ds.loss={type:'drop',coll:c,prev:prev,now:cur,items:items.slice(0,prev),at:Date.now()};
+      evaluate();
+    }
+  });
+}
+/* Khi có mạng trở lại / mở lại ứng dụng: khôi phục phiên đăng nhập đã lưu và tự đồng bộ phần dữ liệu đang chờ */
+var reconnectBusy=false;
+async function reconnectTry(){
+  if(reconnectBusy||!online()) return; var cfg=!!(typeof cloudConfig!=='undefined'&&cloudConfig)||!!safe(loadCloudConfig,null); if(!cfg) return;
+  reconnectBusy=true;
+  try{
+    if(!cloudUser){ try{ await cloudWithTimeout(initCloud(),20000,'kết nối lại'); }catch(e){} }
+    if(cloudUser){
+      var need=unsyncedCount()>0||cloudSyncPending||cloudOfflineFlagSet();
+      if(need && !cloudResyncBusy && !cloudMergeBusy){ cloudMarkPending(); cloudResyncTries=0; ds.wasDegraded=true; await cloudTryResync(); }
+    }
+  }catch(e){ console.warn('[SMART DS] reconnect',e); }
+  finally{ reconnectBusy=false; refreshSoon(300); evaluate(); }
+}
+
+/* ======================= SAO LƯU ======================= */
+var RET={auto:4,manual:6,safety:4};
+async function gzipStr(s){
+  var cs=new CompressionStream('gzip'), w=cs.writable.getWriter(), enc=new TextEncoder().encode(s);
+  var rd=new Response(cs.readable).arrayBuffer();
+  await w.write(enc); await w.close(); return rd;
+}
+async function gunzipBuf(buf){
+  var d=new DecompressionStream('gzip'), w=d.writable.getWriter();
+  var rd=new Response(d.readable).text();
+  await w.write(buf); await w.close(); return rd;
+}
+async function decodeBackup(rec){ return rec.enc==='gzip'?await gunzipBuf(rec.data):String(rec.data); }
+function buildPayload(scope){
+  var src=vsmdStateNoAudit(), out={};
+  Object.keys(src).forEach(function(k){
+    if(k==='audit') return;
+    if(scope==='full' || k==='meta' || (scope.indexOf(groupOfKey(k))>=0)) out[k]=src[k];
+  });
+  return JSON.parse(JSON.stringify(out));
+}
+function scopeLabel(scope){ if(scope==='full') return 'Đầy đủ (tất cả module)'; return scope.map(function(id){ var g=GROUPS.filter(function(x){return x.id===id;})[0]; return g?g.label.split(' (')[0]:id; }).join(' + '); }
+function envelopeHead(env){ var h=Object.assign({},env); return JSON.stringify(h).slice(1,-1); }
+async function createBackup(o){
+  var kind=o.kind||'manual', scope=o.scope||'full';
+  if(!ST()) throw new Error('Ứng dụng chưa nạp dữ liệu');
+  var data=buildPayload(scope), json=JSON.stringify(data), counts=countsOf(data), checksum=await digest(json);
+  var env={format:'smart-vsmd-backup',version:2,app:'SMART VSMD',exportedAt:new Date().toISOString(),kind:kind,scope:scope==='full'?'full':scope.slice(),scopeLabel:scopeLabel(scope),counts:counts,checksum:checksum,size:json.length,user:curUser(),reason:o.reason||''};
+  var stored=null, enc='raw';
+  try{ if(typeof CompressionStream!=='undefined'){ stored=await gzipStr(json); enc='gzip'; } }catch(e){ stored=null; }
+  if(!stored){ stored=json; enc='raw'; }
+  var id='bk_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  var rec={id:id,kind:kind,createdAt:env.exportedAt,scope:env.scope,scopeLabel:env.scopeLabel,counts:counts,checksum:checksum,size:json.length,enc:enc,data:stored,ok:false,reason:env.reason,user:env.user};
+  try{
+    await DB.put('backups',rec);                                   /* ghi bản MỚI, không đụng tới bản cũ */
+    var back=await DB.get('backups',id); if(!back) throw new Error('Không đọc lại được bản sao lưu vừa ghi');
+    var txt=await decodeBackup(back), chk=await digest(txt), parsed=JSON.parse(txt), c2=countsOf(parsed);
+    if(chk!==checksum || c2.total!==counts.total || JSON.stringify(c2.by)!==JSON.stringify(counts.by)) throw new Error('Kiểm tra toàn vẹn không khớp (mã kiểm tra hoặc số bản ghi)');
+    back.ok=true; back.verifiedAt=new Date().toISOString(); await DB.put('backups',back);   /* chỉ đánh dấu hợp lệ SAU khi kiểm tra đạt */
+  }catch(e){ try{ await DB.del('backups',id); }catch(_){} throw e; }    /* thất bại: bỏ bản lỗi, các bản hợp lệ trước đó còn nguyên */
+  await pruneBackups().catch(function(){});
+  var res={rec:rec,env:env,json:json,fileName:null};
+  if(o.download) res.fileName=await downloadEnvelope(env,json);
+  return res;
+}
+async function pruneBackups(){
+  var all=await DB.all('backups'), del=[];
+  ['auto','manual','safety'].forEach(function(k){
+    var ok=all.filter(function(b){ return b.kind===k&&b.ok; }).sort(function(a,b){ return b.createdAt<a.createdAt?-1:1; });
+    ok.slice(RET[k]).forEach(function(b){ del.push(b.id); });
+  });
+  all.forEach(function(b){ if(!b.ok && Date.now()-new Date(b.createdAt).getTime()>DAY) del.push(b.id); });
+  if(del.length) await DB.delMany('backups',del);
+}
+async function listBackups(){ try{ var a=await DB.all('backups'); return a.sort(function(x,y){ return y.createdAt<x.createdAt?-1:1; }); }catch(e){ return []; } }
+async function downloadEnvelope(env,json,nameOverride){
+  var text='{'+envelopeHead(env)+',"data":'+json+'}';
+  var blob=new Blob([text],{type:'application/json'});
+  var back=await blob.text(); var o=JSON.parse(back);
+  if(await digest(JSON.stringify(o.data))!==env.checksum) throw new Error('Tệp tải về không khớp mã kiểm tra');
+  var d=new Date(env.exportedAt), nm=nameOverride||('SMART_VSMD_saoluu_'+(env.scope==='full'?'DAYDU':env.scope.join('-'))+'_'+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'_'+p2(d.getHours())+p2(d.getMinutes())+'.json');
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nm; document.body.appendChild(a); a.click();
+  setTimeout(function(){ try{ URL.revokeObjectURL(a.href); a.remove(); }catch(e){} },4000);
+  return nm;
+}
+async function downloadStored(id){
+  var rec=await DB.get('backups',id); if(!rec) throw new Error('Không tìm thấy bản sao lưu');
+  var txt=await decodeBackup(rec); if(await digest(txt)!==rec.checksum) throw new Error('Bản sao lưu bị hỏng (mã kiểm tra không khớp)');
+  var env={format:'smart-vsmd-backup',version:2,app:'SMART VSMD',exportedAt:rec.createdAt,kind:rec.kind,scope:rec.scope,scopeLabel:rec.scopeLabel,counts:rec.counts,checksum:rec.checksum,size:rec.size,user:rec.user,reason:rec.reason};
+  return downloadEnvelope(env,txt);
+}
+async function manualBackup(o){
+  o=o||{}; if(ds.backupBusy) return null; ds.backupBusy=true;
+  try{
+    var r=await createBackup({kind:'manual',scope:o.scope||'full',reason:'Sao lưu thủ công',download:o.download!==false});
+    mirrorSet({manualOkAt:Date.now(),manualLast:{at:Date.now(),scope:r.env.scopeLabel,total:r.env.counts.total,size:r.env.size,file:r.fileName||null}});
+    setNotice({id:'bkok',level:'success',pri:25,ttl:10000,sig:'bkok'+Date.now(),title:'Sao lưu thủ công thành công',short:num(r.env.counts.total)+' bản ghi ('+fmtSize(r.env.size)+') · '+esc(r.env.scopeLabel)+(r.fileName?(' · tệp: '+esc(r.fileName)):' · lưu trong kho của trình duyệt')+'. Đã kiểm tra toàn vẹn.',
+      what:'Đã sao lưu <b>'+esc(r.env.scopeLabel)+'</b> — '+num(r.env.counts.total)+' bản ghi ('+fmtSize(r.env.size)+') lúc '+fmtT(Date.now())+'.',
+      safe:'Đã kiểm tra toàn vẹn: số bản ghi và mã kiểm tra khớp 100%.',
+      todo:'Vị trí lưu: kho sao lưu trên thiết bị này (IndexedDB)'+(r.fileName?(' <b>và</b> tệp tải về <b>'+esc(r.fileName)+'</b> trong thư mục Tải xuống (Downloads)'):'')+'. Nên cất thêm tệp ở nơi khác (Google Drive, USB).',actions:[]});
+    refreshBackupUi(); return r;
+  }catch(e){
+    if(o.download!==false && ds.dbOk===false){          /* kho IndexedDB không dùng được: vẫn tạo tệp sao lưu tải về máy */
+      try{ var data=buildPayload(o.scope||'full'), json=JSON.stringify(data), env={format:'smart-vsmd-backup',version:2,app:'SMART VSMD',exportedAt:new Date().toISOString(),kind:'manual',scope:(o.scope||'full')==='full'?'full':o.scope.slice(),scopeLabel:scopeLabel(o.scope||'full'),counts:countsOf(data),checksum:await digest(json),size:json.length,user:curUser(),reason:'Sao lưu thủ công (chỉ tệp)'};
+        var fn=await downloadEnvelope(env,json); mirrorSet({manualOkAt:Date.now()});
+        setNotice({id:'bkok',level:'warning',pri:25,ttl:25000,sig:'bkf'+Date.now(),title:'Đã sao lưu ra tệp',short:'Tệp '+esc(fn)+' đã tải về (kho cục bộ không dùng được). Hãy cất ở nơi khác.',what:'Tệp <b>'+esc(fn)+'</b> đã tải về thư mục Tải xuống ('+num(env.counts.total)+' bản ghi), đã kiểm tra toàn vẹn.',safe:'Bản sao lưu nằm ngoài trình duyệt nên an toàn.',todo:'Hãy cất tệp ở nơi khác (Drive, USB).',actions:[]}); return {env:env,fileName:fn}; }catch(e2){ e=e2; } }
+    setNotice({id:'bkerr',level:'danger',pri:92,sig:'bkerr'+Date.now(),title:'Sao lưu thủ công thất bại',short:'Dữ liệu và các bản sao lưu cũ không bị ảnh hưởng. Hãy thử lại.',what:esc(e&&e.message||'Lỗi không xác định')+'.',safe:'Dữ liệu hiện tại và các bản sao lưu hợp lệ trước đó không bị ảnh hưởng.',todo:'Thử lại; nếu vẫn lỗi hãy giải phóng dung lượng trình duyệt hoặc báo Quản trị hệ thống.',actions:[{label:'Thử lại',cls:'primary',fn:function(){ manualBackup(o); }}]});
+    return null;
+  }finally{ ds.backupBusy=false; renderChip(); }
+}
+async function autoBackupTick(force){
+  var st=ST(); if(!st||!ds.ready||ds.backupBusy||ds.restoring) return;
+  var m=mirrorGet(), ok=m.autoOkAt||0, due=force||!ok||(Date.now()-ok)>=14*DAY;
+  if(!due) return;
+  if(!force && m.autoLastFail && Date.now()-(m.autoTryAt||0)<HOUR) return;     /* thất bại: thử lại sau 1 giờ */
+  if(!force && Date.now()-(m.autoTryAt||0)<2*60*1000) return;                  /* tránh hai tab chạy cùng lúc */
+  ds.backupBusy=true; mirrorSet({autoTryAt:Date.now()});
+  try{
+    var r=await createBackup({kind:'auto',scope:'full',reason:'Sao lưu tự động định kỳ 14 ngày'});
+    mirrorSet({autoOkAt:Date.now(),autoLastFail:null,autoLast:{at:Date.now(),total:r.env.counts.total,size:r.env.size}});
+    clearNotice('backupfail');
+    setNotice({id:'bkauto',level:'success',pri:25,ttl:10000,sig:'bka'+Date.now(),title:'Sao lưu tự động hoàn tất',short:num(r.env.counts.total)+' bản ghi ('+fmtSize(r.env.size)+'), đã kiểm tra toàn vẹn. Lần tới: '+fmtT(Date.now()+14*DAY)+'.',what:'Lúc '+fmtT(Date.now())+' đã sao lưu '+num(r.env.counts.total)+' bản ghi của toàn bộ module ('+fmtSize(r.env.size)+').',safe:'Đã kiểm tra toàn vẹn thành công. Lần sao lưu tự động kế tiếp: '+fmtT(Date.now()+14*DAY)+'.',todo:'Bạn có thể tải thêm một bản về máy để cất ở nơi khác.',actions:[{label:'Tải bản sao lưu về máy',cls:'primary',fn:function(){ downloadStored(r.rec.id).catch(function(e){ toast('reject','Không tải được',String(e.message||e)); }); }}]});
+  }catch(e){
+    mirrorSet({autoLastFail:{at:Date.now(),msg:String(e&&e.message||e).slice(0,160)}});
+  }finally{ ds.backupBusy=false; renderChip(); evaluate(); refreshBackupUi(); }
+}
+
+/* ======================= KHÔI PHỤC ======================= */
+var RC_DANGER=/<\s*\/?\s*(script|iframe|object|embed)\b|javascript\s*:|<[^>]{0,200}\bon(error|load|focus|mouseover|toggle|animationstart)\s*=/i;
+function isObj(x){ return x&&typeof x==='object'&&!Array.isArray(x); }
+function nonEmpty(v){ try{ return !cloudKvEmpty(v); }catch(e){ return v!=null; } }
+function ledgerSource(){
+  /* nguồn "dữ liệu cục bộ": các bản ghi nghi bị mất + các bản ghi đã xóa trong 60 ngày gần nhất */
+  var d={}, n=0, lost=0;
+  function put(e){
+    if(e.sys||!e.payload) return; var c=e.coll;
+    if(/\./.test(c)){ var a=c.split('.'), k=a[0], f=a.slice(1).join('.'); d[k]=d[k]||{}; (d[k][f]=d[k][f]||[]).push(e.payload); }
+    else if(c==='_kv'){ d[e.id]=e.payload; }
+    else if(CLOUD_RECORD_COLLECTIONS.indexOf(c)>=0 || ['whonetSyncLogs','vsmdTestsVS'].indexOf(c)>=0){ (d[c]=d[c]||[]).push(e.payload); }
+    n++;
+  }
+  var lh=new Set();
+  ds.led.forEach(function(e){ if(e.lost){ put(e); lost++; lh.add(e.hash); } else if(e.tomb && Date.now()-(e.delAt||0)<60*DAY) put(e); });
+  return {data:d,count:n,lost:lost,lostHashes:lh};
+}
+function planRestore(src,mode,lostH){
+  var cur=ST(), plan={mode:mode,rows:[],add:0,dup:0,keep:0,kvAdd:0,warn:[],ops:[]};
+  if(!isObj(src)) return plan;
+  function sec(coll){ var r=plan.rows.filter(function(x){return x.coll===coll;})[0]; if(!r){ r={coll:coll,label:labelOf(coll),cur:0,src:0,add:0,dup:0,keep:0}; plan.rows.push(r); } return r; }
+  function mergeRows(coll,srcArr,curArr,kind){
+    var r=sec(coll); r.src=srcArr.length; r.cur=curArr.length; r.reid=0; var reid=[], curIdsArr=cloudIdsOf(curArr);
+    var curIds=new Set(cloudIdsOf(curArr).filter(function(x){return x!==null;})), curH=new Set(curArr.filter(isObj).map(function(x){return cloudHash(x);})), sids=cloudIdsOf(srcArr), add=[];
+    srcArr.forEach(function(it,i){
+      if(!isObj(it)||sids[i]===null) return; var id=sids[i], h=cloudHash(it);
+      if(curIds.has(id)){
+        var cr=curArr[curIdsArr.indexOf(id)];
+        if(cr===undefined||cloudHash(cr)===h) return;
+        /* cùng mã nhưng khác nội dung: nếu là bản ghi khác hẳn (bị mất rồi mã bị dùng lại) thì GIỮ CẢ HAI, cấp mã mới cho bản khôi phục; nếu chỉ là bản đã sửa sau đó thì giữ bản hiện tại */
+        var differ=(lostH&&lostH.has(h))||(cr.createdAt&&it.createdAt&&String(cr.createdAt)!==String(it.createdAt));
+        if(differ&&!curH.has(h)){ reid.push(it); curH.add(h); r.reid++; } else r.keep++;
+        return;
+      }
+      if(curH.has(h)){ r.dup++; return; }
+      curIds.add(id); curH.add(h); add.push(it);
+    });
+    r.add=add.length+reid.length; plan.add+=r.add; plan.dup+=r.dup; plan.keep+=r.keep;
+    if(add.length||reid.length) plan.ops.push({type:'rows',coll:coll,add:add,reid:reid,front:CLOUD_FRONT_COLLECTIONS.indexOf(coll)>=0});
+  }
+  if(mode==='replace'){
+    Object.keys(src).forEach(function(k){ if(k==='audit') return; var v=src[k], c=Array.isArray(v)?v.length:0; var r=sec(k); r.src=c||(v&&typeof v==='object'?countsOf({[k]:v}).total:0); var cv=cur[k]; r.cur=Array.isArray(cv)?cv.length:(cv&&typeof cv==='object'?countsOf({[k]:cv}).total:0); r.add=r.src; });
+    plan.add=plan.rows.reduce(function(a,r){return a+r.src;},0);
+    plan.ops.push({type:'replace',keys:Object.keys(src).filter(function(k){return k!=='audit';})}); return plan;
+  }
+  Object.keys(src).forEach(function(k){
+    if(k==='audit'||k==='meta') return; var v=src[k], cv=cur[k];
+    if(Array.isArray(v)){
+      if(!v.length) return;
+      if(v.some(isObj)) mergeRows(k,v,Array.isArray(cv)?cv:[],'arr');
+      else{ var s=new Set((Array.isArray(cv)?cv:[]).map(function(x){return JSON.stringify(x);})), add=v.filter(function(x){return !s.has(JSON.stringify(x));}); if(add.length){ plan.ops.push({type:'prim',key:k,add:add}); sec(k).add+=add.length; sec(k).src=v.length; plan.add+=add.length; } }
+    }else if(isObj(v) && VROW_KEYS[k]){
+      Object.keys(v).forEach(function(f){
+        var a=v[f];
+        if(Array.isArray(a) && a.some(isObj)){
+          var curArr=(isObj(cv)&&Array.isArray(cv[f]))?cv[f]:[]; var coll=k+'.'+f, before=plan.ops.length; mergeRows(coll,a,curArr,'v');
+          if(plan.ops.length>before){ plan.ops[plan.ops.length-1].virtual={k:k,f:f}; }
+        }else if(a!==undefined && !(isObj(cv)&&nonEmpty(cv[f])) && nonEmpty(a)){ plan.ops.push({type:'field',k:k,f:f,val:a}); sec(k).add++; plan.kvAdd++; plan.add++; }
+      });
+    }else if(v!==undefined && v!==null){
+      if(cv===undefined || !nonEmpty(cv)){ if(nonEmpty(v)){ plan.ops.push({type:'kv',key:k,val:v}); sec(k).add=1; sec(k).src=1; plan.kvAdd++; plan.add++; } }
+      else if(isObj(v) && isObj(cv) && k==='settings' && Array.isArray(v.users)){ var us=(cv.users||[]).slice(), miss=v.users.filter(function(u){return us.indexOf(u)<0;}); if(miss.length){ plan.ops.push({type:'users',add:miss}); sec(k).add+=miss.length; plan.add+=miss.length; } }
+    }
+  });
+  return plan;
+}
+function maxNumericId(st){
+  var mx=0; function scan(arr){ (arr||[]).forEach(function(x){ if(x&&typeof x==='object'&&x.id!=null){ var m=/(\d+)$/.exec(String(x.id)); if(m) mx=Math.max(mx,+m[1]); } }); }
+  Object.keys(st).forEach(function(k){ var v=st[k]; if(Array.isArray(v)) scan(v); else if(VROW_KEYS[k]&&isObj(v)) Object.keys(v).forEach(function(f){ if(Array.isArray(v[f])) scan(v[f]); }); });
+  return mx;
+}
+function dupIdsIn(st){
+  var bad=[]; CLOUD_RECORD_COLLECTIONS.forEach(function(c){ if(c==='audit') return; var a=st[c]; if(!Array.isArray(a)) return; var s=new Set(); a.forEach(function(x){ if(x&&typeof x==='object'&&x.id!=null){ if(s.has(String(x.id))) bad.push(c+'|'+x.id); s.add(String(x.id)); } }); });
+  return bad;
+}
+function applyPlan(next,plan,src){
+  plan.ops.forEach(function(op){
+    if(op.type==='rows'){
+      if(op.virtual){ var k=op.virtual.k,f=op.virtual.f; if(!isObj(next[k])) next[k]={}; if(!Array.isArray(next[k][f])) next[k][f]=[]; op.add.forEach(function(r){ next[k][f].push(jclone(r)); }); }
+      else{
+        if(!Array.isArray(next[op.coll])) next[op.coll]=[];
+        var add=op.add.map(jclone), used=new Set(cloudIdsOf(next[op.coll]));
+        (op.reid||[]).forEach(function(r){
+          var c=jclone(r), m=/^([A-Za-z_]+)(\d+)$/.exec(String(c.id)), n=Math.max(Number(next.meta&&next.meta.lastId)||0,maxNumericId(next),maxNumericId({x:add})), nid;
+          do{ n++; nid=(m?m[1]:'R')+n; }while(used.has(nid));
+          used.add(nid); c.id=nid; next.meta=Object.assign({},next.meta||{},{lastId:n}); add.push(c);
+        });
+        next[op.coll]=op.front?add.concat(next[op.coll]):next[op.coll].concat(add);
+      }
+    }else if(op.type==='prim'){ if(!Array.isArray(next[op.key])) next[op.key]=[]; op.add.forEach(function(x){ next[op.key].push(x); }); }
+    else if(op.type==='field'){ if(!isObj(next[op.k])) next[op.k]={}; next[op.k][op.f]=jclone(op.val); }
+    else if(op.type==='kv'){ next[op.key]=vsmdKeepIdentity(op.key,jclone(op.val)); }
+    else if(op.type==='users'){ if(!isObj(next.settings)) next.settings={}; next.settings.users=(next.settings.users||[]).concat(op.add); }
+    else if(op.type==='replace'){ op.keys.forEach(function(k){ if(k==='meta') return; next[k]=vsmdKeepIdentity(k,jclone(src[k])); }); }
+  });
+  next.meta=Object.assign({},next.meta||{},{lastId:Math.max(Number(next.meta&&next.meta.lastId)||0,Number(src&&src.meta&&src.meta.lastId)||0,maxNumericId(next))});
+  return next;
+}
+async function loadSource(s){
+  if(s.type==='idb'){
+    var rec=await DB.get('backups',s.id); if(!rec) throw new Error('Không tìm thấy bản sao lưu');
+    if(!rec.ok) throw new Error('Bản sao lưu này chưa được xác nhận hợp lệ');
+    var txt=await decodeBackup(rec); if(await digest(txt)!==rec.checksum) throw new Error('Bản sao lưu bị hỏng: mã kiểm tra không khớp');
+    return {data:JSON.parse(txt),label:'bản sao lưu '+fmtT(rec.createdAt)+' ('+rec.scopeLabel+')',verified:true,scope:rec.scopeLabel,at:rec.createdAt};
+  }
+  if(s.type==='file'){
+    var t=s.text; if(RC_DANGER.test(t)) throw new Error('Tệp chứa mã script nên bị từ chối vì lý do an toàn');
+    var o; try{ o=JSON.parse(t); }catch(e){ throw new Error('Không đọc được tệp (không phải JSON hợp lệ)'); }
+    var data, verified=false, scope='Tệp sao lưu cũ (không có mã kiểm tra)', at=o&&o.exportedAt;
+    if(o&&o.format==='smart-vsmd-backup'){
+      if(!isObj(o.data)) throw new Error('Tệp sao lưu thiếu phần dữ liệu');
+      if(o.checksum && await digest(JSON.stringify(o.data))!==o.checksum) throw new Error('Tệp sao lưu đã bị sửa hoặc hỏng: mã kiểm tra không khớp');
+      data=o.data; verified=!!o.checksum; scope=o.scopeLabel||'Tệp sao lưu';
+    }else if(isObj(o)&&isObj(o.data)&&(o.cutoff||o.exportedAt)){ data=o.data; }
+    else if(isObj(o)&&(o.results||o.settings||o.meta||o.machines)){ data=o; }
+    else throw new Error('Tệp không đúng định dạng sao lưu của SMART VSMD');
+    return {data:data,label:'tệp '+(s.name||''),verified:verified,scope:scope,at:at};
+  }
+  if(s.type==='ledger'){ var l=ledgerSource(); return {data:l.data,lostHashes:l.lostHashes,label:'dữ liệu cục bộ đã lưu trên máy ('+l.count+' bản ghi)',verified:true,scope:'Bản ghi bị thiếu / đã xóa gần đây',at:new Date().toISOString()}; }
+  throw new Error('Nguồn không hợp lệ');
+}
+/* Khôi phục: kiểm tra toàn vẹn → bản an toàn → áp dụng trên bản sao → xác minh → mới thay vào dữ liệu thật; lỗi thì giữ nguyên dữ liệu hiện tại */
+async function runRestore(src,mode,onStep){
+  var step=onStep||function(){};
+  if(mode==='replace' && !isAdmin()) throw new Error('Chỉ Trưởng khoa hoặc Quản trị hệ thống được thay thế toàn bộ dữ liệu');
+  var cur=ST(); if(!cur) throw new Error('Ứng dụng chưa nạp dữ liệu');
+  ds.restoring=true;
+  var prevRef=cur, prevClone=null;
+  try{
+    step('Kiểm tra toàn vẹn nguồn khôi phục…',10);
+    var plan=planRestore(src.data,mode,src.lostHashes);
+    if(!plan.ops.length) throw new Error('Không có dữ liệu nào cần khôi phục — mọi bản ghi đã có sẵn');
+    step('Tạo bản an toàn bảo vệ dữ liệu hiện tại…',25);
+    await createBackup({kind:'safety',scope:'full',reason:'Tự động trước khi khôi phục'});
+    prevClone=jclone(cur);
+    step('Áp dụng khôi phục…',50);
+    var next=applyPlan(jclone(cur),plan,src.data);
+    var bad=dupIdsIn(next); if(bad.length) throw new Error('Phát hiện mã bản ghi trùng sau khi khôi phục ('+bad.slice(0,3).join(', ')+') — đã hủy');
+    JSON.stringify(next);
+    if(mode!=='replace'){ plan.ops.forEach(function(op){ if(op.type==='rows'&&!op.virtual){ var ids=new Set(cloudIdsOf(next[op.coll])); op.add.forEach(function(r){ var i=cloudIdsOf([r])[0]; if(!ids.has(i)) throw new Error('Xác minh thất bại: thiếu bản ghi '+i+' trong '+op.coll); }); } }); }
+    step('Lưu và xác minh…',75);
+    var ident=window.__vsmdIdentity;
+    state=next; if(ident){ safe(vsmdRestoreIdentity); }
+    safe(migrateState);
+    try{ (state.audit=state.audit||[]).unshift({id:uid('AU'),time:new Date().toISOString(),user:curUser(),action:'Khôi phục dữ liệu',detail:plan.add+' bản ghi từ '+src.label+(mode==='replace'?' (thay thế toàn bộ)':' (gộp, không ghi đè)')}); }catch(e){}
+    await persistNow();
+    if(ds.savefail) throw new Error('Không lưu được dữ liệu sau khi khôi phục');
+    step('Hoàn tất…',95);
+    ds.loss=null;
+    var rows2=dsExplode(state), fix=[]; ds.led.forEach(function(e){ if(e.lost){ e.lost=false; if(!rows2.has(e.key)){ e.tomb=true; e.delAt=Date.now(); } fix.push(e); } });
+    if(fix.length) await DB.putMany('records',fix).catch(function(){});
+    safe(function(){ cloudMarkOfflineEdit(); if(cloudUser){ cloudMarkPending(); cloudScheduleResync(1500); } });
+    return plan;
+  }catch(e){
+    if(prevClone){ state=prevClone; safe(vsmdRestoreIdentity); safe(migrateState); try{ await persistNow(); }catch(_){} }
+    throw e;
+  }finally{
+    ds.restoring=false; refreshSoon(200);
+    safe(function(){ renderNav(); if(typeof currentView!=='undefined'&&currentView) renderView(currentView); });
+  }
+}
+
+/* ======================= PHÁT HIỆN THIẾU / MẤT DỮ LIỆU ======================= */
+function startupReconcile(){
+  var st=ST(); if(!st) return; var rows=dsExplode(st), changed=[], items=[];
+  var mt=mirrorGet().lastTotal, explained=(mt!=null && quickTotal(st)>=mt);   /* tổng số bản ghi không thấp hơn lần lưu cuối → phần thiếu là do người dùng đã xóa */
+  ds.led.forEach(function(e){
+    if(e.tomb||e.sys) return; if(rows.has(e.key)){ if(e.lost){ e.lost=false; changed.push(e); } return; }
+    if(!e.lost){
+      if(safe(function(){ return cloudUser && cloudTombs && cloudTombs.has(e.coll+'|'+e.id); },false)){ e.tomb=true; e.delAt=Date.now(); changed.push(e); return; }
+      if(explained && !e.lost){ e.tomb=true; e.delAt=Date.now(); changed.push(e); return; }
+      e.lost=true; e.lostAt=Date.now(); changed.push(e);
+    }
+    items.push({key:e.key,coll:e.coll,id:e.id});
+  });
+  if(changed.length) DB.putMany('records',changed).catch(function(){});
+  if(items.length) ds.loss={type:'missing',items:items,at:Date.now()};
+  computeStats();
+}
+
+/* ======================= KIỂM TRA TRÙNG LẶP ======================= */
+var DUP_SKIP={audit:1,alerts:1,whonetSyncLogs:1,phoenixProcessedFiles:1,_kv:1};
+var META_KEYS={id:1,createdAt:1,updatedAt:1,user:1,syncStatus:1,source:1,savedAt:1,startedAt:1};
+function stableStr(o){ if(Array.isArray(o)) return '['+o.map(stableStr).join(',')+']'; if(o&&typeof o==='object') return '{'+Object.keys(o).sort().map(function(k){ return JSON.stringify(k)+':'+stableStr(o[k]); }).join(',')+'}'; return JSON.stringify(o===undefined?null:o); }
+function fingerprint(p){ var c={}; Object.keys(p||{}).forEach(function(k){ if(!META_KEYS[k]) c[k]=p[k]; }); return c; }
+function contentful(c){ var n=0; Object.keys(c).forEach(function(k){ var v=c[k]; if(typeof v==='string'){ if(v.trim()!=='') n++; } else if(typeof v==='number'){ n++; } else if(Array.isArray(v)||(v&&typeof v==='object')){ if(JSON.stringify(v).replace(/["{}\[\]:,0-9.\-\s]|null|false/g,'').length>0) n++; } }); return n>=3; }
+function dupAckSet(){ return new Set(mirrorGet().dupAck||[]); }
+function scanDups(){
+  var st=ST(); if(!st||!ds.ready) return;
+  var by={}, groups=[], ack=dupAckSet();
+  dsExplode(st).forEach(function(e){ if(e.sys||DUP_SKIP[e.coll]||!isObj(e.payload)) return; var c=fingerprint(e.payload); if(!contentful(c)) return; var k=e.coll+'|'+stableStr(c); (by[k]=by[k]||[]).push(e); });
+  Object.keys(by).forEach(function(k){ var g=by[k]; if(g.length<2) return; var sig=g[0].coll+':'+h53(k,3).toString(36)+':'+g.length; if(ack.has(sig)) return; groups.push({coll:g[0].coll,sig:sig,items:g.map(function(e){return {id:e.id,key:e.key,payload:e.payload};})}); });
+  var prev=ds.dups.map(function(g){return g.sig;}).join(','), now=groups.map(function(g){return g.sig;}).join(',');
+  ds.dups=groups; if(prev!==now) evaluate();
+}
+var dupTimer=null; function scheduleDupScan(){ clearTimeout(dupTimer); dupTimer=setTimeout(function(){ safe(scanDups); },2500); }
+function removeRecord(coll,id){
+  var st=ST();
+  if(coll==='results' && typeof deleteQCResult==='function'){ deleteQCResult(id); return; }
+  var i=coll.indexOf('.');
+  if(i>0){ var k=coll.slice(0,i), f=coll.slice(i+1); if(isObj(st[k])&&Array.isArray(st[k][f])){ var ids=cloudIdsOf(st[k][f]); st[k][f]=st[k][f].filter(function(x,j){ return ids[j]!==id; }); } }
+  else if(Array.isArray(st[coll])){ var ids2=cloudIdsOf(st[coll]); st[coll]=st[coll].filter(function(x,j){ return ids2[j]!==id; }); }
+  try{ (st.audit=st.audit||[]).unshift({id:uid('AU'),time:new Date().toISOString(),user:curUser(),action:'Xóa bản ghi trùng',detail:labelOf(coll)+' · '+id}); }catch(e){}
+  queueSave();
+}
+/* Hộp thoại nghi trùng trước khi lưu (thay cho hộp OK/Hủy cũ): quay lại / cập nhật bản cũ / giữ riêng */
+function dupAsk(res,cb){
+  var canUpd=!!(res.hit&&res.hit.length&&res.canUpdate&&!res.editing);
+  var body='<div class="ds-dupwrap"><div class="ds-note" style="color:var(--text)"><b>Chuyện gì đang xảy ra:</b> dữ liệu bạn sắp lưu giống với dữ liệu đã có trong <b>'+esc(res.title)+'</b>.<br><b>Dữ liệu có an toàn không:</b> <b>Chưa lưu gì cả</b> — thông tin bạn vừa nhập vẫn còn nguyên trong biểu mẫu.<br><b>Bạn nên:</b> chọn một trong các lựa chọn bên dưới. Lựa chọn an toàn nhất là “Quay lại kiểm tra”.</div></div>'+
+    '<div class="ds-grp"><b>Bản ghi có khả năng trùng</b><ul class="ds-ul">'+res.lines.slice(0,9).map(function(l){ return '<li>'+esc(l).replace(/^•\s*/,'')+'</li>'; }).join('')+'</ul></div>'+
+    '<div class="ds-row" style="justify-content:flex-end"><button class="btn primary" data-dd="back">Quay lại kiểm tra <span class="ds-rec-tag">khuyên dùng</span></button>'+(canUpd?'<button class="btn" data-dd="update">Cập nhật bản ghi cũ</button>':'')+'<button class="btn" data-dd="keep">Giữ riêng — đây là dữ liệu khác</button></div>'+
+    '<div class="ds-note">'+(canUpd?'<b>Cập nhật bản ghi cũ</b>: ghi nội dung vừa nhập đè lên bản đã có (không tạo thêm bản mới). ':'')+'<b>Giữ riêng</b>: lưu thành bản ghi mới vì thực sự là dữ liệu khác.</div>';
+  var ov=openOverlay('dup','Phát hiện dữ liệu có thể bị trùng',body,true);
+  ov.addEventListener('click',function h(ev){ var b=ev.target.closest&&ev.target.closest('[data-dd]'); if(!b) return; var m=b.getAttribute('data-dd'); ov.removeEventListener('click',h); closeOverlay('dup'); if(m==='back'){ safe(function(){ toast('warning','Chưa lưu — nghi trùng dữ liệu','Bạn đã chọn quay lại kiểm tra; dữ liệu chưa được lưu.'); }); } else cb(m); });
+}
+
+/* ======================= HỘP THOẠI ======================= */
+function dsRoot(){ var r=$('dsRoot'); if(!r){ r=document.createElement('div'); r.id='dsRoot'; document.body.appendChild(r); } return r; }
+function openOverlay(id,title,html,narrow){
+  closeOverlay(id); var r=dsRoot(), w=document.createElement('div'); w.setAttribute('data-ov',id);
+  w.innerHTML='<div class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal '+(narrow?'ds-narrow':'wide')+'"><div class="modal-head"><h3>'+esc(title)+'</h3><button class="close-x" data-ovx="1" aria-label="Đóng">×</button></div><div class="modal-body">'+html+'</div></div></div>';
+  w.addEventListener('click',function(ev){ if(ev.target.closest&&ev.target.closest('[data-ovx]')){ if(id==='dup') return; closeOverlay(id); } });
+  r.appendChild(w); return w;
+}
+function closeOverlay(id){ var r=dsRoot(); Array.prototype.slice.call(r.children).forEach(function(c){ if(c.getAttribute('data-ov')===id) c.remove(); }); }
+function stBadge(s){ var t={synced:'Đã đồng bộ',pending:'Đang chờ đồng bộ',local:'Đã lưu cục bộ',failed:'Đồng bộ thất bại',syncing:'Đang đồng bộ'}[s]||s; return '<span class="ds-st '+s+'">'+t+'</span>'; }
+var cTab='overview', wiz={src:null,loaded:null,mode:'merge',plan:null,busy:false,msg:''};
+function openCenter(tab){ cTab=tab||'overview'; var ov=openOverlay('center','Trung tâm dữ liệu — lưu cục bộ · đồng bộ · sao lưu · khôi phục','<div id="dsCenterBody"></div>'); ov.addEventListener('click',centerClick); ov.addEventListener('change',centerChange); renderCenter(); }
+async function refreshBackupUi(){ if($('dsCenterBody')) renderCenter(); safe(sysSummary); }
+function tabBar(){
+  var td=ds.dups.length+ds.conflicts.length, tabs=[['overview','Tổng quan'],['backup','Sao lưu'],['restore','Khôi phục'],['todo','Cần xử lý'+(td?'<span class="ds-bd">'+td+'</span>':'')]];
+  return '<div class="ds-tabs">'+tabs.map(function(t){ return '<button class="ds-tab'+(cTab===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'; }).join('')+'</div>';
+}
+async function renderCenter(){
+  var box=$('dsCenterBody'); if(!box) return; var bks=await listBackups(); if(!$('dsCenterBody')) return;
+  var h=tabBar(); if(cTab==='overview') h+=tabOverview(); else if(cTab==='backup') h+=tabBackup(bks); else if(cTab==='restore') h+=tabRestore(bks); else h+=tabTodo();
+  box.innerHTML=h; safe(function(){ formatVisibleDates(box); });
+}
+function tabOverview(){
+  var s=syncState(), cls={ok:'ok',warn:'warn',bad:'bad',busy:'busy'}[s.k], cfg=!!(typeof cloudConfig!=='undefined'&&cloudConfig), usr=!!(typeof cloudUser!=='undefined'&&cloudUser), t=ds.stats||{tot:{total:0,synced:0,pending:0,local:0,failed:0,syncing:0},by:{}};
+  var msg={ok:'Toàn bộ dữ liệu đã được lưu trên máy và đồng bộ lên Supabase.',warn:'Dữ liệu an toàn trên máy này; một phần chưa được đồng bộ lên máy chủ.',bad:'Cần chú ý: '+s.tip,busy:'Hệ thống đang đồng bộ dữ liệu.'}[s.k];
+  var h='<div class="ds-banner '+cls+'"><b class="t">'+esc(s.txt)+'</b>'+esc(msg)+'</div>';
+  h+='<div class="ds-grid">'+
+   '<div class="ds-kv"><span>Supabase</span><b>'+(!cfg?'Chưa thiết lập':(usr?('Đã đăng nhập'+(cloudUser.email?(' · '+esc(cloudUser.email)):'')):'Chưa đăng nhập'))+'</b></div>'+
+   '<div class="ds-kv"><span>Mạng</span><b>'+(online()?(ds.fails>=2?'Có mạng nhưng không ổn định':'Đang trực tuyến'):'Mất kết nối Internet')+'</b></div>'+
+   '<div class="ds-kv"><span>Kho lưu cục bộ (IndexedDB)</span><b>'+(ds.dbOk===false?'<span style="color:var(--danger)">Không dùng được</span>':'Hoạt động · '+num(t.tot.total)+' bản ghi')+'</b></div>'+
+   '<div class="ds-kv"><span>Đồng bộ thành công gần nhất</span><b>'+(ds.lastSyncOkAt?fmtT(ds.lastSyncOkAt)+' ('+fmtAge(ds.lastSyncOkAt)+')':'Chưa có trong phiên này')+'</b></div>'+
+   '<div class="ds-kv"><span>Chờ đồng bộ / Lỗi</span><b>'+num(t.tot.pending+t.tot.syncing)+' / '+num(t.tot.failed)+'</b></div>'+
+   '<div class="ds-kv"><span>Chỉ lưu trên máy</span><b>'+num(t.tot.local)+'</b></div></div>';
+  h+='<div class="ds-row">'+(usr?'<button class="btn primary" data-a="sync">Đồng bộ ngay</button>':(cfg?'<button class="btn primary" data-a="login">Đăng nhập Supabase</button>':'<button class="btn primary" data-a="setup">Thiết lập kết nối Supabase</button>'))+'<button class="btn" data-a="localsave">Lưu tạm trên máy tính</button><button class="btn" data-a="refresh">Làm mới trạng thái</button></div>';
+  if(ds.lastErr&&usr) h+='<div class="ds-banner bad"><b class="t">Lỗi đồng bộ gần nhất</b>'+esc(ds.lastErr.msg)+'<br><span class="ds-note">Dữ liệu chưa mất, vẫn nằm nguyên trên máy.</span></div>';
+  var rows=Object.keys(t.by).sort(function(a,b){ return t.by[b].total-t.by[a].total; });
+  h+='<div class="ds-h">Trạng thái theo từng module (mỗi module lưu độc lập)</div><div class="ds-wrap"><table class="ds-tbl"><thead><tr><th>Module / nhóm dữ liệu</th><th>Tổng</th><th>Đã đồng bộ</th><th>Chờ</th><th>Cục bộ</th><th>Lỗi</th></tr></thead><tbody>'+
+   (rows.map(function(c){ var b=t.by[c]; return '<tr><td>'+esc(labelOf(c))+'</td><td class="n">'+b.total+'</td><td class="n">'+b.synced+'</td><td class="n">'+(b.pending+b.syncing)+'</td><td class="n">'+b.local+'</td><td class="n">'+(b.failed||0)+'</td></tr>'; }).join('')||'<tr><td colspan="6">Chưa có dữ liệu.</td></tr>')+'</tbody></table></div>';
+  var np=[]; ds.led.forEach(function(e){ if(!e.tomb&&!e.sys&&!e.lost&&e.status!=='synced') np.push(e); }); np.sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
+  h+='<div class="ds-h">Chi tiết dữ liệu chưa đồng bộ ('+num(np.length)+(np.length>60?' — hiển thị 60 mới nhất':'')+')</div>'+(np.length?'<div class="ds-wrap"><table class="ds-tbl"><thead><tr><th>Module</th><th>Bản ghi</th><th>Trạng thái</th><th>Lưu lúc</th></tr></thead><tbody>'+np.slice(0,60).map(function(e){ return '<tr><td>'+esc(labelOf(e.coll))+'</td><td>'+esc(String(e.id))+(recordTitle(e.coll,e.payload)?'<div class="ds-note">'+esc(recordTitle(e.coll,e.payload))+'</div>':'')+'</td><td>'+stBadge(e.status)+'</td><td>'+fmtT(e.ts)+'</td></tr>'; }).join('')+'</tbody></table></div>':'<div class="ds-note">Không có — mọi dữ liệu đã đồng bộ.</div>');
+  return h;
+}
+function tabBackup(bks){
+  var m=mirrorGet(), ok=m.autoOkAt, next=ok?ok+14*DAY:Date.now(), overdue=!ok||Date.now()>next;
+  var st=ST(), full=countsOf(buildPayload('full'));
+  var h='<div class="ds-banner '+(m.autoLastFail&&(!ok||m.autoLastFail.at>ok)?'bad':(overdue?'warn':'ok'))+'"><b class="t">Sao lưu tự động: 14 ngày (2 tuần) / lần</b>'+
+    'Lần thành công gần nhất: <b>'+(ok?fmtT(ok)+' ('+fmtAge(ok)+')':'chưa có')+'</b> · Kết quả: <b>'+(m.autoLast&&ok?('Thành công — '+num(m.autoLast.total)+' bản ghi, '+fmtSize(m.autoLast.size)):(m.autoLastFail?'Thất bại':'—'))+'</b><br>'+
+    (m.autoLastFail&&(!ok||m.autoLastFail.at>ok)?'Lần thất bại: '+fmtT(m.autoLastFail.at)+' — '+esc(m.autoLastFail.msg||'')+'. Các bản hợp lệ trước đó được giữ nguyên.<br>':'')+
+    'Lần sao lưu tự động kế tiếp: <b>'+(overdue?'sẽ chạy ngay khi mở ứng dụng':fmtT(next))+'</b>.</div>';
+  h+='<div class="ds-h">Sao lưu thủ công (làm được bất cứ lúc nào)</div><div class="ds-grp"><label class="ds-choice on"><input type="radio" name="dsScope" value="full" checked>Sao lưu <b>đầy đủ</b> tất cả module <span class="ds-rec-tag">khuyên dùng</span><small>Gồm toàn bộ dữ liệu nhập liệu, chỉnh sửa, danh mục và cài đặt ('+num(full.total)+' bản ghi). Nhật ký thao tác không lưu theo thiết kế của ứng dụng.</small></label>'+
+    '<label class="ds-choice"><input type="radio" name="dsScope" value="part">Chỉ sao lưu <b>một số nhóm dữ liệu</b><small>Chọn nhóm bên dưới:</small></label><div id="dsGroups" style="margin:0 0 6px 22px">'+GROUPS.map(function(g){ var n=countsOf(buildPayload([g.id])).total; return '<label style="display:block;font-size:12.4px;margin:3px 0"><input type="checkbox" class="dsG" value="'+g.id+'"> '+esc(g.label)+' <span class="ds-note">('+num(n)+')</span></label>'; }).join('')+'</div>'+
+    '<label style="display:block;font-size:12.4px;margin:8px 0 2px"><input type="checkbox" id="dsDl" checked> Đồng thời tải tệp về máy (để cất ở nơi khác)</label>'+
+    '<div class="ds-row"><button class="btn primary" data-a="bk-now"'+(ds.backupBusy?' disabled':'')+'>Sao lưu ngay</button><button class="btn" data-a="bk-auto">Chạy sao lưu tự động ngay</button></div><div class="ds-note">Sau khi sao lưu, hệ thống tự kiểm tra toàn vẹn (đọc lại, đối chiếu mã kiểm tra và số bản ghi) rồi thông báo vị trí lưu, thời gian và phạm vi.</div></div>';
+  h+='<div class="ds-h">Các bản sao lưu trên thiết bị này</div>'+(bks.length?'<div class="ds-wrap"><table class="ds-tbl"><thead><tr><th>Thời điểm</th><th>Loại</th><th>Phạm vi</th><th>Bản ghi</th><th>Dung lượng</th><th>Trạng thái</th><th></th></tr></thead><tbody>'+bks.map(function(b){ return '<tr><td>'+fmtT(b.createdAt)+'</td><td>'+({auto:'Tự động',manual:'Thủ công',safety:'An toàn (trước khôi phục)'}[b.kind]||b.kind)+'</td><td>'+esc(b.scopeLabel)+'</td><td class="n">'+num(b.counts&&b.counts.total)+'</td><td>'+fmtSize(b.size)+'</td><td>'+(b.ok?'<span class="ds-st synced">Hợp lệ</span>':'<span class="ds-st failed">Chưa xác nhận</span>')+'</td><td style="white-space:nowrap"><button class="btn sm ghost" data-a="bk-dl" data-id="'+b.id+'">Tải về</button> <button class="btn sm ghost" data-a="bk-rs" data-id="'+b.id+'">Khôi phục</button></td></tr>'; }).join('')+'</tbody></table></div><div class="ds-note">Hệ thống giữ tối đa '+RET.auto+' bản tự động, '+RET.manual+' bản thủ công, '+RET.safety+' bản an toàn; chỉ dọn bản cũ sau khi bản mới đã được kiểm tra hợp lệ.</div>':'<div class="ds-note">Chưa có bản sao lưu nào.</div>');
+  return h;
+}
+function tabRestore(bks){
+  var l=ledgerSource(), okb=bks.filter(function(b){return b.ok;});
+  var h='<div class="ds-banner'+(ds.loss?' bad':'')+'" style="'+(ds.loss?'':'')+'">'+(ds.loss?'<b class="t">Phát hiện dữ liệu có nguy cơ bị mất</b>Chọn nguồn khôi phục bên dưới — nguồn “Dữ liệu cục bộ” là nhanh và chính xác nhất.':'<b class="t">Khôi phục dữ liệu an toàn</b>Mặc định chỉ <b>thêm dữ liệu còn thiếu</b>, không ghi đè dữ liệu mới và không tạo bản ghi trùng. Trước khi khôi phục hệ thống tự kiểm tra toàn vẹn và tạo bản an toàn bảo vệ dữ liệu hiện tại.')+'</div>';
+  h+='<div class="ds-h">1. Chọn nguồn khôi phục</div>';
+  h+='<label class="ds-choice'+(wiz.src&&wiz.src.type==='ledger'?' on':'')+'"><input type="radio" name="dsSrc" value="ledger"'+(l.count?'':' disabled')+(wiz.src&&wiz.src.type==='ledger'?' checked':'')+'>Dữ liệu cục bộ đã lưu trên máy này'+(l.lost?' <span class="ds-rec-tag">khuyên dùng</span>':'')+'<small>'+(l.count?num(l.lost)+' bản ghi nghi bị mất + '+num(l.count-l.lost)+' bản ghi đã xóa trong 60 ngày gần đây.':'Không có bản ghi nào cần khôi phục từ nguồn này.')+'</small></label>';
+  okb.slice(0,8).forEach(function(b){ var on=wiz.src&&wiz.src.type==='idb'&&wiz.src.id===b.id; h+='<label class="ds-choice'+(on?' on':'')+'"><input type="radio" name="dsSrc" value="idb:'+b.id+'"'+(on?' checked':'')+'>Bản sao lưu '+fmtT(b.createdAt)+' — '+({auto:'tự động',manual:'thủ công',safety:'an toàn'}[b.kind]||b.kind)+'<small>'+esc(b.scopeLabel)+' · '+num(b.counts&&b.counts.total)+' bản ghi · '+fmtSize(b.size)+'</small></label>'; });
+  h+='<div class="ds-row"><label class="btn" style="cursor:pointer">Chọn tệp sao lưu (.json)…<input type="file" id="dsFile" accept=".json,application/json" style="display:none"></label><button class="btn" data-a="cloudrestore">Khôi phục từ máy chủ Supabase</button></div>';
+  if(wiz.busy) h+='<div class="ds-banner busy"><b class="t">'+esc(wiz.msg||'Đang xử lý…')+'</b><div class="ds-prog"><i style="width:'+(wiz.pct||10)+'%"></i></div></div>';
+  if(wiz.err) h+='<div class="ds-banner bad"><b class="t">Khôi phục chưa thực hiện được</b>'+esc(wiz.err)+'<br><span class="ds-note">Dữ liệu hiện tại được giữ nguyên, không bị thay đổi. Bạn có thể chọn nguồn khác hoặc thử lại.</span></div>';
+  if(wiz.done) h+='<div class="ds-banner ok"><b class="t">Khôi phục thành công</b>'+wiz.done+'</div>';
+  if(wiz.plan && !wiz.done){
+    var p=wiz.plan; h+='<div class="ds-h">2. Xem trước phạm vi khôi phục — '+esc(wiz.loaded.label)+'</div>'+
+      '<div class="ds-note">Nguồn: '+esc(wiz.loaded.scope||'')+' · '+(wiz.loaded.verified?'<b style="color:var(--success)">đã kiểm tra toàn vẹn ✓</b>':'<b style="color:var(--warning)">không có mã kiểm tra (tệp cũ) — chỉ kiểm tra định dạng</b>')+'</div>'+
+      '<div class="ds-wrap"><table class="ds-tbl"><thead><tr><th>Module</th><th>Hiện có</th><th>Trong nguồn</th><th>Sẽ thêm</th><th>Trùng (bỏ qua)</th><th>Khác nội dung (giữ bản hiện tại)</th></tr></thead><tbody>'+p.rows.map(function(r){ return '<tr><td>'+esc(r.label)+'</td><td class="n">'+r.cur+'</td><td class="n">'+r.src+'</td><td class="n"><b>'+r.add+'</b></td><td class="n">'+(r.dup||0)+'</td><td class="n">'+(r.keep||0)+'</td></tr>'; }).join('')+'</tbody></table></div>';
+    h+='<div class="ds-h">3. Cách khôi phục</div><label class="ds-choice'+(wiz.mode==='merge'?' on':'')+'"><input type="radio" name="dsMode" value="merge"'+(wiz.mode==='merge'?' checked':'')+'>Chỉ thêm dữ liệu còn thiếu <span class="ds-rec-tag">khuyên dùng — an toàn nhất</span><small>Giữ nguyên mọi dữ liệu hiện có (kể cả dữ liệu mới nhập), không ghi đè, không trùng lặp.</small></label>'+
+      '<label class="ds-choice'+(wiz.mode==='replace'?' on':'')+'"><input type="radio" name="dsMode" value="replace"'+(wiz.mode==='replace'?' checked':'')+(isAdmin()?'':' disabled')+'>Thay thế toàn bộ bằng nguồn này<small>'+(isAdmin()?'<b style="color:var(--danger)">Cẩn trọng:</b> dữ liệu nhập SAU thời điểm sao lưu sẽ biến mất khỏi ứng dụng (vẫn còn trong bản an toàn vừa tạo).':'Chỉ Trưởng khoa hoặc Quản trị hệ thống được chọn.')+'</small></label>';
+    h+='<div class="ds-row"><button class="btn primary" data-a="rs-go"'+(wiz.busy?' disabled':'')+'>Khôi phục ('+(wiz.mode==='replace'?'thay thế toàn bộ':num(wiz.planMerge?wiz.planMerge.add:p.add)+' bản ghi')+')</button><button class="btn ghost" data-a="rs-cancel">Hủy</button></div><div class="ds-note">Bấm nút trên là bạn xác nhận khôi phục. Hệ thống sẽ: kiểm tra toàn vẹn → tạo bản an toàn → áp dụng → xác minh. Nếu có lỗi, dữ liệu hiện tại được giữ nguyên.</div>';
+  }
+  return h;
+}
+function tabTodo(){
+  var h='';
+  if(!ds.dups.length && !ds.conflicts.length) return '<div class="ds-banner ok"><b class="t">Không có mục nào cần xử lý</b>Không phát hiện dữ liệu trùng lặp hay xung đột.</div>';
+  if(ds.conflicts.length){
+    h+='<div class="ds-h">Xung đột dữ liệu ('+ds.conflicts.length+')</div><div class="ds-note">Mỗi bản ghi có 2 phiên bản. Phiên bản đang dùng đã được áp dụng; phiên bản còn lại được giữ để bạn xem và chọn. Không có gì bị xóa tự động.</div>';
+    ds.conflicts.slice(0,30).forEach(function(c,i){ var cur=findRec(c.collection,c.id); h+='<div class="ds-grp"><b>'+esc(labelOf(c.collection))+'</b> · '+esc(String(c.id))+'<div class="ds-two"><div><span class="ds-note">Đang dùng</span><pre>'+esc(brief(cur))+'</pre></div><div><span class="ds-note">Phiên bản còn lại ('+(c.altIs==='cloud'?'trên máy chủ':'trên máy này')+')</span><pre>'+esc(brief(c.alt))+'</pre></div></div><div class="ds-row"><button class="btn sm primary" data-a="cf-keep" data-i="'+i+'">Giữ bản đang dùng</button><button class="btn sm" data-a="cf-alt" data-i="'+i+'">Dùng phiên bản còn lại</button></div></div>'; });
+  }
+  if(ds.dups.length){
+    h+='<div class="ds-h">Nghi trùng dữ liệu ('+ds.dups.length+' nhóm)</div><div class="ds-note">Các bản ghi trong cùng nhóm có nội dung giống hệt nhau. Chọn giữ bản cũ nhất (xóa các bản trùng) hoặc giữ riêng nếu thực sự là dữ liệu khác.</div>';
+    ds.dups.slice(0,30).forEach(function(g,i){ h+='<div class="ds-grp"><b>'+esc(labelOf(g.coll))+'</b> — '+g.items.length+' bản ghi giống nhau<ul class="ds-ul">'+g.items.map(function(it,j){ return '<li>'+(j===0?'<b>(cũ nhất)</b> ':'')+esc(String(it.id))+' — '+esc(recordTitle(g.coll,it.payload))+'</li>'; }).join('')+'</ul><div class="ds-row"><button class="btn sm primary" data-a="dp-del" data-i="'+i+'">Giữ bản cũ, xóa bản trùng</button><button class="btn sm" data-a="dp-keep" data-i="'+i+'">Giữ riêng — là dữ liệu khác</button></div></div>'; });
+  }
+  return h;
+}
+function findRec(coll,id){ var st=ST(); if(!st) return null; var a=st[coll]; if(!Array.isArray(a)) return null; var ids=cloudIdsOf(a), i=ids.indexOf(String(id)); return i>=0?a[i]:null; }
+function brief(o){ if(!o) return '(không còn)'; var s; try{ s=JSON.stringify(o,null,1); }catch(e){ s=String(o); } return s.length>700?s.slice(0,700)+'…':s; }
+function centerChange(ev){
+  var t=ev.target;
+  if(t.name==='dsScope'){ /* chọn phạm vi */ }
+  if(t.name==='dsSrc'){ var v=t.value; if(v==='ledger') pickSource({type:'ledger'}); else if(/^idb:/.test(v)) pickSource({type:'idb',id:v.slice(4)}); }
+  if(t.name==='dsMode'){ wiz.mode=t.value; if(wiz.loaded){ wiz.plan=planRestore(wiz.loaded.data,wiz.mode,wiz.loaded.lostHashes); } renderCenter(); }
+  if(t.id==='dsFile'&&t.files&&t.files[0]){ var f=t.files[0]; if(f.size>60*1048576){ wiz.err='Tệp quá lớn (tối đa 60 MB).'; renderCenter(); return; } var rd=new FileReader(); rd.onload=function(){ pickSource({type:'file',text:String(rd.result||''),name:f.name}); }; rd.readAsText(f); t.value=''; }
+}
+async function pickSource(src){
+  wiz.src=src; wiz.err=''; wiz.done=''; wiz.plan=null; wiz.busy=true; wiz.msg='Đang kiểm tra toàn vẹn nguồn khôi phục…'; wiz.pct=30; renderCenter();
+  try{ var L=await loadSource(src); wiz.loaded=L; wiz.mode='merge'; wiz.planMerge=planRestore(L.data,'merge',L.lostHashes); wiz.plan=wiz.planMerge; if(!wiz.plan.ops.length){ wiz.err='Không có dữ liệu nào cần khôi phục từ nguồn này — mọi bản ghi đã có sẵn trong ứng dụng.'; wiz.plan=null; } }
+  catch(e){ wiz.loaded=null; wiz.plan=null; wiz.err=String(e&&e.message||e); }
+  wiz.busy=false; renderCenter();
+}
+async function centerClick(ev){
+  var tb=ev.target.closest&&ev.target.closest('[data-tab]'); if(tb){ cTab=tb.getAttribute('data-tab'); renderCenter(); return; }
+  var b=ev.target.closest&&ev.target.closest('[data-a]'); if(!b) return; var a=b.getAttribute('data-a'), i=+b.getAttribute('data-i'), id=b.getAttribute('data-id');
+  if(a==='sync') syncNow(); else if(a==='login') safe(openCloudLogin); else if(a==='setup') safe(openCloudSetup);
+  else if(a==='localsave'){ ackLocal(true); setTimeout(renderCenter,400); }
+  else if(a==='refresh'){ await refreshLedger(); renderCenter(); }
+  else if(a==='bk-now'){
+    var sc=(document.querySelector('input[name=dsScope]:checked')||{}).value, scope='full';
+    if(sc==='part'){ scope=Array.prototype.map.call(document.querySelectorAll('.dsG:checked'),function(x){return x.value;}); if(!scope.length){ toast('warning','Chưa chọn nhóm dữ liệu','Hãy chọn ít nhất một nhóm để sao lưu.'); return; } }
+    await manualBackup({scope:scope,download:!!($('dsDl')&&$('dsDl').checked)}); renderCenter();
+  }
+  else if(a==='bk-auto'){ await autoBackupTick(true); renderCenter(); }
+  else if(a==='bk-dl'){ try{ var nm=await downloadStored(id); toast('pass','Đã tải bản sao lưu','Tệp '+nm+' đã được tải về thư mục Tải xuống.'); }catch(e){ toast('reject','Không tải được bản sao lưu',String(e.message||e)); } }
+  else if(a==='bk-rs'){ cTab='restore'; await pickSource({type:'idb',id:id}); }
+  else if(a==='cloudrestore'){ if(typeof SMART_CLOUD_RESTORE==='function') SMART_CLOUD_RESTORE(true); }
+  else if(a==='rs-cancel'){ wiz={src:null,loaded:null,mode:'merge',plan:null,busy:false,msg:''}; renderCenter(); }
+  else if(a==='rs-go'){
+    if(!wiz.loaded||wiz.busy) return;
+    if(wiz.mode==='replace' && !window.confirm('THAY THẾ TOÀN BỘ dữ liệu hiện tại bằng nguồn đã chọn?\n\nDữ liệu nhập sau thời điểm sao lưu sẽ biến mất khỏi ứng dụng (vẫn còn trong bản an toàn tự tạo).\nBấm OK để xác nhận.')) return;
+    wiz.busy=true; wiz.err=''; wiz.msg='Đang khôi phục…'; wiz.pct=5; renderCenter();
+    try{
+      var plan=await runRestore(wiz.loaded,wiz.mode,function(m,p){ wiz.msg=m; wiz.pct=p; var bx=$('dsCenterBody'); if(bx){ var pr=bx.querySelector('.ds-prog i'); if(pr) pr.style.width=p+'%'; var tt=bx.querySelector('.ds-banner.busy .t'); if(tt) tt.textContent=m; } });
+      var done='Đã khôi phục <b>'+num(plan.add)+'</b> bản ghi ('+plan.rows.filter(function(r){return r.add;}).map(function(r){ return esc(r.label)+': '+r.add; }).join('; ')+'). Dữ liệu hiện có được giữ nguyên'+(plan.dup?', bỏ qua '+plan.dup+' bản trùng':'')+'. Bản an toàn trước khi khôi phục đã được lưu; dữ liệu sẽ tự đồng bộ lên máy chủ.';
+      wiz={src:null,loaded:null,mode:'merge',plan:null,busy:false,msg:'',done:done};
+      setNotice({id:'rsok',level:'success',pri:25,ttl:10000,sig:'rs'+Date.now(),title:'Khôi phục dữ liệu thành công',short:'Đã khôi phục '+num(plan.add)+' bản ghi, không ghi đè dữ liệu hiện có; sẽ tự đồng bộ khi có mạng.',what:'Đã khôi phục '+num(plan.add)+' bản ghi.',safe:'Dữ liệu hiện có không bị ghi đè; đã kiểm tra không trùng lặp.',todo:'Dữ liệu khôi phục sẽ tự đồng bộ lên Supabase khi có mạng.',actions:[]});
+    }catch(e){ wiz.busy=false; wiz.err=String(e&&e.message||e); setNotice({id:'rserr',level:'danger',pri:93,sig:'rse'+Date.now(),title:'Khôi phục thất bại',short:'Dữ liệu hiện tại được giữ nguyên. Hãy chọn nguồn khác hoặc thử lại.',what:esc(wiz.err)+'.',safe:'Dữ liệu hiện tại được giữ nguyên, không bị thay đổi.',todo:'Chọn nguồn khác hoặc thử lại.',actions:[{label:'Thử lại',cls:'primary',fn:function(){ openRestore('auto'); }}]}); }
+    renderCenter(); refreshSoon(200);
+  }
+  else if(a==='cf-keep'){ ds.conflicts.splice(i,1); renderCenter(); evaluate(); }
+  else if(a==='cf-alt'){
+    var c=ds.conflicts[i]; if(!c) return; var st=ST(), arr=st[c.collection];
+    if(Array.isArray(arr)){ var ids=cloudIdsOf(arr), k=ids.indexOf(String(c.id)); if(k>=0){ arr[k]=jclone(c.alt); } }
+    ds.conflicts.splice(i,1); queueSave(); safe(function(){ renderView(currentView); }); renderCenter(); evaluate();
+  }
+  else if(a==='dp-del'){ var g=ds.dups[i]; if(!g) return; if(!window.confirm('Giữ bản cũ nhất và xóa '+(g.items.length-1)+' bản trùng trong “'+labelOf(g.coll)+'”?')) return; g.items.slice(1).forEach(function(it){ removeRecord(g.coll,it.id); }); ds.dups.splice(i,1); setTimeout(function(){ scanDups(); renderCenter(); },800); }
+  else if(a==='dp-keep'){ var g2=ds.dups[i]; if(!g2) return; var ack=Array.from(dupAckSet()); ack.push(g2.sig); mirrorSet({dupAck:ack.slice(-500)}); ds.dups.splice(i,1); renderCenter(); evaluate(); }
+}
+function openRestore(mode){
+  cTab='restore'; wiz={src:null,loaded:null,mode:'merge',plan:null,busy:false,msg:''};
+  openCenter('restore');
+  var l=ledgerSource();
+  if(l.count && (ds.loss||l.lost)) pickSource({type:'ledger'});
+  else listBackups().then(function(b){ var ok=b.filter(function(x){return x.ok;})[0]; if(ok) pickSource({type:'idb',id:ok.id}); });
+}
+
+/* ======================= TÍCH HỢP VÀO GIAO DIỆN CÓ SẴN ======================= */
+function sysSummary(){
+  var el=$('dsSysSummary'); if(!el) return; var m=mirrorGet(), s=syncState();
+  el.textContent='Trạng thái: '+s.txt+' · Sao lưu tự động gần nhất: '+(m.autoOkAt?fmtT(m.autoOkAt):'chưa có')+' (chu kỳ 14 ngày) · Sao lưu thủ công: '+(m.manualOkAt?fmtT(m.manualOkAt):'chưa có');
+}
+function injectSystem(){
+  var v=$('view-system'); if(!v||$('dsSysRow')) return; var rows=v.querySelectorAll('.card .settings-list .row'), anchor=null;
+  rows.forEach(function(r){ if(!anchor && /Lưu trữ tự động/.test(r.textContent)) anchor=r; }); if(!anchor) return;
+  var d=document.createElement('div'); d.className='row'; d.id='dsSysRow';
+  d.innerHTML='<div><div class="t">Trung tâm dữ liệu: lưu cục bộ, sao lưu &amp; khôi phục</div><div class="d" id="dsSysSummary"></div></div><div class="btn-row"><button class="btn ghost sm" onclick="SMART_DS.openCenter(\'backup\')">Sao lưu</button><button class="btn ghost sm" onclick="SMART_DS.openCenter(\'overview\')">Trạng thái</button></div>';
+  anchor.parentNode.insertBefore(d,anchor.nextSibling); sysSummary();
+}
+function injectStorage(){
+  var v=$('view-storage'); if(!v) return;
+  Array.prototype.forEach.call(v.querySelectorAll('button[onclick="VP.backup()"]'),function(b){ b.setAttribute('onclick','SMART_DS.openCenter(\'backup\')'); b.textContent='Sao lưu toàn bộ (kiểm tra toàn vẹn)'; });
+  var sb=$('vpSnapBox'); if(sb && !$('dsStorRestore')){ var bar=sb.previousElementSibling; if(bar){ var btn=document.createElement('button'); btn.className='btn'; btn.id='dsStorRestore'; btn.textContent='KHÔI PHỤC DỮ LIỆU NGAY'; btn.onclick=function(){ openRestore('auto'); }; bar.appendChild(btn); } }
+}
+function installUiHooks(){
+  if(typeof renderSystem==='function' && !renderSystem.__ds){ var _rs=renderSystem; renderSystem=function(){ var r=_rs.apply(this,arguments); safe(injectSystem); return r; }; renderSystem.__ds=1; }
+  if(typeof renderView==='function' && !renderView.__ds){ var _rv=renderView; renderView=function(v){ var r=_rv.apply(this,arguments); if(v==='storage') safe(injectStorage); return r; }; renderView.__ds=1; }
+  if(typeof bootApp==='function' && !bootApp.__ds){ var _ba=bootApp; bootApp=function(){ var r=_ba.apply(this,arguments); safe(function(){ renderChip(); renderNotices(); evaluate(); }); return r; }; bootApp.__ds=1; }
+}
+
+/* ======================= KHỞI ĐỘNG ======================= */
+async function boot(){
+  installHooks(); installUiHooks();
+  window.addEventListener('online',function(){ ds.fails=0; renderChip(); evaluate(); setTimeout(reconnectTry,1200); });
+  window.addEventListener('offline',function(){ renderChip(); evaluate(); });
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden){ evaluate(); renderChip(); setTimeout(function(){ autoBackupTick(); },1500); reconnectTry(); } });
+  var t0=Date.now();
+  while(!(ST() && ST().settings && !(typeof cloudMergeBusy!=='undefined'&&cloudMergeBusy)) && Date.now()-t0<120000) await new Promise(function(r){ setTimeout(r,250); });
+  if(!ST()) return;
+  await loadLedger();
+  if(ds.dbOk!==false) safe(startupReconcile);
+  ds.ready=true; await refreshLedger(); safe(scanDups);
+  renderChip(); evaluate(); safe(sysSummary);
+  setTimeout(function(){ autoBackupTick(); },8000);
+  setInterval(function(){ autoBackupTick(); },30*60*1000);
+  var lastTry=0;
+  setInterval(function(){
+    safe(function(){
+      renderChip(); evaluate(); renderNotices(); sysSummary();
+      var cfg=!!(typeof cloudConfig!=='undefined'&&cloudConfig), usr=!!cloudUser;
+      if(!online()) return;
+      if(cfg && !usr && Date.now()-lastTry>60000){ lastTry=Date.now(); reconnectTry(); }
+      else if(usr && unsyncedCount()>0 && !cloudSyncPending && ds.syncing===0 && !cloudMergeBusy && !cloudResyncBusy && Date.now()-lastTry>40000 && (Date.now()-lastLocalEditTs)>5000){ lastTry=Date.now(); cloudMarkPending(); cloudScheduleResync(600); }
+    });
+  },20000);
+}
+window.SMART_DS={openCenter:openCenter,openRestore:openRestore,refresh:refreshLedger,backupNow:manualBackup,autoBackup:autoBackupTick,statusOf:function(c,id){ var e=ds.led.get(c+'|'+id); return e?(e.tomb?'deleted':e.status):null; },stats:function(){ return ds.stats; },ds:ds,dupAsk:dupAsk,syncNow:syncNow,listBackups:listBackups,createBackup:createBackup,scanDups:scanDups,reconnect:reconnectTry,evaluate:doEvaluate,loadSource:loadSource,planRestore:planRestore,runRestore:runRestore,startupReconcile:startupReconcile,ledgerSource:ledgerSource};
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ boot(); }); else boot();
+})();
+
+</script>
+<script id="smart-navscroll">
+(function(){
+'use strict';
+if(window.__SMART_NAVSCROLL__) return; window.__SMART_NAVSCROLL__=true;
+var bar=null, ro=null;
+function upd(){
+  var b=document.getElementById('modBar'); if(!b) return;
+  var over=b.scrollWidth-b.clientWidth>4, l=b.querySelector('.ds-nv-l'), r=b.querySelector('.ds-nv-r');
+  b.classList.toggle('ds-nv-over',over);
+  if(l) l.classList.toggle('on',over&&b.scrollLeft>4);
+  if(r) r.classList.toggle('on',over&&b.scrollLeft+b.clientWidth<b.scrollWidth-4);
+}
+function arrows(b){
+  if(b.querySelector('.ds-nv-l')) return;
+  var l=document.createElement('span'); l.className='ds-nv ds-nv-l'; l.innerHTML='<button type="button" tabindex="-1" aria-label="Cuộn thanh chức năng sang trái" title="Cuộn sang trái">&#8249;</button>';
+  var r=document.createElement('span'); r.className='ds-nv ds-nv-r'; r.innerHTML='<button type="button" tabindex="-1" aria-label="Cuộn thanh chức năng sang phải" title="Cuộn sang phải">&#8250;</button>';
+  b.insertBefore(l,b.firstChild); b.appendChild(r);
+}
+function toActive(b,smooth){
+  var a=b.querySelector('.mod-btn[aria-current=page]'); if(!a||b.scrollWidth-b.clientWidth<=4) return;
+  var left=a.offsetLeft-(b.clientWidth-a.offsetWidth)/2;
+  b.scrollTo({left:Math.max(0,left),behavior:smooth?'smooth':'auto'});
+}
+function setup(){
+  var b=document.getElementById('modBar'); if(!b) return;
+  if(b!==bar){
+    bar=b;
+    b.addEventListener('scroll',upd,{passive:true});
+    b.addEventListener('click',function(ev){
+      var a=ev.target.closest&&ev.target.closest('.ds-nv button'); if(!a) return;
+      var dir=a.parentNode.classList.contains('ds-nv-l')?-1:1;
+      b.scrollBy({left:dir*Math.max(180,b.clientWidth*0.6),behavior:'smooth'});
+    });
+    /* lăn chuột dọc → cuộn ngang khi trỏ chuột trên thanh */
+    b.addEventListener('wheel',function(ev){
+      if(b.scrollWidth-b.clientWidth<=4) return;
+      if(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)){ ev.preventDefault(); b.scrollLeft+=ev.deltaY; }
+    },{passive:false});
+    /* kéo bằng chuột */
+    var down=false,sx=0,sl=0,moved=false;
+    b.addEventListener('mousedown',function(ev){ if(ev.button!==0||ev.target.closest('.ds-nv button')||b.scrollWidth-b.clientWidth<=4) return; down=true; moved=false; sx=ev.clientX; sl=b.scrollLeft; });
+    window.addEventListener('mousemove',function(ev){
+      if(!down) return; var dx=ev.clientX-sx;
+      if(!moved&&Math.abs(dx)>5){ moved=true; b.classList.add('ds-nv-drag'); }
+      if(moved) b.scrollLeft=sl-dx;
+    });
+    window.addEventListener('mouseup',function(){ if(!down) return; down=false; if(moved){ setTimeout(function(){ b.classList.remove('ds-nv-drag'); },0); } });
+    b.addEventListener('click',function(ev){ if(moved){ ev.stopPropagation(); ev.preventDefault(); moved=false; } },true);
+    /* bàn phím: ← → chuyển giữa các ô chức năng */
+    b.addEventListener('keydown',function(ev){
+      if(ev.key!=='ArrowRight'&&ev.key!=='ArrowLeft') return;
+      var items=[].slice.call(b.querySelectorAll('.mod-btn')), i=items.indexOf(document.activeElement); if(i<0) return;
+      var n=items[i+(ev.key==='ArrowRight'?1:-1)]; if(n){ ev.preventDefault(); n.focus(); }
+    });
+    new MutationObserver(function(){ arrows(b); upd(); toActive(b,false); }).observe(b,{childList:true});
+    if(window.ResizeObserver){ ro=new ResizeObserver(upd); ro.observe(b); }
+  }
+  arrows(b); upd(); toActive(b,false);
+}
+window.addEventListener('resize',upd);
+var tries=0, iv=setInterval(function(){ setup(); if(document.getElementById('modBar')&&document.querySelector('#modBar .mod-btn')||++tries>80) clearInterval(iv); },250);
+document.addEventListener('DOMContentLoaded',setup);
+setTimeout(setup,0);
+})();
+
+</script>
+<script id="smart-bacteria-fullnames">
+(function(){
+'use strict';
+if(window.__SMART_BACT__) return; window.__SMART_BACT__=true;
+/* Chuyển tên vi khuẩn viết tắt trong DỮ LIỆU ĐÃ LƯU của QC Vi sinh sang tên đầy đủ (đồng bộ với giao diện mới) */
+var RULES=[
+  [/\bS\.\s?aureus\b/g,'Staphylococcus aureus'],
+  [/\bE\.\s?coli\b/g,'Escherichia coli'],
+  [/\bP\.\s?aeruginosa\b/g,'Pseudomonas aeruginosa'],
+  [/\bP\. ae\b/g,'Pseudomonas aeruginosa'],
+  [/\bE\. fae\b/g,'Enterococcus faecalis'],
+  [/\bM\.\s?leprae\b/g,'Mycobacterium leprae'],
+  [/\bN\.\s?gono\b/g,'Neisseria gonorrhoeae'],
+  [/\bPseu\. Ae\b/g,'Pseudomonas aeruginosa'],
+  [/\bStap\. Ae\b/g,'Staphylococcus aureus'],
+  [/\bEnt\. faecalis\b/g,'Enterococcus faecalis'],
+  [/\bCONS\b/g,'Staphylococcus coagulase âm tính (CoNS)']
+];
+var KEYS=['qcDyeMedia','qcReagent','virologyTDResults','virologyTDProfiles','virologyTCResults','virologyLots'];
+function fix(s){ for(var i=0;i<RULES.length;i++) s=s.replace(RULES[i][0],RULES[i][1]); return s; }
+function walk(o){
+  var ch=false;
+  if(Array.isArray(o)){ for(var i=0;i<o.length;i++){ var v=o[i]; if(typeof v==='string'){ var n=fix(v); if(n!==v){ o[i]=n; ch=true; } } else if(v&&typeof v==='object'){ if(walk(v)) ch=true; } } return ch; }
+  Object.keys(o).forEach(function(k){
+    var v=o[k], nk=fix(k);
+    if(typeof v==='string'){ var n=fix(v); if(n!==v){ v=n; ch=true; } }
+    else if(v&&typeof v==='object'){ if(walk(v)) ch=true; }
+    if(nk!==k){ if(!(nk in o)) o[nk]=v; delete o[k]; ch=true; } else o[k]=v;
+  });
+  return ch;
+}
+function run(){
+  var st; try{ st=(typeof state!=='undefined')?state:null; }catch(e){ st=null; } if(!st) return false;
+  var ch=false;
+  KEYS.forEach(function(k){ var v=st[k]; if(v&&typeof v==='object'){ try{ if(JSON.stringify(v).search(/S\.\s?aureus|E\.\s?coli|P\.\s?aeruginosa|P\. ae\b|E\. fae\b|M\.\s?leprae|N\.\s?gono|Pseu\. Ae|Stap\. Ae|Ent\. faecalis|\bCONS\b/)>=0 && walk(v)) ch=true; }catch(e){} } });
+  return ch;
+}
+if(typeof migrateState==='function' && !migrateState.__bact){
+  var _m=migrateState; migrateState=function(){ var r=_m.apply(this,arguments); try{ run(); }catch(e){} return r; }; migrateState.__bact=1;
+}
+var t=0, iv=setInterval(function(){ var ok=false; try{ ok=!!(typeof state!=='undefined'&&state&&state.settings); }catch(e){} if(ok){ clearInterval(iv); try{ if(run()&&typeof queueSave==='function') queueSave(); }catch(e){} } else if(++t>240) clearInterval(iv); },500);
+})();
+
 </script>
